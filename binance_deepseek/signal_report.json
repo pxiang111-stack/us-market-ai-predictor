@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T16:36:29.761811Z",
-  "snapshot_time_utc": "2026-11-28T16:36:29.705022Z",
+  "generated_at_utc": "2026-11-28T16:54:03.170731Z",
+  "snapshot_time_utc": "2026-11-28T16:54:03.101949Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -14,15 +14,15 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 157.24071429,
-        "relative_volume": 0.755,
-        "taker_buy_ratio": 0.548,
-        "last_closed_15m_close": 59453.21,
-        "latest_spot_price": 59437.89
+        "atr14_15m": 157.23928571,
+        "relative_volume": 1.358,
+        "taker_buy_ratio": 0.269,
+        "last_closed_15m_close": 59477.44,
+        "latest_spot_price": 59542.58
       },
       "levels": {
         "prior_8bar_high": 59574.0,
-        "prior_8bar_low": 59158.48
+        "prior_8bar_low": 59187.66
       },
       "setup": null,
       "data_quality": "ok",
@@ -33,16 +33,16 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bearish",
+        "15m": "bullish",
         "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 5.65642857,
-        "relative_volume": 0.831,
-        "taker_buy_ratio": 0.58,
-        "last_closed_15m_close": 1647.86,
-        "latest_spot_price": 1647.46
+        "atr14_15m": 5.69857143,
+        "relative_volume": 0.918,
+        "taker_buy_ratio": 0.432,
+        "last_closed_15m_close": 1649.59,
+        "latest_spot_price": 1651.96
       },
       "levels": {
         "prior_8bar_high": 1653.45,
@@ -62,15 +62,15 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 1.48571429,
-        "relative_volume": 0.484,
-        "taker_buy_ratio": 0.511,
-        "last_closed_15m_close": 551.28,
-        "latest_spot_price": 550.95
+        "atr14_15m": 1.485,
+        "relative_volume": 0.411,
+        "taker_buy_ratio": 0.258,
+        "last_closed_15m_close": 551.41,
+        "latest_spot_price": 551.85
       },
       "levels": {
         "prior_8bar_high": 553.42,
-        "prior_8bar_low": 549.67
+        "prior_8bar_low": 550.71
       },
       "setup": null,
       "data_quality": "ok",
@@ -86,7 +86,7 @@
     "win_rate_pct": null,
     "net_R_total": 0,
     "profit_factor": null,
-    "fee_assumption": "往返名义金额0.2%，未计滑点",
+    "fee_assumption": "入场与出场分别按成交名义金额0.1%计费；未计滑点、价差与资金费率",
     "status_note": "前向实盘模拟记录，不是历史回测；样本不足时不计算胜率"
   }
 }
