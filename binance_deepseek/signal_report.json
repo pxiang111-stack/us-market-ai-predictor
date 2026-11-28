@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T18:35:22.539326Z",
-  "snapshot_time_utc": "2026-11-28T18:35:22.481814Z",
+  "generated_at_utc": "2026-11-28T20:28:31.394644Z",
+  "snapshot_time_utc": "2026-11-28T20:28:31.341020Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -9,25 +9,25 @@
       "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
+        "15m": "bearish",
         "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 131.90142857,
-        "relative_volume": 0.253,
-        "taker_buy_ratio": 0.341,
-        "last_closed_15m_close": 59401.34,
-        "latest_spot_price": 59463.41
+        "atr14_15m": 119.92571429,
+        "relative_volume": 0.276,
+        "taker_buy_ratio": 0.568,
+        "last_closed_15m_close": 59326.4,
+        "latest_spot_price": 59339.89
       },
       "levels": {
-        "prior_8bar_high": 59711.08,
-        "prior_8bar_low": 59318.18
+        "prior_8bar_high": 59512.01,
+        "prior_8bar_low": 59230.94
       },
       "setup": {
         "side": "short",
-        "entry_trigger": 59318.18,
-        "cancel_above": 59711.08,
+        "entry_trigger": 59230.94,
+        "cancel_above": 59512.01,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
@@ -38,25 +38,25 @@
       "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bearish",
+        "15m": "mixed",
         "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 4.49071429,
-        "relative_volume": 0.357,
-        "taker_buy_ratio": 0.424,
-        "last_closed_15m_close": 1645.69,
-        "latest_spot_price": 1647.28
+        "atr14_15m": 3.86785714,
+        "relative_volume": 0.733,
+        "taker_buy_ratio": 0.515,
+        "last_closed_15m_close": 1646.87,
+        "latest_spot_price": 1647.54
       },
       "levels": {
-        "prior_8bar_high": 1657.25,
-        "prior_8bar_low": 1642.79
+        "prior_8bar_high": 1650.01,
+        "prior_8bar_low": 1643.04
       },
       "setup": {
         "side": "short",
-        "entry_trigger": 1642.79,
-        "cancel_above": 1657.25,
+        "entry_trigger": 1643.04,
+        "cancel_above": 1650.01,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
@@ -64,25 +64,30 @@
     },
     {
       "symbol": "BNBUSDT",
-      "decision": "观望",
+      "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "mixed",
+        "15m": "bearish",
+        "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 1.21357143,
-        "relative_volume": 0.417,
-        "taker_buy_ratio": 0.552,
-        "last_closed_15m_close": 551.97,
-        "latest_spot_price": 552.43
+        "atr14_15m": 1.07071429,
+        "relative_volume": 0.933,
+        "taker_buy_ratio": 0.451,
+        "last_closed_15m_close": 550.32,
+        "latest_spot_price": 550.52
       },
       "levels": {
-        "prior_8bar_high": 554.3,
-        "prior_8bar_low": 550.5
+        "prior_8bar_high": 553.0,
+        "prior_8bar_low": 550.42
       },
-      "setup": null,
+      "setup": {
+        "side": "short",
+        "entry_trigger": 550.42,
+        "cancel_above": 553.0,
+        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
+      },
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     }
