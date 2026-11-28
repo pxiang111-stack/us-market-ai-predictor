@@ -22,11 +22,17 @@ def validate_snapshot(data):
         raise RuntimeError("快照标的数量不完整")
     if not data.get("fetched_at_utc"):
         raise RuntimeError("快照缺少抓取时间")
+    snapshot_ms = int(parse_time(data["fetched_at_utc"]).timestamp() * 1000)
     for item in data["symbols"]:
         if not item.get("symbol") or not isinstance(item.get("last_price"), (int, float)):
             raise RuntimeError("快照标的字段不完整")
-        if len(item.get("recent_15m_klines", [])) < 10:
-            raise RuntimeError(f"{item['symbol']} 的15分钟K线数量不足")
+        # 未收盘的15分钟K线不参与判断，避免把未完成K线当成确认信号。
+        item["recent_15m_klines"] = [
+            candle for candle in item.get("recent_15m_klines", [])
+            if int(candle.get("close_time_ms", 0)) <= snapshot_ms
+        ]
+        if len(item["recent_15m_klines"]) < 10:
+            raise RuntimeError(f"{item['symbol']} 的已收盘15分钟K线数量不足")
     return {x["symbol"]: x for x in data["symbols"]}
 
 def request_forecast(data, client):
@@ -84,7 +90,13 @@ def load_history():
         raise RuntimeError("预测历史文件结构损坏")
     return obj
 
-def validate_forecast(forecast, prices):
+def validate_forecast(forecast, data, prices):
+    allowed_prices = {}
+    for item in data["symbols"]:
+        values = {float(item["last_price"]), float(item["high_24h"]), float(item["low_24h"])}
+        for candle in item["recent_15m_klines"]:
+            values.update(float(candle[k]) for k in ("open", "high", "low", "close"))
+        allowed_prices[item["symbol"]] = values
     expected = {(s, h) for s in prices for h in HORIZONS}
     rows = forecast.get("forecasts", [])
     actual = set()
@@ -108,6 +120,8 @@ def validate_forecast(forecast, prices):
             value = row.get(field)
             if value is not None and not isinstance(value, (int, float)):
                 raise RuntimeError(f"{field}必须是数字或null")
+            if value is not None and not any(abs(float(value) - allowed) <= max(1e-8, abs(allowed) * 1e-8) for allowed in allowed_prices[symbol]):
+                raise RuntimeError(f"{symbol} 的{field}不在输入快照实际价位中")
     if actual != expected:
         raise RuntimeError(f"预测条数不完整：期望{len(expected)}，实际{len(actual)}")
 
@@ -122,8 +136,6 @@ def evaluate_due(history, data, price_map):
             continue
         target_time = parse_time(forecast["forecast_time_utc"])
         horizon = int(forecast["horizon_hours"])
-        if snapshot_time < target_time.timestamp() and False:
-            continue
         elapsed = (snapshot_time - target_time).total_seconds() / 3600
         if elapsed < horizon:
             continue
@@ -181,7 +193,7 @@ def main():
         forecast = request_forecast(data, client)
     finally:
         client.close()
-    validate_forecast(forecast, price_map)
+    validate_forecast(forecast, data, price_map)
 
     history = load_history()
     new_evaluations = evaluate_due(history, data, price_map)
