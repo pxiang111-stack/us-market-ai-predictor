@@ -1,17 +1,17 @@
 {
-  "fetched_at_utc": "2026-11-28T17:46:09.449691Z",
+  "fetched_at_utc": "2026-11-28T17:56:27.557826Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "api_key_used": false,
   "interval": "15m",
   "symbols": [
     {
       "symbol": "BTCUSDT",
-      "last_price": 59350.79,
-      "change_24h_pct": -0.361,
+      "last_price": 59416.08,
+      "change_24h_pct": -0.545,
       "high_24h": 60266.01,
       "low_24h": 58934.56,
-      "quote_volume_24h": 600845633.8665308,
-      "trades_24h": 2619861,
+      "quote_volume_24h": 600322859.215878,
+      "trades_24h": 2606469,
       "recent_15m_klines": [
         {
           "open_time_ms": 1795873500000,
@@ -4094,12 +4094,12 @@
     },
     {
       "symbol": "ETHUSDT",
-      "last_price": 1644.39,
-      "change_24h_pct": -0.894,
+      "last_price": 1646.28,
+      "change_24h_pct": -1.219,
       "high_24h": 1675.74,
       "low_24h": 1634.62,
-      "quote_volume_24h": 340295745.690004,
-      "trades_24h": 1387194,
+      "quote_volume_24h": 340668429.654549,
+      "trades_24h": 1375393,
       "recent_15m_klines": [
         {
           "open_time_ms": 1795873500000,
@@ -8182,12 +8182,12 @@
     },
     {
       "symbol": "BNBUSDT",
-      "last_price": 551.41,
-      "change_24h_pct": 0.324,
+      "last_price": 552.03,
+      "change_24h_pct": 0.178,
       "high_24h": 557.15,
       "low_24h": 547.92,
-      "quote_volume_24h": 38805588.8018,
-      "trades_24h": 357514,
+      "quote_volume_24h": 38794783.81043,
+      "trades_24h": 357913,
       "recent_15m_klines": [
         {
           "open_time_ms": 1795873500000,
