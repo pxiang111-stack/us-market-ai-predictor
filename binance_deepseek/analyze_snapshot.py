@@ -25,7 +25,7 @@ def main():
     try:
         r=client.chat.completions.create(model="deepseek-flash",messages=[
             {"role":"system","content":"只依据用户提供的行情数据进行谨慎分析，不得编造。"},
-            {"role":"user","content":prompt}],temperature=0.2,max_tokens=2200)
+            {"role":"user","content":prompt}],temperature=0.2,max_tokens=2200,extra_body={"thinking":{"type":"disabled"}})
         if not r.choices or not (r.choices[0].message.content or "").strip():
             raise RuntimeError("DeepSeek返回空结论")
         conclusion=r.choices[0].message.content.strip()
