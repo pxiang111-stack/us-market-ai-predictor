@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T16:21:22.964052Z",
-  "snapshot_time_utc": "2026-11-28T16:21:22.906134Z",
+  "generated_at_utc": "2026-11-28T16:24:28.891396Z",
+  "snapshot_time_utc": "2026-11-28T16:24:28.826681Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -14,12 +14,11 @@
         "4h": "bearish"
       },
       "indicators": {
-        "rsi_not_used": "避免单一超买超卖作为入场依据",
         "atr14_15m": 156.52642857,
         "relative_volume": 0.661,
         "taker_buy_ratio": 0.494,
         "last_closed_15m_close": 59500.59,
-        "latest_spot_price": 59434.79
+        "latest_spot_price": 59410.23
       },
       "levels": {
         "prior_8bar_high": 59574.0,
@@ -39,12 +38,11 @@
         "4h": "bearish"
       },
       "indicators": {
-        "rsi_not_used": "避免单一超买超卖作为入场依据",
         "atr14_15m": 5.62142857,
         "relative_volume": 1.39,
         "taker_buy_ratio": 0.541,
         "last_closed_15m_close": 1649.65,
-        "latest_spot_price": 1648.6
+        "latest_spot_price": 1647.13
       },
       "levels": {
         "prior_8bar_high": 1653.45,
@@ -64,12 +62,11 @@
         "4h": "bearish"
       },
       "indicators": {
-        "rsi_not_used": "避免单一超买超卖作为入场依据",
         "atr14_15m": 1.50714286,
         "relative_volume": 0.395,
         "taker_buy_ratio": 0.446,
         "last_closed_15m_close": 552.04,
-        "latest_spot_price": 551.52
+        "latest_spot_price": 551.15
       },
       "levels": {
         "prior_8bar_high": 553.42,
@@ -79,5 +76,17 @@
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     }
-  ]
+  ],
+  "forward_test": {
+    "signals_total": 0,
+    "pending_entry": 0,
+    "open": 0,
+    "closed": 0,
+    "wins": 0,
+    "win_rate_pct": null,
+    "net_R_total": 0,
+    "profit_factor": null,
+    "fee_assumption": "往返名义金额0.2%，未计滑点",
+    "status_note": "前向实盘模拟记录，不是历史回测；样本不足时不计算胜率"
+  }
 }
