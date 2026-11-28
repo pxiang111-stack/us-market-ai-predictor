@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Rule-based short-term trade opportunity detector and forward tracker."""
+"""Rule-based short-term trade opportunity detector and forward tracker.
+
+Kept lightweight for the 15-minute live pipeline.
+"""
 import json
 from pathlib import Path
 from datetime import datetime, timezone
