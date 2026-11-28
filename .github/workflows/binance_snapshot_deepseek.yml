@@ -20,12 +20,12 @@ jobs:
           python-version: '3.11'
       - name: Install DeepSeek client
         run: python -m pip install 'openai>=1.50'
+      - name: Generate independent trade signals
+        run: python -u binance_deepseek/signal_engine.py
       - name: Validate, forecast and evaluate
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: python -u binance_deepseek/analyze_snapshot.py
-      - name: Generate independent trade signals
-        run: python -u binance_deepseek/signal_engine.py
       - name: Persist forecast history
         if: success()
         run: |
