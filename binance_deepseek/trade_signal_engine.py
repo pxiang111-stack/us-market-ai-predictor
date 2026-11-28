@@ -213,8 +213,17 @@ def update_forward_history(history, decisions, bars_by_symbol):
             trade["bars_held"] += 1
             trade["last_processed_open_time_ms"] = bar["open_time_ms"]
             if stop_hit:
-                exit_price, reason = stop, "stop"
+                # Stop-market orders can fill worse than the stop after a gap.
+                if side == "long" and bar["open"] < stop:
+                    exit_price = bar["open"]
+                elif side == "short" and bar["open"] > stop:
+                    exit_price = bar["open"]
+                else:
+                    exit_price = stop
+                reason = "stop"
             elif target_hit:
+                # A resting limit target is conservatively credited at the target, not
+                # at a potentially better gap-open price.
                 exit_price, reason = target, "target_1_5R"
             elif trade["bars_held"] >= MAX_HOLD_BARS:
                 exit_price, reason = bar["close"], "time"
@@ -223,7 +232,8 @@ def update_forward_history(history, decisions, bars_by_symbol):
             entry = trade["entry_price"]
             risk = trade["risk_per_unit"]
             gross_r = (exit_price - entry) / risk if side == "long" else (entry - exit_price) / risk
-            fee_r = FEE_ROUND_TRIP * entry / risk
+            # 0.1% taker fee on entry notional plus 0.1% on exit notional.
+            fee_r = 0.001 * (entry + exit_price) / risk
             trade.update({
                 "status": "closed", "exit_price": exit_price, "exit_reason": reason,
                 "exit_time_ms": bar["close_time_ms"], "gross_R": round(gross_r, 4),
