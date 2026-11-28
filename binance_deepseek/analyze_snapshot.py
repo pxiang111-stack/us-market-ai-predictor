@@ -16,7 +16,11 @@ def parse_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 def validate_snapshot(data):
-    if data.get("source") != "Binance Spot public market-data connector" or data.get("api_key_used") is not False:
+    allowed_sources = {
+        "Binance Spot public-market-data connector",
+        "Binance Spot official public market-data mirror (data-api.binance.vision)",
+    }
+    if data.get("source") not in allowed_sources or data.get("api_key_used") is not False:
         raise RuntimeError("快照来源或无API Key标记校验失败")
     if len(data.get("symbols", [])) != 3:
         raise RuntimeError("快照标的数量不完整")
