@@ -21,7 +21,7 @@ jobs:
       - name: Install DeepSeek client
         run: python -m pip install 'openai>=1.50'
       - name: Generate independent trade signals
-        run: python -u binance_deepseek/signal_engine.py
+        run: python -u binance_deepseek/trade_signal_engine.py
       - name: Validate, forecast and evaluate
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
