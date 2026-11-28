@@ -1,0 +1,42 @@
+name: Binance Public Data -> DeepSeek Short-Term Check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'binance_deepseek/trigger.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binance-deepseek-check
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install -r binance_deepseek/requirements.txt
+      - name: Compile script
+        run: python -m py_compile binance_deepseek/binance_deepseek_check.py
+      - name: Fetch Binance public data and ask DeepSeek
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python -u binance_deepseek/binance_deepseek_check.py
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: binance-deepseek-result
+          path: binance_deepseek/latest_result.json
+          if-no-files-found: warn
+          retention-days: 7
