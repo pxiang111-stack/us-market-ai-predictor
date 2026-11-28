@@ -1,40 +1,236 @@
 #!/usr/bin/env python3
-import json, os, sys
+import json, os, sys, hashlib
 from pathlib import Path
+from datetime import datetime, timezone
 from openai import OpenAI
 
-BASE=Path(__file__).resolve().parent
-def main():
-    key=os.getenv("DEEPSEEK_API_KEY","").strip()
-    if not key: raise RuntimeError("缺少DEEPSEEK_API_KEY")
-    data=json.loads((BASE/"snapshot.json").read_text(encoding="utf-8"))
-    if data.get("source")!="Binance Spot public market-data connector" or data.get("api_key_used") is not False:
+BASE = Path(__file__).resolve().parent
+HISTORY_PATH = BASE / "forecast_history.json"
+HORIZONS = (1, 4, 24)
+DIRECTION_THRESHOLD_PCT = 0.15
+
+def iso_now():
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+def parse_time(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+def validate_snapshot(data):
+    if data.get("source") != "Binance Spot public market-data connector" or data.get("api_key_used") is not False:
         raise RuntimeError("快照来源或无API Key标记校验失败")
-    if len(data.get("symbols",[])) != 3: raise RuntimeError("快照标的数量不完整")
-    prompt="""你是谨慎的短线加密市场分析员。仅根据输入的Binance真实公开行情快照做判断。
-输出中文，简洁但有依据：
-1) 整体市场情绪：偏多/中性/偏空及理由；
-2) BTC、ETH、BNB分别判断24小时动量、最近16根15分钟K线结构、波动与成交活跃度；
-3) 说明主动买入成交占比（taker_buy_quote / quote_volume）所能支持的结论，但不要把它夸大成完整订单流；
-4) 给出未来数小时的条件式情景和关键观察区间（只能引用输入中实际出现的高低点/价格，或明确标注为观察位）；
-5) 明确数据局限：这是Binance加密现货，不代表美股或QQQ/NVDA/SOXL；没有资金费率、全市场深度、新闻或链上数据；不保证预测。
-不得虚构数据、胜率、指标或价格。先写抓取时间UTC和数据来源。
+    if len(data.get("symbols", [])) != 3:
+        raise RuntimeError("快照标的数量不完整")
+    if not data.get("fetched_at_utc"):
+        raise RuntimeError("快照缺少抓取时间")
+    for item in data["symbols"]:
+        if not item.get("symbol") or not isinstance(item.get("last_price"), (int, float)):
+            raise RuntimeError("快照标的字段不完整")
+        if len(item.get("recent_15m_klines", [])) < 10:
+            raise RuntimeError(f"{item['symbol']} 的15分钟K线数量不足")
+    return {x["symbol"]: x for x in data["symbols"]}
+
+def request_forecast(data, client):
+    schema = {
+        "market_bias": "bullish|neutral|neutral_bearish|bearish",
+        "summary": "简短中文总结",
+        "forecasts": [
+            {
+                "symbol": "BTCUSDT",
+                "horizon_hours": 1,
+                "direction": "up|down|sideways",
+                "confidence": 55,
+                "reference_price": 59293.57,
+                "target_price": 59450.0,
+                "invalidation_price": 58970.11,
+                "rationale": "简短依据"
+            }
+        ]
+    }
+    prompt = """你是谨慎的短线加密市场分析员。只根据输入的Binance现货快照预测，不得引用快照之外的实时信息。
+请返回严格JSON对象，不要Markdown，不要代码围栏，结构参考：
+""" + json.dumps(schema, ensure_ascii=False) + """
+要求：
+1. 对 BTCUSDT、ETHUSDT、BNBUSDT 每个标的分别给出 1、4、24 小时预测，共9条。
+2. direction只能是up、down、sideways；confidence是0-100的主观信心评分，不是经过校准的胜率，不能称为真实概率。
+3. reference_price必须等于输入快照对应标的last_price。
+4. target_price和invalidation_price只能使用输入快照中出现过的价格/高低点；如果没有合理价位，填null，不得编造。
+5. 每条rationale简述依据；summary用中文；market_bias使用指定枚举值。
+6. 分析最近16根15分钟K线、24小时变化和成交活跃度；taker买入占比只能解释为Binance现货主动买入成交比例，不等于完整订单流。
+7. 数据仅代表Binance加密现货，不代表美股；不保证预测。
 行情快照JSON：
-"""+json.dumps(data,ensure_ascii=False,separators=(",",":"))
-    client=OpenAI(api_key=key,base_url="https://api.deepseek.com",timeout=120,max_retries=0)
+""" + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    response = client.chat.completions.create(
+        model="deepseek-flash",
+        messages=[
+            {"role": "system", "content": "你只依据给定行情快照做谨慎预测，必须返回符合要求的JSON，不得编造价格。"},
+            {"role": "user", "content": prompt}
+        ],
+        temperature=0.2,
+        max_tokens=2600,
+        response_format={"type": "json_object"},
+        extra_body={"thinking": {"type": "disabled"}}
+    )
+    content = (response.choices[0].message.content or "").strip()
+    if not content:
+        raise RuntimeError("DeepSeek返回空预测")
+    result = json.loads(content)
+    return result
+
+def load_history():
+    if not HISTORY_PATH.exists():
+        return {"version": 1, "forecasts": [], "evaluations": []}
+    obj = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+    if not isinstance(obj.get("forecasts"), list) or not isinstance(obj.get("evaluations"), list):
+        raise RuntimeError("预测历史文件结构损坏")
+    return obj
+
+def validate_forecast(forecast, prices):
+    expected = {(s, h) for s in prices for h in HORIZONS}
+    rows = forecast.get("forecasts", [])
+    actual = set()
+    for row in rows:
+        symbol = row.get("symbol")
+        horizon = row.get("horizon_hours")
+        if symbol not in prices or horizon not in HORIZONS:
+            raise RuntimeError(f"DeepSeek返回了非法标的/周期：{symbol}/{horizon}")
+        key = (symbol, horizon)
+        if key in actual:
+            raise RuntimeError(f"DeepSeek重复返回预测：{key}")
+        actual.add(key)
+        if row.get("direction") not in ("up", "down", "sideways"):
+            raise RuntimeError(f"非法方向：{row.get('direction')}")
+        confidence = row.get("confidence")
+        if not isinstance(confidence, (int, float)) or not 0 <= confidence <= 100:
+            raise RuntimeError("confidence必须为0到100")
+        if abs(float(row.get("reference_price", -1)) - prices[symbol]) > max(1e-8, prices[symbol] * 1e-8):
+            raise RuntimeError(f"{symbol} reference_price与输入快照不一致")
+        for field in ("target_price", "invalidation_price"):
+            value = row.get(field)
+            if value is not None and not isinstance(value, (int, float)):
+                raise RuntimeError(f"{field}必须是数字或null")
+    if actual != expected:
+        raise RuntimeError(f"预测条数不完整：期望{len(expected)}，实际{len(actual)}")
+
+def evaluate_due(history, data, price_map):
+    snapshot_time = parse_time(data["fetched_at_utc"])
+    current_by_symbol = {x["symbol"]: float(x["last_price"]) for x in data["symbols"]}
+    already = {x["forecast_id"] for x in history["evaluations"]}
+    new_evals = []
+    for forecast in history["forecasts"]:
+        fid = forecast["forecast_id"]
+        if fid in already:
+            continue
+        target_time = parse_time(forecast["forecast_time_utc"])
+        horizon = int(forecast["horizon_hours"])
+        if snapshot_time < target_time.timestamp() and False:
+            continue
+        elapsed = (snapshot_time - target_time).total_seconds() / 3600
+        if elapsed < horizon:
+            continue
+        symbol = forecast["symbol"]
+        if symbol not in current_by_symbol:
+            continue
+        start = float(forecast["reference_price"])
+        end = current_by_symbol[symbol]
+        ret = (end / start - 1.0) * 100.0
+        actual_dir = "up" if ret > DIRECTION_THRESHOLD_PCT else "down" if ret < -DIRECTION_THRESHOLD_PCT else "sideways"
+        predicted = forecast["direction"]
+        new_evals.append({
+            "forecast_id": fid,
+            "symbol": symbol,
+            "horizon_hours": horizon,
+            "forecast_time_utc": forecast["forecast_time_utc"],
+            "evaluation_time_utc": data["fetched_at_utc"],
+            "elapsed_hours": round(elapsed, 3),
+            "reference_price": start,
+            "actual_price": end,
+            "actual_return_pct": round(ret, 5),
+            "predicted_direction": predicted,
+            "actual_direction": actual_dir,
+            "correct": predicted == actual_dir,
+            "confidence_score": forecast["confidence"]
+        })
+    history["evaluations"].extend(new_evals)
+    return new_evals
+
+def make_stats(history):
+    rows = history["evaluations"]
+    stats = []
+    for symbol in ("BTCUSDT", "ETHUSDT", "BNBUSDT"):
+        for horizon in HORIZONS:
+            group = [x for x in rows if x["symbol"] == symbol and x["horizon_hours"] == horizon]
+            n = len(group)
+            stats.append({
+                "symbol": symbol,
+                "horizon_hours": horizon,
+                "samples": n,
+                "correct": sum(1 for x in group if x["correct"]),
+                "accuracy_pct": round(100 * sum(1 for x in group if x["correct"]) / n, 2) if n else None,
+                "avg_abs_return_pct": round(sum(abs(x["actual_return_pct"]) for x in group) / n, 5) if n else None
+            })
+    return stats
+
+def main():
+    key = os.getenv("DEEPSEEK_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("缺少DEEPSEEK_API_KEY")
+    data = json.loads((BASE / "snapshot.json").read_text(encoding="utf-8"))
+    price_map = {k: float(v["last_price"]) for k, v in validate_snapshot(data).items()}
+    client = OpenAI(api_key=key, base_url="https://api.deepseek.com", timeout=120, max_retries=0)
     try:
-        r=client.chat.completions.create(model="deepseek-flash",messages=[
-            {"role":"system","content":"只依据用户提供的行情数据进行谨慎分析，不得编造。"},
-            {"role":"user","content":prompt}],temperature=0.2,max_tokens=2200,extra_body={"thinking":{"type":"disabled"}})
-        if not r.choices or not (r.choices[0].message.content or "").strip():
-            raise RuntimeError("DeepSeek返回空结论")
-        conclusion=r.choices[0].message.content.strip()
-    finally: client.close()
-    result={"snapshot":data,"model":"deepseek-flash","conclusion":conclusion}
-    (BASE/"deepseek_result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("===== DEEPSEEK CONCLUSION =====",flush=True)
-    print(conclusion,flush=True)
-if __name__=="__main__":
-    try: main()
-    except Exception as e:
-        print(f"FATAL: {type(e).__name__}: {e}",file=sys.stderr,flush=True); sys.exit(1)
+        forecast = request_forecast(data, client)
+    finally:
+        client.close()
+    validate_forecast(forecast, price_map)
+
+    history = load_history()
+    new_evaluations = evaluate_due(history, data, price_map)
+    forecast_time = data["fetched_at_utc"]
+    added = 0
+    for row in forecast["forecasts"]:
+        fid_source = f"{forecast_time}|{row['symbol']}|{row['horizon_hours']}"
+        fid = hashlib.sha256(fid_source.encode()).hexdigest()[:20]
+        if any(x["forecast_id"] == fid for x in history["forecasts"]):
+            continue
+        history["forecasts"].append({
+            "forecast_id": fid,
+            "forecast_time_utc": forecast_time,
+            "symbol": row["symbol"],
+            "horizon_hours": row["horizon_hours"],
+            "direction": row["direction"],
+            "confidence": row["confidence"],
+            "reference_price": row["reference_price"],
+            "target_price": row.get("target_price"),
+            "invalidation_price": row.get("invalidation_price"),
+            "rationale": row.get("rationale", "")
+        })
+        added += 1
+    history["updated_at_utc"] = iso_now()
+    history["stats"] = make_stats(history)
+    HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    result = {
+        "snapshot": data,
+        "model": "deepseek-flash",
+        "forecast": forecast,
+        "new_forecasts_added": added,
+        "new_evaluations": new_evaluations,
+        "performance": history["stats"],
+        "total_forecasts": len(history["forecasts"]),
+        "total_evaluations": len(history["evaluations"])
+    }
+    (BASE / "deepseek_result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("===== DEEPSEEK STRUCTURED FORECAST =====", flush=True)
+    print(json.dumps(forecast, ensure_ascii=False, indent=2), flush=True)
+    print("===== NEW EVALUATIONS =====", flush=True)
+    print(json.dumps(new_evaluations, ensure_ascii=False, indent=2), flush=True)
+    print("===== PERFORMANCE =====", flush=True)
+    print(json.dumps(history["stats"], ensure_ascii=False, indent=2), flush=True)
+    print(f"TOTAL_FORECASTS={len(history['forecasts'])} TOTAL_EVALUATIONS={len(history['evaluations'])}", flush=True)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"FATAL: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        sys.exit(1)
