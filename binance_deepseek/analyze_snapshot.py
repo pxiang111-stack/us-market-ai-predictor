@@ -35,7 +35,7 @@ def validate_snapshot(data):
             raise RuntimeError(f"{item['symbol']} 的已收盘15分钟K线数量不足")
     return {x["symbol"]: x for x in data["symbols"]}
 
-def request_forecast(data, client):
+def request_forecast(data, client, signal_report):
     schema = {
         "market_bias": "bullish|neutral|neutral_bearish|bearish",
         "summary": "简短中文总结",
@@ -50,6 +50,15 @@ def request_forecast(data, client):
                 "invalidation_price": 58970.11,
                 "rationale": "简短依据"
             }
+        ],
+        "trade_reviews": [
+            {
+                "symbol": "BTCUSDT",
+                "quant_signal": "做多触发|做空触发|等待突破|等待跌破|观望",
+                "ai_verdict": "通过|否决|等待",
+                "main_risk": "指出量化信号最重要的反面风险",
+                "reason": "简短审查理由"
+            }
         ]
     }
     prompt = """你是谨慎的短线加密市场分析员。只根据输入的Binance现货快照预测，不得引用快照之外的实时信息。
@@ -63,8 +72,12 @@ def request_forecast(data, client):
 5. 每条rationale简述依据；summary用中文；market_bias使用指定枚举值。
 6. 分析最近16根15分钟K线、24小时变化和成交活跃度；taker买入占比只能解释为Binance现货主动买入成交比例，不等于完整订单流。
 7. 数据仅代表Binance加密现货，不代表美股；不保证预测。
+8. 必须逐一审查量化引擎给出的3个交易信号，trade_reviews每个标的恰好一条。AI只能通过、否决或等待，不得自行创造入场价、止损价或目标价。
+9. 如果量化信号是观望，AI不得把它升级成可交易信号。
 行情快照JSON：
-""" + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+""" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + """
+独立量化交易信号JSON：
+""" + json.dumps(signal_report, ensure_ascii=False, separators=(",", ":"))
     response = client.chat.completions.create(
         model="deepseek-flash",
         messages=[
@@ -189,8 +202,12 @@ def main():
     data = json.loads((BASE / "snapshot.json").read_text(encoding="utf-8"))
     price_map = {k: float(v["last_price"]) for k, v in validate_snapshot(data).items()}
     client = OpenAI(api_key=key, base_url="https://api.deepseek.com", timeout=120, max_retries=0)
+    signal_report_path = BASE / "signal_report.json"
+    if not signal_report_path.exists():
+        raise RuntimeError("缺少独立量化信号报告，禁止只凭AI预测生成交易决策")
+    signal_report = json.loads(signal_report_path.read_text(encoding="utf-8"))
     try:
-        forecast = request_forecast(data, client)
+        forecast = request_forecast(data, client, signal_report)
     finally:
         client.close()
     validate_forecast(forecast, data, price_map)
@@ -225,6 +242,8 @@ def main():
         "snapshot": data,
         "model": "deepseek-flash",
         "forecast": forecast,
+        "independent_trade_signals": signal_report,
+        "ai_trade_reviews": forecast.get("trade_reviews", []),
         "new_forecasts_added": added,
         "new_evaluations": new_evaluations,
         "performance": history["stats"],
