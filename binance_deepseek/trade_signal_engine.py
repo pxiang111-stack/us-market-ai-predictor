@@ -255,7 +255,7 @@ def update_forward_history(history, decisions, bars_by_symbol):
         "win_rate_pct": round(100 * len(wins) / len(closed), 2) if closed else None,
         "net_R_total": round(sum(x["net_R"] for x in closed), 3),
         "profit_factor": round(gains / losses, 3) if losses else None,
-        "fee_assumption": "往返名义金额0.2%，未计滑点",
+        "fee_assumption": "入场与出场分别按成交名义金额0.1%计费；未计滑点、价差与资金费率",
         "status_note": "前向实盘模拟记录，不是历史回测；样本不足时不计算胜率",
     }
     return summary
