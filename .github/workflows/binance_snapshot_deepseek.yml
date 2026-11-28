@@ -24,6 +24,8 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: python -u binance_deepseek/analyze_snapshot.py
+      - name: Generate independent trade signals
+        run: python -u binance_deepseek/signal_engine.py
       - name: Persist forecast history
         if: success()
         run: |
@@ -44,5 +46,6 @@ jobs:
           path: |
             binance_deepseek/deepseek_result.json
             binance_deepseek/forecast_history.json
+            binance_deepseek/signal_report.json
           if-no-files-found: warn
           retention-days: 30
