@@ -1,0 +1,83 @@
+{
+  "generated_at_utc": "2026-11-28T16:04:19.416166Z",
+  "snapshot_time_utc": "2026-11-28T16:04:01.573Z",
+  "source": "Binance Spot public market-data connector",
+  "purpose": "短线机会筛选；不是自动下单或胜率预测",
+  "decisions": [
+    {
+      "symbol": "BTCUSDT",
+      "decision": "观望",
+      "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
+      "multi_timeframe": {
+        "15m": "bullish",
+        "1h": "mixed",
+        "4h": "bearish"
+      },
+      "indicators": {
+        "rsi_not_used": "避免单一超买超卖作为入场依据",
+        "atr14_15m": 160.04285714,
+        "relative_volume": 1.885,
+        "taker_buy_ratio": 0.589,
+        "last_closed_15m_close": 59496.72,
+        "latest_spot_price": 59504.92
+      },
+      "levels": {
+        "prior_8bar_high": 59450.0,
+        "prior_8bar_low": 58934.56
+      },
+      "setup": null,
+      "data_quality": "ok",
+      "score_note": "规则条件状态，不是胜率或收益概率"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "decision": "观望",
+      "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
+      "multi_timeframe": {
+        "15m": "mixed",
+        "1h": "mixed",
+        "4h": "bearish"
+      },
+      "indicators": {
+        "rsi_not_used": "避免单一超买超卖作为入场依据",
+        "atr14_15m": 5.61,
+        "relative_volume": 1.164,
+        "taker_buy_ratio": 0.672,
+        "last_closed_15m_close": 1650.94,
+        "latest_spot_price": 1651.02
+      },
+      "levels": {
+        "prior_8bar_high": 1653.45,
+        "prior_8bar_low": 1634.62
+      },
+      "setup": null,
+      "data_quality": "ok",
+      "score_note": "规则条件状态，不是胜率或收益概率"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "decision": "观望",
+      "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
+      "multi_timeframe": {
+        "15m": "bullish",
+        "1h": "mixed",
+        "4h": "bearish"
+      },
+      "indicators": {
+        "rsi_not_used": "避免单一超买超卖作为入场依据",
+        "atr14_15m": 1.50714286,
+        "relative_volume": 0.659,
+        "taker_buy_ratio": 0.694,
+        "last_closed_15m_close": 552.49,
+        "latest_spot_price": 552.39
+      },
+      "levels": {
+        "prior_8bar_high": 552.71,
+        "prior_8bar_low": 548.28
+      },
+      "setup": null,
+      "data_quality": "ok",
+      "score_note": "规则条件状态，不是胜率或收益概率"
+    }
+  ]
+}
