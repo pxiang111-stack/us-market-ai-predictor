@@ -4,6 +4,8 @@ on:
     paths:
       - 'binance_deepseek/snapshot.json'
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -20,25 +22,8 @@ jobs:
           python-version: '3.11'
       - name: Install DeepSeek client
         run: python -m pip install 'openai>=1.50'
-      - name: Probe official Binance public data endpoints
-        continue-on-error: true
-        run: |
-          python - <<'PY'
-          import urllib.request
-          urls = [
-              "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",
-              "https://api1.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-              "https://api2.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-          ]
-          for url in urls:
-              try:
-                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                  with urllib.request.urlopen(req, timeout=12) as r:
-                      body = r.read(500).decode("utf-8", "replace")
-                      print(f"PROBE_OK {url} HTTP={r.status} BODY={body}")
-              except Exception as e:
-                  print(f"PROBE_FAIL {url} ERROR={type(e).__name__}: {e}")
-          PY
+      - name: Fetch live Binance market snapshot
+        run: python -u binance_deepseek/fetch_snapshot.py
       - name: Generate independent trade signals
         run: python -u binance_deepseek/trade_signal_engine.py
       - name: Validate, forecast and evaluate
@@ -50,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add binance_deepseek/forecast_history.json binance_deepseek/signal_report.json
+          git add binance_deepseek/snapshot.json binance_deepseek/forecast_history.json binance_deepseek/signal_report.json
           if git diff --cached --quiet; then
             echo "No forecast history changes"
           else
