@@ -139,12 +139,12 @@ def run(b,sigs,start,end):
             if j==last:exitp=x["c"]; reason="time"; exit_i=j
         gross=(exitp-entry)/risk if side=="long" else (entry-exitp)/risk
         fee=FEE*(entry+exitp)/risk
-        trades.append({"side":side,"net_R":round(gross-fee,4),"gross_R":round(gross,4),"exit":reason})
+        trades.append({"side":side,"net_R":round(gross-fee,4),"gross_R":round(gross,4),"fee_R":round(fee,4),"exit":reason})
         free=exit_i+1
     return trades
 
 def stats(t):
-    if not t:return {"trades":0,"wins":0,"win_rate_pct":None,"net_R":0,"avg_net_R":None,"profit_factor":None,"max_drawdown_R":None}
+    if not t:return {"trades":0,"wins":0,"win_rate_pct":None,"gross_R_total":0,"fees_R_total":0,"net_R":0,"avg_gross_R":None,"avg_net_R":None,"profit_factor":None,"max_drawdown_R":None}
     v=[x["net_R"] for x in t]; wins=sum(x>0 for x in v); gp=sum(x for x in v if x>0); gl=-sum(x for x in v if x<0)
     eq=peak=dd=0
     for x in v:eq+=x; peak=max(peak,eq); dd=max(dd,peak-eq)
