@@ -148,7 +148,7 @@ def stats(t):
     v=[x["net_R"] for x in t]; wins=sum(x>0 for x in v); gp=sum(x for x in v if x>0); gl=-sum(x for x in v if x<0)
     eq=peak=dd=0
     for x in v:eq+=x; peak=max(peak,eq); dd=max(dd,peak-eq)
-    return {"trades":len(v),"wins":wins,"win_rate_pct":round(100*wins/len(v),2),"net_R":round(sum(v),3),
+    return {"trades":len(v),"wins":wins,"win_rate_pct":round(100*wins/len(v),2),\n            "gross_R_total":round(sum(x["gross_R"] for x in t),3),"fees_R_total":round(sum(x["fee_R"] for x in t),3),\n            "net_R":round(sum(v),3),"avg_gross_R":round(sum(x["gross_R"] for x in t)/len(v),4),
             "avg_net_R":round(sum(v)/len(v),4),"profit_factor":round(gp/gl,3) if gl else None,"max_drawdown_R":round(dd,3)}
 
 def main():
