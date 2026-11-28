@@ -2,6 +2,7 @@
 """Three-strategy Binance Spot research with chronological out-of-sample split.
 
 Research-only: never generates executable orders.
+Runs separately from the 15-minute live signal pipeline.
 """
 import json, math, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
