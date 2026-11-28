@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Three-strategy Binance Spot research with chronological out-of-sample split."""
+"""Three-strategy Binance Spot research with chronological out-of-sample split.
+
+Research-only: never generates executable orders.
+"""
 import json, math, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
