@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T17:40:10.986517Z",
-  "snapshot_time_utc": "2026-11-28T17:40:10.928609Z",
+  "generated_at_utc": "2026-11-28T17:42:17.781590Z",
+  "snapshot_time_utc": "2026-11-28T17:42:17.727132Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -18,7 +18,7 @@
         "relative_volume": 1.328,
         "taker_buy_ratio": 0.382,
         "last_closed_15m_close": 59507.25,
-        "latest_spot_price": 59488.64
+        "latest_spot_price": 59471.54
       },
       "levels": {
         "prior_8bar_high": 59711.08,
@@ -42,7 +42,7 @@
         "relative_volume": 1.553,
         "taker_buy_ratio": 0.421,
         "last_closed_15m_close": 1650.76,
-        "latest_spot_price": 1649.34
+        "latest_spot_price": 1649.02
       },
       "levels": {
         "prior_8bar_high": 1657.25,
@@ -66,7 +66,7 @@
         "relative_volume": 2.394,
         "taker_buy_ratio": 0.595,
         "last_closed_15m_close": 553.1,
-        "latest_spot_price": 552.91
+        "latest_spot_price": 552.63
       },
       "levels": {
         "prior_8bar_high": 554.23,
