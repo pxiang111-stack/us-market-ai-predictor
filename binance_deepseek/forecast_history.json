@@ -1404,6 +1404,114 @@
       "target_price": 557.15,
       "invalidation_price": 547.92,
       "rationale": "24h小幅上涨但4h偏空，量能一般，24小时更可能在547.92-557.15区间内整理。"
+    },
+    {
+      "forecast_id": "980e3c3fc2964de45892",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 45,
+      "reference_price": 59350.79,
+      "target_price": 59450.0,
+      "invalidation_price": 59220.72,
+      "rationale": "15分钟自58934.56低点反弹后在高位窄幅整理，最近一根缩量收阴，taker买入占比约0.446偏低，短线缺乏方向。"
+    },
+    {
+      "forecast_id": "cfdea623695ac088b344",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 4,
+      "direction": "down",
+      "confidence": 50,
+      "reference_price": 59350.79,
+      "target_price": 58934.56,
+      "invalidation_price": 59711.08,
+      "rationale": "4小时结构偏空，24小时跌0.36%，反弹量能萎缩，若无法收复59711.08前高，易回测24小时低点。"
+    },
+    {
+      "forecast_id": "b9ec30d0899bbe08b0c5",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 24,
+      "direction": "sideways",
+      "confidence": 40,
+      "reference_price": 59350.79,
+      "target_price": 60266.01,
+      "invalidation_price": 58934.56,
+      "rationale": "价格处于58934.56-60266.01宽幅区间中部，多周期信号混合，缺乏突破动能，倾向区间震荡。"
+    },
+    {
+      "forecast_id": "c91a8afed1bbb9c6f1e1",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 45,
+      "reference_price": 1644.39,
+      "target_price": 1657.25,
+      "invalidation_price": 1643.33,
+      "rationale": "15分钟自1634.62反弹后回落，最近一根收阴，taker买入占比约0.405偏弱，短线震荡。"
+    },
+    {
+      "forecast_id": "c698865e3f4b32e4e55d",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 4,
+      "direction": "down",
+      "confidence": 50,
+      "reference_price": 1644.39,
+      "target_price": 1634.62,
+      "invalidation_price": 1657.25,
+      "rationale": "4小时偏空，24小时跌0.89%弱于BTC，反弹未能站稳1657.25，倾向回测24小时低点。"
+    },
+    {
+      "forecast_id": "76c03096eeb9a821eacd",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 24,
+      "direction": "sideways",
+      "confidence": 40,
+      "reference_price": 1644.39,
+      "target_price": 1675.74,
+      "invalidation_price": 1634.62,
+      "rationale": "处于1634.62-1675.74区间下部，主动买盘偏弱但下方有承接，倾向低位震荡。"
+    },
+    {
+      "forecast_id": "46459bb208b1cf89f2a3",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 1,
+      "direction": "up",
+      "confidence": 45,
+      "reference_price": 551.41,
+      "target_price": 554.3,
+      "invalidation_price": 550.5,
+      "rationale": "15分钟结构偏强，taker买入占比约0.557为三者最高，最近一根小幅收阴但守住550.5上方。"
+    },
+    {
+      "forecast_id": "5eddf5762f4113f5ca8b",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 4,
+      "direction": "sideways",
+      "confidence": 45,
+      "reference_price": 551.41,
+      "target_price": 557.15,
+      "invalidation_price": 547.92,
+      "rationale": "24小时逆势涨0.32%相对抗跌，但4小时偏空，短线在547.92-557.15区间内震荡概率较高。"
+    },
+    {
+      "forecast_id": "8aeff7755bc306158289",
+      "forecast_time_utc": "2026-11-28T17:46:09.449691Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 24,
+      "direction": "sideways",
+      "confidence": 40,
+      "reference_price": 551.41,
+      "target_price": 557.15,
+      "invalidation_price": 547.92,
+      "rationale": "整体跟随大盘但相对强势，缺乏明确突破，倾向在24小时高低点区间内整理。"
     }
   ],
   "evaluations": [
@@ -1842,5 +1950,5 @@
       "avg_abs_return_pct": null
     }
   ],
-  "updated_at_utc": "2026-11-28T17:42:42.862164Z"
+  "updated_at_utc": "2026-11-28T17:46:16.692974Z"
 }

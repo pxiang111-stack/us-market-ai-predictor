@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T17:42:17.781590Z",
-  "snapshot_time_utc": "2026-11-28T17:42:17.727132Z",
+  "generated_at_utc": "2026-11-28T17:46:09.513788Z",
+  "snapshot_time_utc": "2026-11-28T17:46:09.449691Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -9,16 +9,16 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bullish",
+        "15m": "mixed",
         "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 149.90285714,
-        "relative_volume": 1.328,
-        "taker_buy_ratio": 0.382,
-        "last_closed_15m_close": 59507.25,
-        "latest_spot_price": 59471.54
+        "atr14_15m": 150.14785714,
+        "relative_volume": 0.339,
+        "taker_buy_ratio": 0.446,
+        "last_closed_15m_close": 59453.2,
+        "latest_spot_price": 59350.79
       },
       "levels": {
         "prior_8bar_high": 59711.08,
@@ -33,16 +33,16 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bullish",
+        "15m": "mixed",
         "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 5.12928571,
-        "relative_volume": 1.553,
-        "taker_buy_ratio": 0.421,
-        "last_closed_15m_close": 1650.76,
-        "latest_spot_price": 1649.02
+        "atr14_15m": 5.09857143,
+        "relative_volume": 0.635,
+        "taker_buy_ratio": 0.405,
+        "last_closed_15m_close": 1649.02,
+        "latest_spot_price": 1644.39
       },
       "levels": {
         "prior_8bar_high": 1657.25,
@@ -62,14 +62,14 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 1.40142857,
-        "relative_volume": 2.394,
-        "taker_buy_ratio": 0.595,
-        "last_closed_15m_close": 553.1,
-        "latest_spot_price": 552.63
+        "atr14_15m": 1.41642857,
+        "relative_volume": 0.999,
+        "taker_buy_ratio": 0.557,
+        "last_closed_15m_close": 552.49,
+        "latest_spot_price": 551.41
       },
       "levels": {
-        "prior_8bar_high": 554.23,
+        "prior_8bar_high": 554.3,
         "prior_8bar_low": 550.5
       },
       "setup": null,
