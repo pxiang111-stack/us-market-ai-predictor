@@ -47,5 +47,6 @@ jobs:
             echo "No report changes."
           else
             git commit -m "Update DeepSeek daily and weekly committee reports"
+            git pull --rebase origin main
             git push
           fi
