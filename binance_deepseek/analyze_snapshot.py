@@ -17,7 +17,7 @@ def parse_time(value):
 
 def validate_snapshot(data):
     allowed_sources = {
-        "Binance Spot public-market-data connector",
+        "Binance Spot public market-data connector",
         "Binance Spot official public market-data mirror (data-api.binance.vision)",
     }
     if data.get("source") not in allowed_sources or data.get("api_key_used") is not False:
