@@ -32,7 +32,7 @@ jobs:
         run: python -m pip install -r gemini_committee/requirements.txt
       - name: Compile committee Python modules
         run: python -m compileall -q gemini_committee
-      - name: Run 30-ticker DeepSeek committee
+      - name: Run 31-ticker DeepSeek committee
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           BARK_KEY: ${{ secrets.BARK_KEY }}
@@ -42,9 +42,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gemini_committee/daily_report.json gemini_committee/daily_report.md
+          git add gemini_committee/weekly_outlook.json gemini_committee/weekly_outlook.md
           if git diff --cached --quiet; then
             echo "No report changes."
           else
-            git commit -m "Update 30-ticker DeepSeek committee report"
+            git commit -m "Update DeepSeek daily and weekly committee reports"
             git push
           fi
