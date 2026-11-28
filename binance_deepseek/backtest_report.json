@@ -1,0 +1,743 @@
+{
+  "generated_at_utc": "2026-11-28T16:15:19.517Z",
+  "source": "Binance Spot public market-data connector",
+  "period_days": 30,
+  "method": {
+    "entry": "次根15m开盘成交，避免同根收盘成交的前视偏差",
+    "signal": "15m/1h/4h EMA8/EMA21同向 + 15m收盘突破前8根高低点 + 当前成交量至少为前20根均量1.3倍 + 主动买卖占比确认",
+    "stop": "信号K线及近8根结构极值与1.2倍ATR取更宽止损",
+    "target": "1.5R",
+    "max_holding": "16根15m K线（4小时），超时按收盘退出",
+    "same_bar": "同一根同时触及止损和止盈时按止损先成交，保守处理",
+    "fees": "按入场名义金额0.1%单边、往返0.2%估算；未计滑点、资金费率和价差",
+    "limitation": "仅30天样本，3个现货标的；不能代表未来收益"
+  },
+  "results": {
+    "BTCUSDT": {
+      "bars": 2880,
+      "from": "2026-10-29T16:30:00.000Z",
+      "to": "2026-11-28T16:29:59.999Z",
+      "trades": 36,
+      "wins": 15,
+      "win_rate_pct": 41.7,
+      "total_net_R": -5.68,
+      "avg_net_R": -0.158,
+      "profit_factor": 0.68,
+      "exit_counts": {
+        "stop": 10,
+        "target_1_5R": 8,
+        "time": 18
+      },
+      "trade_log": [
+        {
+          "side": "short",
+          "time": "2026-10-30T18:59:59.999Z",
+          "gross_R": -0.369,
+          "net_R": -0.553,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-02T15:59:59.999Z",
+          "gross_R": 0.671,
+          "net_R": 0.425,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-03T02:59:59.999Z",
+          "gross_R": 0.207,
+          "net_R": -0.045,
+          "exit": "time"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-04T22:44:59.999Z",
+          "gross_R": -0.331,
+          "net_R": -0.512,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-05T22:59:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.294,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-07T12:44:59.999Z",
+          "gross_R": 0.346,
+          "net_R": -0.425,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-07T20:59:59.999Z",
+          "gross_R": -1,
+          "net_R": -2.155,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-08T20:59:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 0.74,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-09T06:44:59.999Z",
+          "gross_R": -0.01,
+          "net_R": -0.185,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-11T14:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.356,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-12T11:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.285,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-13T00:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.257,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-13T21:44:59.999Z",
+          "gross_R": -0.241,
+          "net_R": -0.382,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T02:29:59.999Z",
+          "gross_R": -0.064,
+          "net_R": -0.182,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T12:59:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.135,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T20:59:59.999Z",
+          "gross_R": 1.204,
+          "net_R": 1.088,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-15T01:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.075,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-15T07:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.136,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-16T05:59:59.999Z",
+          "gross_R": 0.205,
+          "net_R": 0.025,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-16T12:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.171,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-17T15:59:59.999Z",
+          "gross_R": 0.271,
+          "net_R": 0.175,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-18T12:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.173,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-18T22:59:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.304,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-19T17:14:59.999Z",
+          "gross_R": 0.372,
+          "net_R": 0.262,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-19T21:29:59.999Z",
+          "gross_R": -0.601,
+          "net_R": -0.695,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T01:59:59.999Z",
+          "gross_R": -0.318,
+          "net_R": -0.434,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T12:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.367,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T18:59:59.999Z",
+          "gross_R": -0.645,
+          "net_R": -0.746,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-21T02:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.313,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-23T13:59:59.999Z",
+          "gross_R": -0.782,
+          "net_R": -0.828,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-24T09:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.174,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T00:14:59.999Z",
+          "gross_R": 0.465,
+          "net_R": 0.248,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T07:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.191,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T13:59:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.138,
+          "exit": "stop"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-27T02:14:59.999Z",
+          "gross_R": 0.861,
+          "net_R": 0.7,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-28T05:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.109,
+          "exit": "target_1.5R"
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "bars": 2880,
+      "from": "2026-10-29T16:30:00.000Z",
+      "to": "2026-11-28T16:29:59.999Z",
+      "trades": 30,
+      "wins": 9,
+      "win_rate_pct": 30,
+      "total_net_R": -6.49,
+      "avg_net_R": -0.216,
+      "profit_factor": 0.56,
+      "exit_counts": {
+        "stop": 9,
+        "target_1_5R": 6,
+        "time": 15
+      },
+      "trade_log": [
+        {
+          "side": "short",
+          "time": "2026-11-03T06:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.265,
+          "exit": "stop"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-03T21:29:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.309,
+          "exit": "stop"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-04T14:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.111,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-06T07:29:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.251,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-07T15:59:59.999Z",
+          "gross_R": 0.159,
+          "net_R": -0.255,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-07T20:29:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 0.756,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-08T21:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.103,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-09T06:29:59.999Z",
+          "gross_R": 0.447,
+          "net_R": 0.284,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-10T03:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.203,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-10T09:14:59.999Z",
+          "gross_R": 0.167,
+          "net_R": -0.011,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-10T15:44:59.999Z",
+          "gross_R": -0.329,
+          "net_R": -0.377,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-12T09:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.373,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-13T02:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.319,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-13T15:14:59.999Z",
+          "gross_R": -0.209,
+          "net_R": -0.285,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T02:29:59.999Z",
+          "gross_R": -0.395,
+          "net_R": -0.48,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T13:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.296,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T20:59:59.999Z",
+          "gross_R": 0.747,
+          "net_R": 0.685,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-16T09:14:59.999Z",
+          "gross_R": -0.141,
+          "net_R": -0.261,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-17T15:44:59.999Z",
+          "gross_R": -0.196,
+          "net_R": -0.263,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-18T12:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.277,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-19T17:14:59.999Z",
+          "gross_R": -0.031,
+          "net_R": -0.112,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T01:59:59.999Z",
+          "gross_R": -0.167,
+          "net_R": -0.267,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T12:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.383,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T19:14:59.999Z",
+          "gross_R": -0.613,
+          "net_R": -0.682,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-21T03:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.051,
+          "exit": "stop"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-23T14:29:59.999Z",
+          "gross_R": -0.735,
+          "net_R": -0.765,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-24T09:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.147,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T01:44:59.999Z",
+          "gross_R": 0.368,
+          "net_R": 0.192,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T07:44:59.999Z",
+          "gross_R": -0.027,
+          "net_R": -0.161,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T13:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.157,
+          "exit": "stop"
+        }
+      ]
+    },
+    "BNBUSDT": {
+      "bars": 2880,
+      "from": "2026-10-29T16:30:00.000Z",
+      "to": "2026-11-28T16:29:59.999Z",
+      "trades": 30,
+      "wins": 12,
+      "win_rate_pct": 40,
+      "total_net_R": -1.23,
+      "avg_net_R": -0.041,
+      "profit_factor": 0.91,
+      "exit_counts": {
+        "stop": 8,
+        "target_1_5R": 8,
+        "time": 14
+      },
+      "trade_log": [
+        {
+          "side": "short",
+          "time": "2026-10-30T21:59:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.188,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-10-31T07:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.296,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-01T02:29:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.43,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-02T11:14:59.999Z",
+          "gross_R": 0.082,
+          "net_R": -0.201,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-02T15:59:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.158,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-03T02:59:59.999Z",
+          "gross_R": 0.715,
+          "net_R": 0.438,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-04T01:44:59.999Z",
+          "gross_R": -0.857,
+          "net_R": -1.023,
+          "exit": "time"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-04T22:29:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.272,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-05T23:14:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.226,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-07T15:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.831,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-09T06:44:59.999Z",
+          "gross_R": 0.06,
+          "net_R": -0.103,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-10T16:44:59.999Z",
+          "gross_R": -0.065,
+          "net_R": -0.14,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-12T05:14:59.999Z",
+          "gross_R": 0.842,
+          "net_R": 0.578,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-12T11:29:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.292,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-13T02:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.296,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-13T15:14:59.999Z",
+          "gross_R": -0.204,
+          "net_R": -0.286,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T02:29:59.999Z",
+          "gross_R": 0.085,
+          "net_R": -0.031,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T13:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.347,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-14T20:59:59.999Z",
+          "gross_R": 0.642,
+          "net_R": 0.523,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-16T04:59:59.999Z",
+          "gross_R": 0.055,
+          "net_R": -0.161,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-18T16:14:59.999Z",
+          "gross_R": 0.121,
+          "net_R": 0.011,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T01:59:59.999Z",
+          "gross_R": 0.101,
+          "net_R": -0.017,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T12:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.377,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-20T18:59:59.999Z",
+          "gross_R": -0.265,
+          "net_R": -0.373,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-21T02:44:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.346,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-24T10:29:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.16,
+          "exit": "stop"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T00:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.24,
+          "exit": "target_1.5R"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T07:44:59.999Z",
+          "gross_R": 0.035,
+          "net_R": -0.154,
+          "exit": "time"
+        },
+        {
+          "side": "short",
+          "time": "2026-11-25T13:44:59.999Z",
+          "gross_R": -1,
+          "net_R": -1.176,
+          "exit": "stop"
+        },
+        {
+          "side": "long",
+          "time": "2026-11-27T01:14:59.999Z",
+          "gross_R": 1.5,
+          "net_R": 1.235,
+          "exit": "target_1.5R"
+        }
+      ]
+    }
+  }
+}
