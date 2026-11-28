@@ -9,7 +9,6 @@ SNAP = BASE / "snapshot.json"
 OUT = BASE / "signal_report.json"
 HISTORY = BASE / "signal_history.json"
 TFS = ("15m", "1h", "4h")
-FEE_ROUND_TRIP = 0.002
 MAX_HOLD_BARS = 16
 
 
