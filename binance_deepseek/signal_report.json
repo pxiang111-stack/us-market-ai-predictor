@@ -1,54 +1,64 @@
 {
-  "generated_at_utc": "2026-11-28T23:29:52.305031Z",
-  "snapshot_time_utc": "2026-11-28T23:29:52.252104Z",
+  "generated_at_utc": "2026-11-29T00:15:04.161997Z",
+  "snapshot_time_utc": "2026-11-29T00:15:04.088774Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
     {
       "symbol": "BTCUSDT",
-      "decision": "观望",
+      "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bullish",
-        "1h": "mixed",
+        "15m": "bearish",
+        "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 92.77,
-        "relative_volume": 4.85,
-        "taker_buy_ratio": 0.656,
-        "last_closed_15m_close": 59418.5,
-        "latest_spot_price": 59382.87
+        "atr14_15m": 93.98071429,
+        "relative_volume": 0.308,
+        "taker_buy_ratio": 0.376,
+        "last_closed_15m_close": 59285.67,
+        "latest_spot_price": 59285.66
       },
       "levels": {
-        "prior_8bar_high": 59450.0,
-        "prior_8bar_low": 59162.85
+        "prior_8bar_high": 59458.01,
+        "prior_8bar_low": 59253.33
       },
-      "setup": null,
+      "setup": {
+        "side": "short",
+        "entry_trigger": 59253.33,
+        "cancel_above": 59458.01,
+        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
+      },
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     },
     {
       "symbol": "ETHUSDT",
-      "decision": "观望",
+      "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
         "15m": "mixed",
-        "1h": "mixed",
+        "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 3.65071429,
-        "relative_volume": 1.345,
-        "taker_buy_ratio": 0.615,
-        "last_closed_15m_close": 1647.45,
-        "latest_spot_price": 1646.57
+        "atr14_15m": 3.57,
+        "relative_volume": 0.266,
+        "taker_buy_ratio": 0.49,
+        "last_closed_15m_close": 1645.51,
+        "latest_spot_price": 1645.51
       },
       "levels": {
-        "prior_8bar_high": 1649.65,
-        "prior_8bar_low": 1637.82
+        "prior_8bar_high": 1649.96,
+        "prior_8bar_low": 1641.54
       },
-      "setup": null,
+      "setup": {
+        "side": "short",
+        "entry_trigger": 1641.54,
+        "cancel_above": 1649.96,
+        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
+      },
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     },
@@ -57,20 +67,20 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bullish",
+        "15m": "mixed",
         "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 0.84571429,
-        "relative_volume": 0.809,
-        "taker_buy_ratio": 0.568,
-        "last_closed_15m_close": 552.22,
-        "latest_spot_price": 552.27
+        "atr14_15m": 0.87071429,
+        "relative_volume": 0.471,
+        "taker_buy_ratio": 0.417,
+        "last_closed_15m_close": 551.64,
+        "latest_spot_price": 551.64
       },
       "levels": {
-        "prior_8bar_high": 552.65,
-        "prior_8bar_low": 549.51
+        "prior_8bar_high": 552.9,
+        "prior_8bar_low": 550.22
       },
       "setup": null,
       "data_quality": "ok",
