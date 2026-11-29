@@ -2592,6 +2592,114 @@
       "target_price": 554.3,
       "invalidation_price": 547.92,
       "rationale": "24小时变化仅-0.085%，价格在547.92-554.3区间内反复，缺乏趋势动能，预计维持区间震荡。"
+    },
+    {
+      "forecast_id": "814b910a2892d83ac025",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 55,
+      "reference_price": 59424.7,
+      "target_price": 59548.1,
+      "invalidation_price": 59246.01,
+      "rationale": "最近16根15m自59171回升至59444，末根放量收高但接近前高59431.86与59548.1阻力，1h混合、4h偏空，短线区间震荡。"
+    },
+    {
+      "forecast_id": "515e58736ebe4d595661",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 4,
+      "direction": "sideways",
+      "confidence": 50,
+      "reference_price": 59424.7,
+      "target_price": 59548.1,
+      "invalidation_price": 58934.56,
+      "rationale": "4h仍偏空但24h低点58934.56附近有承接，价格在58934-59919区间内反复，缺乏方向性突破。"
+    },
+    {
+      "forecast_id": "63d0e7d99af5329e3657",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 24,
+      "direction": "down",
+      "confidence": 45,
+      "reference_price": 59424.7,
+      "target_price": 58934.56,
+      "invalidation_price": 59919.83,
+      "rationale": "24h跌0.6%，4h趋势偏空，反弹量能有限，若无法收复59919.83则倾向回测24h低点。"
+    },
+    {
+      "forecast_id": "eb6e2fda982f2c576495",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 52,
+      "reference_price": 1646.17,
+      "target_price": 1650.2,
+      "invalidation_price": 1641.48,
+      "rationale": "末根15m放量上冲1650.2后回落，1h与4h偏空，短线在1641.48-1650.2窄幅震荡。"
+    },
+    {
+      "forecast_id": "d89826f78b49609d130d",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 4,
+      "direction": "down",
+      "confidence": 48,
+      "reference_price": 1646.17,
+      "target_price": 1634.62,
+      "invalidation_price": 1661.75,
+      "rationale": "1h、4h均偏空，反弹相对成交量仅0.8偏弱，倾向回测24h低点1634.62。"
+    },
+    {
+      "forecast_id": "48bdf7af11cb214fd3c0",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 24,
+      "direction": "down",
+      "confidence": 45,
+      "reference_price": 1646.17,
+      "target_price": 1634.62,
+      "invalidation_price": 1661.75,
+      "rationale": "24h跌0.68%，多周期偏空，若不能站上1661.75则维持弱势下探。"
+    },
+    {
+      "forecast_id": "a8ed5051fd25bebb6053",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 55,
+      "reference_price": 551.62,
+      "target_price": 552.79,
+      "invalidation_price": 550.29,
+      "rationale": "末根15m放量至552.79后回落收551.69，taker买入占比仅0.375偏弱，短线550.29-552.79震荡。"
+    },
+    {
+      "forecast_id": "ebc7379db4078bb809fa",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 4,
+      "direction": "sideways",
+      "confidence": 50,
+      "reference_price": 551.62,
+      "target_price": 554.3,
+      "invalidation_price": 547.92,
+      "rationale": "1h、4h偏空但24h仅跌0.17%，价格在547.92-554.3区间内反复，方向不明。"
+    },
+    {
+      "forecast_id": "f6717d625aecbcd790c1",
+      "forecast_time_utc": "2026-11-29T05:40:10.618339Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 24,
+      "direction": "down",
+      "confidence": 42,
+      "reference_price": 551.62,
+      "target_price": 547.92,
+      "invalidation_price": 554.3,
+      "rationale": "多周期偏空且主动买入占比偏低，若无法突破554.3则倾向回测24h低点547.92。"
     }
   ],
   "evaluations": [
@@ -4529,6 +4637,51 @@
       "actual_direction": "up",
       "correct": false,
       "confidence_score": 53
+    },
+    {
+      "forecast_id": "0e061a55be75b836cc06",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 4,
+      "forecast_time_utc": "2026-11-29T01:29:46.362374Z",
+      "evaluation_time_utc": "2026-11-29T05:40:10.618339Z",
+      "elapsed_hours": 4.173,
+      "reference_price": 59171.72,
+      "actual_price": 59424.7,
+      "actual_return_pct": 0.42754,
+      "predicted_direction": "down",
+      "actual_direction": "up",
+      "correct": false,
+      "confidence_score": 52
+    },
+    {
+      "forecast_id": "d535fe49c282262cfa67",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 4,
+      "forecast_time_utc": "2026-11-29T01:29:46.362374Z",
+      "evaluation_time_utc": "2026-11-29T05:40:10.618339Z",
+      "elapsed_hours": 4.173,
+      "reference_price": 1640.11,
+      "actual_price": 1646.17,
+      "actual_return_pct": 0.36949,
+      "predicted_direction": "down",
+      "actual_direction": "up",
+      "correct": false,
+      "confidence_score": 52
+    },
+    {
+      "forecast_id": "a7b4746414b4c8cfb729",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 4,
+      "forecast_time_utc": "2026-11-29T01:29:46.362374Z",
+      "evaluation_time_utc": "2026-11-29T05:40:10.618339Z",
+      "elapsed_hours": 4.173,
+      "reference_price": 550.68,
+      "actual_price": 551.62,
+      "actual_return_pct": 0.1707,
+      "predicted_direction": "down",
+      "actual_direction": "up",
+      "correct": false,
+      "confidence_score": 52
     }
   ],
   "stats": [
@@ -4543,10 +4696,10 @@
     {
       "symbol": "BTCUSDT",
       "horizon_hours": 4,
-      "samples": 20,
+      "samples": 21,
       "correct": 5,
-      "accuracy_pct": 25.0,
-      "avg_abs_return_pct": 0.19348
+      "accuracy_pct": 23.81,
+      "avg_abs_return_pct": 0.20463
     },
     {
       "symbol": "BTCUSDT",
@@ -4567,10 +4720,10 @@
     {
       "symbol": "ETHUSDT",
       "horizon_hours": 4,
-      "samples": 20,
+      "samples": 21,
       "correct": 9,
-      "accuracy_pct": 45.0,
-      "avg_abs_return_pct": 0.166
+      "accuracy_pct": 42.86,
+      "avg_abs_return_pct": 0.17569
     },
     {
       "symbol": "ETHUSDT",
@@ -4591,10 +4744,10 @@
     {
       "symbol": "BNBUSDT",
       "horizon_hours": 4,
-      "samples": 20,
+      "samples": 21,
       "correct": 8,
-      "accuracy_pct": 40.0,
-      "avg_abs_return_pct": 0.18142
+      "accuracy_pct": 38.1,
+      "avg_abs_return_pct": 0.18091
     },
     {
       "symbol": "BNBUSDT",
@@ -4605,5 +4758,5 @@
       "avg_abs_return_pct": null
     }
   ],
-  "updated_at_utc": "2026-11-29T05:16:50.079016Z"
+  "updated_at_utc": "2026-11-29T05:40:17.603403Z"
 }
