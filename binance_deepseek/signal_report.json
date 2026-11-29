@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T22:15:46.171929Z",
-  "snapshot_time_utc": "2026-11-29T22:15:46.110057Z",
+  "generated_at_utc": "2026-11-29T23:12:35.323398Z",
+  "snapshot_time_utc": "2026-11-29T23:12:35.248466Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -14,15 +14,15 @@
         "4h": "mixed"
       },
       "indicators": {
-        "atr14_15m": 234.11857143,
-        "relative_volume": 4.042,
-        "taker_buy_ratio": 0.454,
-        "last_closed_15m_close": 59318.01,
-        "latest_spot_price": 59345.46
+        "atr14_15m": 238.31928571,
+        "relative_volume": 1.1,
+        "taker_buy_ratio": 0.48,
+        "last_closed_15m_close": 59400.0,
+        "latest_spot_price": 58984.03
       },
       "levels": {
-        "prior_8bar_high": 60548.27,
-        "prior_8bar_low": 59233.27
+        "prior_8bar_high": 60283.63,
+        "prior_8bar_low": 59200.0
       },
       "setup": null,
       "data_quality": "ok",
@@ -38,15 +38,15 @@
         "4h": "mixed"
       },
       "indicators": {
-        "atr14_15m": 7.11142857,
-        "relative_volume": 1.666,
-        "taker_buy_ratio": 0.458,
-        "last_closed_15m_close": 1636.37,
-        "latest_spot_price": 1636.62
+        "atr14_15m": 7.73571429,
+        "relative_volume": 0.743,
+        "taker_buy_ratio": 0.558,
+        "last_closed_15m_close": 1639.49,
+        "latest_spot_price": 1629.04
       },
       "levels": {
-        "prior_8bar_high": 1671.14,
-        "prior_8bar_low": 1635.22
+        "prior_8bar_high": 1665.82,
+        "prior_8bar_low": 1631.29
       },
       "setup": null,
       "data_quality": "ok",
@@ -62,15 +62,15 @@
         "4h": "mixed"
       },
       "indicators": {
-        "atr14_15m": 2.07928571,
-        "relative_volume": 0.84,
-        "taker_buy_ratio": 0.313,
-        "last_closed_15m_close": 548.72,
-        "latest_spot_price": 548.88
+        "atr14_15m": 2.12714286,
+        "relative_volume": 0.262,
+        "taker_buy_ratio": 0.27,
+        "last_closed_15m_close": 549.77,
+        "latest_spot_price": 547.29
       },
       "levels": {
-        "prior_8bar_high": 559.26,
-        "prior_8bar_low": 548.67
+        "prior_8bar_high": 557.58,
+        "prior_8bar_low": 547.6
       },
       "setup": null,
       "data_quality": "ok",
