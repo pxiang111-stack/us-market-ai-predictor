@@ -14,8 +14,8 @@
       "entry_time_ms": 1795941000000,
       "risk_per_unit": 812.4500000000044,
       "target_1_5R": 57615.92499999999,
-      "bars_held": 8,
-      "last_processed_open_time_ms": 1795947300000
+      "bars_held": 12,
+      "last_processed_open_time_ms": 1795950900000
     },
     {
       "signal_id": "BNBUSDT|short|1795940100000",
@@ -30,9 +30,9 @@
       "entry_time_ms": 1795941000000,
       "risk_per_unit": 5.840000000000032,
       "target_1_5R": 538.75,
-      "bars_held": 8,
-      "last_processed_open_time_ms": 1795947300000
+      "bars_held": 12,
+      "last_processed_open_time_ms": 1795950900000
     }
   ],
-  "updated_at_utc": "2026-11-29T10:36:43.090775Z"
+  "updated_at_utc": "2026-11-29T11:31:44.028122Z"
 }
