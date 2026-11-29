@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Three-strategy Binance Spot research with chronological out-of-sample split.
+Persistence uses a rebased workflow commit to avoid racing other pipeline writes.
 
 Research-only: never generates executable orders.
 Runs separately from the 15-minute live signal pipeline.
