@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T14:37:19.335270Z",
-  "snapshot_time_utc": "2026-11-29T14:37:19.199690Z",
+  "generated_at_utc": "2026-11-29T15:25:09.706543Z",
+  "snapshot_time_utc": "2026-11-29T15:25:09.652677Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -10,19 +10,19 @@
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
         "15m": "bullish",
-        "1h": "mixed",
+        "1h": "bullish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 321.73142857,
-        "relative_volume": 0.478,
-        "taker_buy_ratio": 0.56,
-        "last_closed_15m_close": 59672.19,
-        "latest_spot_price": 59793.46
+        "atr14_15m": 320.26,
+        "relative_volume": 0.53,
+        "taker_buy_ratio": 0.546,
+        "last_closed_15m_close": 59872.16,
+        "latest_spot_price": 59931.3
       },
       "levels": {
-        "prior_8bar_high": 60102.51,
-        "prior_8bar_low": 58700.02
+        "prior_8bar_high": 60189.81,
+        "prior_8bar_low": 58862.0
       },
       "setup": null,
       "data_quality": "ok",
@@ -38,15 +38,15 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 10.19285714,
-        "relative_volume": 0.585,
-        "taker_buy_ratio": 0.434,
-        "last_closed_15m_close": 1651.96,
-        "latest_spot_price": 1656.74
+        "atr14_15m": 9.555,
+        "relative_volume": 0.476,
+        "taker_buy_ratio": 0.546,
+        "last_closed_15m_close": 1656.63,
+        "latest_spot_price": 1659.15
       },
       "levels": {
         "prior_8bar_high": 1668.03,
-        "prior_8bar_low": 1624.81
+        "prior_8bar_low": 1632.64
       },
       "setup": null,
       "data_quality": "ok",
@@ -57,20 +57,20 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bullish",
+        "15m": "mixed",
         "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 2.63285714,
-        "relative_volume": 0.793,
-        "taker_buy_ratio": 0.623,
-        "last_closed_15m_close": 552.39,
-        "latest_spot_price": 553.07
+        "atr14_15m": 2.54214286,
+        "relative_volume": 0.917,
+        "taker_buy_ratio": 0.56,
+        "last_closed_15m_close": 551.98,
+        "latest_spot_price": 552.07
       },
       "levels": {
         "prior_8bar_high": 556.36,
-        "prior_8bar_low": 544.73
+        "prior_8bar_low": 546.97
       },
       "setup": null,
       "data_quality": "ok",
