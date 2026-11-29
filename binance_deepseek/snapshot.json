@@ -1,57 +1,18 @@
 {
-  "fetched_at_utc": "2026-11-29T13:47:47.809090Z",
+  "fetched_at_utc": "2026-11-29T14:37:19.199690Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "api_key_used": false,
   "interval": "15m",
   "symbols": [
     {
       "symbol": "BTCUSDT",
-      "last_price": 59501.34,
-      "change_24h_pct": 0.804,
+      "last_price": 59793.46,
+      "change_24h_pct": 0.812,
       "high_24h": 60102.51,
       "low_24h": 58237.0,
-      "quote_volume_24h": 772344649.5186613,
-      "trades_24h": 2653441,
+      "quote_volume_24h": 795050489.1858495,
+      "trades_24h": 2781917,
       "recent_15m_klines": [
-        {
-          "open_time_ms": 1795945500000,
-          "open": 58600.01,
-          "high": 58644.56,
-          "low": 58456.12,
-          "close": 58644.56,
-          "base_volume": 153.69122,
-          "close_time_ms": 1795946399999,
-          "quote_volume": 8996569.2903055,
-          "trades": 46422,
-          "taker_buy_base": 74.80499,
-          "taker_buy_quote": 4378826.5263281
-        },
-        {
-          "open_time_ms": 1795946400000,
-          "open": 58644.55,
-          "high": 58654.8,
-          "low": 58513.04,
-          "close": 58627.66,
-          "base_volume": 116.68606,
-          "close_time_ms": 1795947299999,
-          "quote_volume": 6838892.5204239,
-          "trades": 45351,
-          "taker_buy_base": 46.52444,
-          "taker_buy_quote": 2726522.2297565
-        },
-        {
-          "open_time_ms": 1795947300000,
-          "open": 58627.67,
-          "high": 58641.1,
-          "low": 58237.0,
-          "close": 58449.03,
-          "base_volume": 385.63096,
-          "close_time_ms": 1795948199999,
-          "quote_volume": 22522414.8340165,
-          "trades": 93768,
-          "taker_buy_base": 175.56909,
-          "taker_buy_quote": 10251298.8296654
-        },
         {
           "open_time_ms": 1795948200000,
           "open": 58449.03,
@@ -220,49 +181,49 @@
           "trades": 113452,
           "taker_buy_base": 224.66998,
           "taker_buy_quote": 13439830.9370031
+        },
+        {
+          "open_time_ms": 1795959900000,
+          "open": 59569.78,
+          "high": 59712.33,
+          "low": 59389.19,
+          "close": 59678.33,
+          "base_volume": 269.28956,
+          "close_time_ms": 1795960799999,
+          "quote_volume": 16039689.3922406,
+          "trades": 89315,
+          "taker_buy_base": 128.69879,
+          "taker_buy_quote": 7666478.6689752
+        },
+        {
+          "open_time_ms": 1795960800000,
+          "open": 59676.75,
+          "high": 59785.42,
+          "low": 59586.0,
+          "close": 59596.02,
+          "base_volume": 190.63362,
+          "close_time_ms": 1795961699999,
+          "quote_volume": 11377328.6239982,
+          "trades": 63478,
+          "taker_buy_base": 84.4602,
+          "taker_buy_quote": 5041939.7877972
+        },
+        {
+          "open_time_ms": 1795961700000,
+          "open": 59596.01,
+          "high": 59700.0,
+          "low": 59560.87,
+          "close": 59672.19,
+          "base_volume": 134.67416,
+          "close_time_ms": 1795962599999,
+          "quote_volume": 8031957.1040511,
+          "trades": 52380,
+          "taker_buy_base": 75.38251,
+          "taker_buy_quote": 4495684.5155064
         }
       ],
       "klines_by_interval": {
         "15m": [
-          {
-            "open_time_ms": 1795870800000,
-            "open": 59204.38,
-            "high": 59279.28,
-            "low": 59189.42,
-            "close": 59234.99,
-            "base_volume": 60.72987,
-            "close_time_ms": 1795871699999,
-            "quote_volume": 3597836.7886086,
-            "trades": 19444,
-            "taker_buy_base": 30.83337,
-            "taker_buy_quote": 1826661.1528748
-          },
-          {
-            "open_time_ms": 1795871700000,
-            "open": 59235.0,
-            "high": 59238.54,
-            "low": 59133.79,
-            "close": 59226.02,
-            "base_volume": 81.34621,
-            "close_time_ms": 1795872599999,
-            "quote_volume": 4813883.37061,
-            "trades": 23336,
-            "taker_buy_base": 25.65809,
-            "taker_buy_quote": 1518388.9181563
-          },
-          {
-            "open_time_ms": 1795872600000,
-            "open": 59226.02,
-            "high": 59367.24,
-            "low": 58970.11,
-            "close": 59038.8,
-            "base_volume": 290.0414,
-            "close_time_ms": 1795873499999,
-            "quote_volume": 17136059.0079587,
-            "trades": 64540,
-            "taker_buy_base": 130.19513,
-            "taker_buy_quote": 7693682.0803615
-          },
           {
             "open_time_ms": 1795873500000,
             "open": 59038.79,
@@ -1510,22 +1471,48 @@
             "trades": 113452,
             "taker_buy_base": 224.66998,
             "taker_buy_quote": 13439830.9370031
+          },
+          {
+            "open_time_ms": 1795959900000,
+            "open": 59569.78,
+            "high": 59712.33,
+            "low": 59389.19,
+            "close": 59678.33,
+            "base_volume": 269.28956,
+            "close_time_ms": 1795960799999,
+            "quote_volume": 16039689.3922406,
+            "trades": 89315,
+            "taker_buy_base": 128.69879,
+            "taker_buy_quote": 7666478.6689752
+          },
+          {
+            "open_time_ms": 1795960800000,
+            "open": 59676.75,
+            "high": 59785.42,
+            "low": 59586.0,
+            "close": 59596.02,
+            "base_volume": 190.63362,
+            "close_time_ms": 1795961699999,
+            "quote_volume": 11377328.6239982,
+            "trades": 63478,
+            "taker_buy_base": 84.4602,
+            "taker_buy_quote": 5041939.7877972
+          },
+          {
+            "open_time_ms": 1795961700000,
+            "open": 59596.01,
+            "high": 59700.0,
+            "low": 59560.87,
+            "close": 59672.19,
+            "base_volume": 134.67416,
+            "close_time_ms": 1795962599999,
+            "quote_volume": 8031957.1040511,
+            "trades": 52380,
+            "taker_buy_base": 75.38251,
+            "taker_buy_quote": 4495684.5155064
           }
         ],
         "1h": [
-          {
-            "open_time_ms": 1795600800000,
-            "open": 59086.0,
-            "high": 59197.66,
-            "low": 58783.24,
-            "close": 58900.0,
-            "base_volume": 871.60884,
-            "close_time_ms": 1795604399999,
-            "quote_volume": 51428880.8912829,
-            "trades": 287419,
-            "taker_buy_base": 387.17453,
-            "taker_buy_quote": 22844877.8052781
-          },
           {
             "open_time_ms": 1795604400000,
             "open": 58900.01,
@@ -2799,6 +2786,19 @@
             "trades": 171567,
             "taker_buy_base": 388.82318,
             "taker_buy_quote": 22900060.2137141
+          },
+          {
+            "open_time_ms": 1795957200000,
+            "open": 58962.7,
+            "high": 60102.51,
+            "low": 58862.0,
+            "close": 59678.33,
+            "base_volume": 2175.64482,
+            "close_time_ms": 1795960799999,
+            "quote_volume": 129804870.0957561,
+            "trades": 385084,
+            "taker_buy_base": 1075.367,
+            "taker_buy_quote": 64153891.7167886
           }
         ],
         "4h": [
@@ -4094,52 +4094,13 @@
     },
     {
       "symbol": "ETHUSDT",
-      "last_price": 1652.61,
-      "change_24h_pct": 0.794,
+      "last_price": 1656.74,
+      "change_24h_pct": 0.58,
       "high_24h": 1668.03,
       "low_24h": 1603.23,
-      "quote_volume_24h": 312096864.453345,
-      "trades_24h": 1406676,
+      "quote_volume_24h": 323221864.351985,
+      "trades_24h": 1458987,
       "recent_15m_klines": [
-        {
-          "open_time_ms": 1795945500000,
-          "open": 1620.51,
-          "high": 1621.89,
-          "low": 1616.21,
-          "close": 1621.71,
-          "base_volume": 1939.1294,
-          "close_time_ms": 1795946399999,
-          "quote_volume": 3139517.259549,
-          "trades": 19779,
-          "taker_buy_base": 1091.8643,
-          "taker_buy_quote": 1768171.764864
-        },
-        {
-          "open_time_ms": 1795946400000,
-          "open": 1621.71,
-          "high": 1622.18,
-          "low": 1612.63,
-          "close": 1617.68,
-          "base_volume": 2850.4775,
-          "close_time_ms": 1795947299999,
-          "quote_volume": 4608428.126273,
-          "trades": 28958,
-          "taker_buy_base": 1246.9986,
-          "taker_buy_quote": 2015773.035215
-        },
-        {
-          "open_time_ms": 1795947300000,
-          "open": 1617.7,
-          "high": 1618.04,
-          "low": 1603.23,
-          "close": 1612.34,
-          "base_volume": 10608.5993,
-          "close_time_ms": 1795948199999,
-          "quote_volume": 17067787.03008,
-          "trades": 62584,
-          "taker_buy_base": 4382.5267,
-          "taker_buy_quote": 7049862.349664
-        },
         {
           "open_time_ms": 1795948200000,
           "open": 1612.34,
@@ -4308,49 +4269,49 @@
           "trades": 42850,
           "taker_buy_base": 2474.3662,
           "taker_buy_quote": 4098561.82563
+        },
+        {
+          "open_time_ms": 1795959900000,
+          "open": 1654.06,
+          "high": 1655.32,
+          "low": 1647.79,
+          "close": 1654.09,
+          "base_volume": 4402.3756,
+          "close_time_ms": 1795960799999,
+          "quote_volume": 7274110.453702,
+          "trades": 32221,
+          "taker_buy_base": 2256.9304,
+          "taker_buy_quote": 3730397.184062
+        },
+        {
+          "open_time_ms": 1795960800000,
+          "open": 1654.1,
+          "high": 1657.33,
+          "low": 1651.81,
+          "close": 1652.95,
+          "base_volume": 3831.1368,
+          "close_time_ms": 1795961699999,
+          "quote_volume": 6336440.218176,
+          "trades": 32356,
+          "taker_buy_base": 1814.0247,
+          "taker_buy_quote": 3000606.8961
+        },
+        {
+          "open_time_ms": 1795961700000,
+          "open": 1652.96,
+          "high": 1654.51,
+          "low": 1650.88,
+          "close": 1651.96,
+          "base_volume": 2387.8344,
+          "close_time_ms": 1795962599999,
+          "quote_volume": 3946816.911137,
+          "trades": 23450,
+          "taker_buy_base": 1037.196,
+          "taker_buy_quote": 1714233.382037
         }
       ],
       "klines_by_interval": {
         "15m": [
-          {
-            "open_time_ms": 1795870800000,
-            "open": 1647.05,
-            "high": 1650.05,
-            "low": 1646.6,
-            "close": 1648.25,
-            "base_volume": 1482.9585,
-            "close_time_ms": 1795871699999,
-            "quote_volume": 2444581.999166,
-            "trades": 18450,
-            "taker_buy_base": 642.597,
-            "taker_buy_quote": 1059398.743387
-          },
-          {
-            "open_time_ms": 1795871700000,
-            "open": 1648.24,
-            "high": 1648.53,
-            "low": 1644.41,
-            "close": 1646.23,
-            "base_volume": 883.3758,
-            "close_time_ms": 1795872599999,
-            "quote_volume": 1453794.910369,
-            "trades": 15061,
-            "taker_buy_base": 310.8024,
-            "taker_buy_quote": 511412.469786
-          },
-          {
-            "open_time_ms": 1795872600000,
-            "open": 1646.23,
-            "high": 1650.06,
-            "low": 1636.17,
-            "close": 1639.45,
-            "base_volume": 4976.6777,
-            "close_time_ms": 1795873499999,
-            "quote_volume": 8168034.489052,
-            "trades": 29728,
-            "taker_buy_base": 1911.2071,
-            "taker_buy_quote": 3136578.154824
-          },
           {
             "open_time_ms": 1795873500000,
             "open": 1639.45,
@@ -5598,22 +5559,48 @@
             "trades": 42850,
             "taker_buy_base": 2474.3662,
             "taker_buy_quote": 4098561.82563
+          },
+          {
+            "open_time_ms": 1795959900000,
+            "open": 1654.06,
+            "high": 1655.32,
+            "low": 1647.79,
+            "close": 1654.09,
+            "base_volume": 4402.3756,
+            "close_time_ms": 1795960799999,
+            "quote_volume": 7274110.453702,
+            "trades": 32221,
+            "taker_buy_base": 2256.9304,
+            "taker_buy_quote": 3730397.184062
+          },
+          {
+            "open_time_ms": 1795960800000,
+            "open": 1654.1,
+            "high": 1657.33,
+            "low": 1651.81,
+            "close": 1652.95,
+            "base_volume": 3831.1368,
+            "close_time_ms": 1795961699999,
+            "quote_volume": 6336440.218176,
+            "trades": 32356,
+            "taker_buy_base": 1814.0247,
+            "taker_buy_quote": 3000606.8961
+          },
+          {
+            "open_time_ms": 1795961700000,
+            "open": 1652.96,
+            "high": 1654.51,
+            "low": 1650.88,
+            "close": 1651.96,
+            "base_volume": 2387.8344,
+            "close_time_ms": 1795962599999,
+            "quote_volume": 3946816.911137,
+            "trades": 23450,
+            "taker_buy_base": 1037.196,
+            "taker_buy_quote": 1714233.382037
           }
         ],
         "1h": [
-          {
-            "open_time_ms": 1795600800000,
-            "open": 1645.37,
-            "high": 1649.22,
-            "low": 1641.73,
-            "close": 1648.74,
-            "base_volume": 6433.9639,
-            "close_time_ms": 1795604399999,
-            "quote_volume": 10588056.728534,
-            "trades": 69308,
-            "taker_buy_base": 3559.5032,
-            "taker_buy_quote": 5857889.224984
-          },
           {
             "open_time_ms": 1795604400000,
             "open": 1648.76,
@@ -6887,6 +6874,19 @@
             "trades": 102402,
             "taker_buy_base": 5905.8337,
             "taker_buy_quote": 9642259.679791
+          },
+          {
+            "open_time_ms": 1795957200000,
+            "open": 1634.45,
+            "high": 1668.03,
+            "low": 1632.64,
+            "close": 1654.09,
+            "base_volume": 29019.9553,
+            "close_time_ms": 1795960799999,
+            "quote_volume": 48021224.18758,
+            "trades": 186284,
+            "taker_buy_base": 15478.6123,
+            "taker_buy_quote": 25616015.383891
           }
         ],
         "4h": [
@@ -8182,52 +8182,13 @@
     },
     {
       "symbol": "BNBUSDT",
-      "last_price": 552.95,
-      "change_24h_pct": 0.727,
+      "last_price": 553.07,
+      "change_24h_pct": 0.321,
       "high_24h": 556.36,
       "low_24h": 540.48,
-      "quote_volume_24h": 43803644.10822,
-      "trades_24h": 320906,
+      "quote_volume_24h": 46056555.11229,
+      "trades_24h": 327323,
       "recent_15m_klines": [
-        {
-          "open_time_ms": 1795945500000,
-          "open": 544.8,
-          "high": 544.8,
-          "low": 543.59,
-          "close": 543.76,
-          "base_volume": 1784.861,
-          "close_time_ms": 1795946399999,
-          "quote_volume": 970985.53808,
-          "trades": 5088,
-          "taker_buy_base": 473.9,
-          "taker_buy_quote": 257814.58839
-        },
-        {
-          "open_time_ms": 1795946400000,
-          "open": 543.76,
-          "high": 544.01,
-          "low": 542.05,
-          "close": 543.49,
-          "base_volume": 786.971,
-          "close_time_ms": 1795947299999,
-          "quote_volume": 427507.72997,
-          "trades": 7886,
-          "taker_buy_base": 422.52,
-          "taker_buy_quote": 229536.50026
-        },
-        {
-          "open_time_ms": 1795947300000,
-          "open": 543.5,
-          "high": 543.61,
-          "low": 540.48,
-          "close": 542.07,
-          "base_volume": 1966.219,
-          "close_time_ms": 1795948199999,
-          "quote_volume": 1065311.57381,
-          "trades": 10041,
-          "taker_buy_base": 899.001,
-          "taker_buy_quote": 487041.58808
-        },
         {
           "open_time_ms": 1795948200000,
           "open": 542.08,
@@ -8396,49 +8357,49 @@
           "trades": 5458,
           "taker_buy_base": 668.469,
           "taker_buy_quote": 370378.06055
+        },
+        {
+          "open_time_ms": 1795959900000,
+          "open": 553.28,
+          "high": 554.35,
+          "low": 552.09,
+          "close": 553.91,
+          "base_volume": 1129.064,
+          "close_time_ms": 1795960799999,
+          "quote_volume": 624864.42995,
+          "trades": 3922,
+          "taker_buy_base": 563.036,
+          "taker_buy_quote": 311560.52762
+        },
+        {
+          "open_time_ms": 1795960800000,
+          "open": 553.91,
+          "high": 554.0,
+          "low": 552.08,
+          "close": 552.17,
+          "base_volume": 2178.399,
+          "close_time_ms": 1795961699999,
+          "quote_volume": 1205600.63456,
+          "trades": 6212,
+          "taker_buy_base": 1665.723,
+          "taker_buy_quote": 921918.35031
+        },
+        {
+          "open_time_ms": 1795961700000,
+          "open": 552.17,
+          "high": 552.4,
+          "low": 551.67,
+          "close": 552.39,
+          "base_volume": 1133.386,
+          "close_time_ms": 1795962599999,
+          "quote_volume": 625858.95062,
+          "trades": 3575,
+          "taker_buy_base": 706.239,
+          "taker_buy_quote": 389965.8107
         }
       ],
       "klines_by_interval": {
         "15m": [
-          {
-            "open_time_ms": 1795870800000,
-            "open": 550.79,
-            "high": 551.52,
-            "low": 550.59,
-            "close": 550.92,
-            "base_volume": 612.609,
-            "close_time_ms": 1795871699999,
-            "quote_volume": 337555.72813,
-            "trades": 4510,
-            "taker_buy_base": 469.437,
-            "taker_buy_quote": 258669.50165
-          },
-          {
-            "open_time_ms": 1795871700000,
-            "open": 550.93,
-            "high": 551.0,
-            "low": 549.73,
-            "close": 550.65,
-            "base_volume": 849.124,
-            "close_time_ms": 1795872599999,
-            "quote_volume": 467305.86527,
-            "trades": 4971,
-            "taker_buy_base": 500.274,
-            "taker_buy_quote": 275339.00723
-          },
-          {
-            "open_time_ms": 1795872600000,
-            "open": 550.64,
-            "high": 551.89,
-            "low": 548.47,
-            "close": 548.96,
-            "base_volume": 1043.498,
-            "close_time_ms": 1795873499999,
-            "quote_volume": 573992.20903,
-            "trades": 6785,
-            "taker_buy_base": 588.365,
-            "taker_buy_quote": 323698.24903
-          },
           {
             "open_time_ms": 1795873500000,
             "open": 548.95,
@@ -9686,22 +9647,48 @@
             "trades": 5458,
             "taker_buy_base": 668.469,
             "taker_buy_quote": 370378.06055
+          },
+          {
+            "open_time_ms": 1795959900000,
+            "open": 553.28,
+            "high": 554.35,
+            "low": 552.09,
+            "close": 553.91,
+            "base_volume": 1129.064,
+            "close_time_ms": 1795960799999,
+            "quote_volume": 624864.42995,
+            "trades": 3922,
+            "taker_buy_base": 563.036,
+            "taker_buy_quote": 311560.52762
+          },
+          {
+            "open_time_ms": 1795960800000,
+            "open": 553.91,
+            "high": 554.0,
+            "low": 552.08,
+            "close": 552.17,
+            "base_volume": 2178.399,
+            "close_time_ms": 1795961699999,
+            "quote_volume": 1205600.63456,
+            "trades": 6212,
+            "taker_buy_base": 1665.723,
+            "taker_buy_quote": 921918.35031
+          },
+          {
+            "open_time_ms": 1795961700000,
+            "open": 552.17,
+            "high": 552.4,
+            "low": 551.67,
+            "close": 552.39,
+            "base_volume": 1133.386,
+            "close_time_ms": 1795962599999,
+            "quote_volume": 625858.95062,
+            "trades": 3575,
+            "taker_buy_base": 706.239,
+            "taker_buy_quote": 389965.8107
           }
         ],
         "1h": [
-          {
-            "open_time_ms": 1795600800000,
-            "open": 541.02,
-            "high": 541.98,
-            "low": 540.0,
-            "close": 541.65,
-            "base_volume": 2916.898,
-            "close_time_ms": 1795604399999,
-            "quote_volume": 1577877.16795,
-            "trades": 25365,
-            "taker_buy_base": 1449.024,
-            "taker_buy_quote": 783978.80631
-          },
           {
             "open_time_ms": 1795604400000,
             "open": 541.65,
@@ -10975,6 +10962,19 @@
             "trades": 19194,
             "taker_buy_base": 1530.275,
             "taker_buy_quote": 836205.86079
+          },
+          {
+            "open_time_ms": 1795957200000,
+            "open": 547.45,
+            "high": 556.36,
+            "low": 546.97,
+            "close": 553.91,
+            "base_volume": 11056.036,
+            "close_time_ms": 1795960799999,
+            "quote_volume": 6112570.84833,
+            "trades": 23679,
+            "taker_buy_base": 6228.347,
+            "taker_buy_quote": 3437508.47137
           }
         ],
         "4h": [
