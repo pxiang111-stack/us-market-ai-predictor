@@ -118,7 +118,7 @@ def make_signals(b,h,q):
                 out["range_reversal"][i]={"side":"short","atr":a[i]}
     return out
 
-def run(b,sigs,start,end):
+def run(b,sigs,start,end,slippage_bps=0):
     trades=[]; free=start
     for i in sorted(sigs):
         if i<start or i>=end or i<free:continue
@@ -140,19 +140,21 @@ def run(b,sigs,start,end):
             if j==last:exitp=x["c"]; reason="time"; exit_i=j
         gross=(exitp-entry)/risk if side=="long" else (entry-exitp)/risk
         fee=FEE*(entry+exitp)/risk
-        trades.append({"side":side,"net_R":round(gross-fee,4),"gross_R":round(gross,4),"fee_R":round(fee,4),"exit":reason})
+        slippage=(slippage_bps/10000)*(entry+exitp)/risk
+        trades.append({"side":side,"net_R":round(gross-fee-slippage,4),"gross_R":round(gross,4),"fee_R":round(fee,4),"slippage_R":round(slippage,4),"exit":reason})
         free=exit_i+1
     return trades
 
-def stats(t):
-    if not t:return {"trades":0,"wins":0,"win_rate_pct":None,"gross_R_total":0,"fees_R_total":0,"net_R":0,"avg_gross_R":None,"avg_net_R":None,"profit_factor":None,"max_drawdown_R":None}
+def stats(t,include_side=True):
+    if not t:return {"trades":0,"wins":0,"win_rate_pct":None,"gross_R_total":0,"fees_R_total":0,"slippage_R_total":0,"net_R":0,"avg_gross_R":None,"avg_net_R":None,"profit_factor":None,"max_drawdown_R":None}
     v=[x["net_R"] for x in t]; wins=sum(x>0 for x in v); gp=sum(x for x in v if x>0); gl=-sum(x for x in v if x<0)
     eq=peak=dd=0
     for x in v:eq+=x; peak=max(peak,eq); dd=max(dd,peak-eq)
     return {"trades":len(v),"wins":wins,"win_rate_pct":round(100*wins/len(v),2),
             "gross_R_total":round(sum(x["gross_R"] for x in t),3),"fees_R_total":round(sum(x["fee_R"] for x in t),3),
-            "net_R":round(sum(v),3),"avg_gross_R":round(sum(x["gross_R"] for x in t)/len(v),4),
-            "avg_net_R":round(sum(v)/len(v),4),"profit_factor":round(gp/gl,3) if gl else None,"max_drawdown_R":round(dd,3)}
+            "slippage_R_total":round(sum(x.get("slippage_R",0) for x in t),3),"net_R":round(sum(v),3),"avg_gross_R":round(sum(x["gross_R"] for x in t)/len(v),4),
+            "avg_net_R":round(sum(v)/len(v),4),"profit_factor":round(gp/gl,3) if gl else None,"max_drawdown_R":round(dd,3),
+            **({"by_side":{side:stats([x for x in t if x["side"]==side],False) for side in ("long","short")}} if include_side else {})}
 
 def main():
     end=int(datetime.now(timezone.utc).timestamp()*1000); start=end-DAYS*86400000
@@ -162,22 +164,32 @@ def main():
        "volume_breakout":"1h/4h EMA20同向，15m突破前20根高低点，量能>=20根均量1.3倍且主动成交方向确认",
        "range_reversal":"高周期趋势不一致，15m重新回到布林带内并由RSI确认",
        "entry":"信号收盘后的下一根15m开盘","stop":"信号ATR14的1.2倍","target":"1.5R","max_hold":"16根15m K线",
-       "execution":"同K线止损优先；止损跳空按更差开盘价；止盈按目标价","fees":"入场和出场各按名义金额0.1%，未计滑点/价差/资金费率",
+       "execution":"同K线止损优先；止损跳空按更差开盘价；止盈按目标价","fees":"入场和出场各按名义金额0.1%；滑点另做每边0/2/5 bps压力测试；未计资金费率",
        "split":"按时间前70%训练、后30%样本外测试；不按测试段调参",
        "limitations":"仅45天样本；现货数据模拟空头，不代表现货可直接做空；样本外少于30笔不作策略结论"},
       "results":{},"pooled_out_of_sample":{}}
     pooled={k:[] for k in ("trend_pullback","volume_breakout","range_reversal")}
+    scenarios={k:{bps:[] for bps in (0,2,5)} for k in pooled}
     for sym in SYMBOLS:
         print("Fetching",sym,flush=True)
         b=fetch(sym,"15m",start,end); h=fetch(sym,"1h",start-30*MS["1h"],end); q=fetch(sym,"4h",start-30*MS["4h"],end)
         if len(b)<1000 or len(h)<200 or len(q)<80:raise RuntimeError(f"{sym}: insufficient candles {len(b)}/{len(h)}/{len(q)}")
         cut=int(len(b)*TRAIN); sig=make_signals(b,h,q); item={"bars":{"15m":len(b),"1h":len(h),"4h":len(q)},"strategies":{}}
         for name in pooled:
-            tr=run(b,sig[name],30,cut); te=run(b,sig[name],cut,len(b)); item["strategies"][name]={"train":stats(tr),"out_of_sample":stats(te),"raw_signal_count":len(sig[name])}
+            tr=run(b,sig[name],30,cut); te=run(b,sig[name],cut,len(b))
+            item["strategies"][name]={"train":stats(tr),"out_of_sample":stats(te),"raw_signal_count":len(sig[name])}
             pooled[name].extend(te)
+            for bps in (0,2,5):
+                scenarios[name][bps].extend(run(b,sig[name],cut,len(b),slippage_bps=bps))
         report["results"][sym]=item
         print(sym,"OOS", {k:item["strategies"][k]["out_of_sample"]["trades"] for k in pooled},flush=True)
     report["pooled_out_of_sample"]={k:stats(v) for k,v in pooled.items()}
+    report["execution_cost_stress"]={
+      "base_fee_each_side_pct":FEE*100,
+      "slippage_each_side_bps":[0,2,5],
+      "results":{name:{f"slippage_{bps}bps_each_side":stats(rows) for bps,rows in by_bps.items()} for name,by_bps in scenarios.items()},
+      "note":"每边手续费固定0.1%；滑点以每边基点计入成本；不含资金费率、盘口冲击与相关币种组合风险"
+    }
     report["interpretation_rule"]="样本外交易少于30笔标记为证据不足；优先看净R、Profit Factor、回撤和跨币种一致性，不以单一胜率排名"
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"pooled_out_of_sample":report["pooled_out_of_sample"],"output":str(OUT)},ensure_ascii=False,indent=2),flush=True)
