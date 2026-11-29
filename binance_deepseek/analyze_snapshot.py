@@ -108,7 +108,7 @@ def load_history():
     return obj
 
 def sanitize_forecast_prices(forecast, data):
-    """Null out model-invented levels; retain only exact prices observed in the input snapshot."""
+    """Null out unverified model levels; retain only exact snapshot price anchors."""
     allowed = {}
     for item in data["symbols"]:
         vals = {float(item["last_price"]), float(item["high_24h"]), float(item["low_24h"])}
