@@ -9,13 +9,19 @@
       "signal_bar_close_time_ms": 1795940999999,
       "entry_after_open_time_ms": 1795941000000,
       "stop": 59647.05,
-      "status": "open",
+      "status": "closed",
       "entry_price": 58834.6,
       "entry_time_ms": 1795941000000,
       "risk_per_unit": 812.4500000000044,
       "target_1_5R": 57615.92499999999,
-      "bars_held": 12,
-      "last_processed_open_time_ms": 1795950900000
+      "bars_held": 16,
+      "last_processed_open_time_ms": 1795954500000,
+      "exit_price": 58885.46,
+      "exit_reason": "time",
+      "exit_time_ms": 1795955399999,
+      "gross_R": -0.0626,
+      "fee_R": 0.1449,
+      "net_R": -0.2075
     },
     {
       "signal_id": "BNBUSDT|short|1795940100000",
@@ -25,14 +31,20 @@
       "signal_bar_close_time_ms": 1795940999999,
       "entry_after_open_time_ms": 1795941000000,
       "stop": 553.35,
-      "status": "open",
+      "status": "closed",
       "entry_price": 547.51,
       "entry_time_ms": 1795941000000,
       "risk_per_unit": 5.840000000000032,
       "target_1_5R": 538.75,
-      "bars_held": 12,
-      "last_processed_open_time_ms": 1795950900000
+      "bars_held": 16,
+      "last_processed_open_time_ms": 1795954500000,
+      "exit_price": 546.23,
+      "exit_reason": "time",
+      "exit_time_ms": 1795955399999,
+      "gross_R": 0.2192,
+      "fee_R": 0.1873,
+      "net_R": 0.0319
     }
   ],
-  "updated_at_utc": "2026-11-29T11:31:44.028122Z"
+  "updated_at_utc": "2026-11-29T12:34:05.352940Z"
 }
