@@ -107,6 +107,48 @@ def load_history():
         raise RuntimeError("预测历史文件结构损坏")
     return obj
 
+def sanitize_forecast_prices(forecast, data):
+    """Null out model-invented levels; retain only exact prices observed in the input snapshot."""
+    allowed = {}
+    for item in data["symbols"]:
+        vals = {float(item["last_price"]), float(item["high_24h"]), float(item["low_24h"])}
+        for candle in item["recent_15m_klines"]:
+            vals.update(float(candle[k]) for k in ("open", "high", "low", "close"))
+        allowed[item["symbol"]] = vals
+    changes = []
+    for row in forecast.get("forecasts", []):
+        symbol = row.get("symbol")
+        if symbol not in allowed:
+            continue
+        for field in ("target_price", "invalidation_price"):
+            value = row.get(field)
+            if value is None:
+                continue
+            if not isinstance(value, (int, float)):
+                row[field] = None
+                changes.append({"symbol": symbol, "horizon_hours": row.get("horizon_hours"), "field": field, "action": "set_null_non_numeric"})
+                continue
+            ref = float(row.get("reference_price", 0) or 0)
+            exact = any(abs(float(value) - p) <= max(1e-8, abs(p) * 1e-8) for p in allowed[symbol])
+            direction = row.get("direction")
+            side_ok = True
+            if field == "target_price" and direction == "up":
+                side_ok = float(value) > ref
+            elif field == "target_price" and direction == "down":
+                side_ok = float(value) < ref
+            elif field == "invalidation_price" and direction == "up":
+                side_ok = float(value) < ref
+            elif field == "invalidation_price" and direction == "down":
+                side_ok = float(value) > ref
+            if not exact or not side_ok:
+                row[field] = None
+                changes.append({"symbol": symbol, "horizon_hours": row.get("horizon_hours"), "field": field, "action": "set_null_unverified_or_wrong_side"})
+    forecast["price_sanitization"] = {
+        "policy": "仅保留快照中精确出现且方向合理的价位；模型自行估算的价位置为null，不阻断整份预测",
+        "changes": changes
+    }
+    return forecast
+
 def validate_forecast(forecast, data, prices):
     allowed_prices = {}
     for item in data["symbols"]:
@@ -214,6 +256,7 @@ def main():
         forecast = request_forecast(data, client, signal_report)
     finally:
         client.close()
+    forecast = sanitize_forecast_prices(forecast, data)
     validate_forecast(forecast, data, price_map)
 
     history = load_history()
