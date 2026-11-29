@@ -42,6 +42,7 @@ jobs:
             echo "No forecast history changes"
           else
             git commit -m "Record DeepSeek forecast and evaluation history"
+            git pull --rebase origin main
             git push
           fi
       - name: Upload DeepSeek result and history
