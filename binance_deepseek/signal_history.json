@@ -1,5 +1,26 @@
 {
   "version": 1,
-  "trades": [],
-  "updated_at_utc": "2026-11-29T07:54:56.825257Z"
+  "trades": [
+    {
+      "signal_id": "BTCUSDT|short|1795940100000",
+      "symbol": "BTCUSDT",
+      "side": "short",
+      "signal_time_utc": "2026-11-29T08:15:00Z",
+      "signal_bar_close_time_ms": 1795940999999,
+      "entry_after_open_time_ms": 1795941000000,
+      "stop": 59647.05,
+      "status": "pending_entry"
+    },
+    {
+      "signal_id": "BNBUSDT|short|1795940100000",
+      "symbol": "BNBUSDT",
+      "side": "short",
+      "signal_time_utc": "2026-11-29T08:15:00Z",
+      "signal_bar_close_time_ms": 1795940999999,
+      "entry_after_open_time_ms": 1795941000000,
+      "stop": 553.35,
+      "status": "pending_entry"
+    }
+  ],
+  "updated_at_utc": "2026-11-29T08:42:10.860783Z"
 }
