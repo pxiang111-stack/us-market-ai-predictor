@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T12:34:05.353073Z",
-  "snapshot_time_utc": "2026-11-29T12:34:05.299332Z",
+  "generated_at_utc": "2026-11-29T13:47:47.877192Z",
+  "snapshot_time_utc": "2026-11-29T13:47:47.809090Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -9,20 +9,20 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "mixed",
+        "15m": "bullish",
+        "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 215.14428571,
-        "relative_volume": 1.328,
-        "taker_buy_ratio": 0.256,
-        "last_closed_15m_close": 58885.46,
-        "latest_spot_price": 58763.11
+        "atr14_15m": 325.46,
+        "relative_volume": 1.604,
+        "taker_buy_ratio": 0.519,
+        "last_closed_15m_close": 59569.78,
+        "latest_spot_price": 59501.34
       },
       "levels": {
-        "prior_8bar_high": 59206.81,
-        "prior_8bar_low": 58237.0
+        "prior_8bar_high": 60042.85,
+        "prior_8bar_low": 58700.02
       },
       "setup": null,
       "data_quality": "ok",
@@ -33,20 +33,20 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
+        "15m": "bullish",
         "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 8.29714286,
-        "relative_volume": 1.676,
-        "taker_buy_ratio": 0.219,
-        "last_closed_15m_close": 1630.68,
-        "latest_spot_price": 1627.31
+        "atr14_15m": 10.70857143,
+        "relative_volume": 1.092,
+        "taker_buy_ratio": 0.579,
+        "last_closed_15m_close": 1654.05,
+        "latest_spot_price": 1652.61
       },
       "levels": {
-        "prior_8bar_high": 1641.35,
-        "prior_8bar_low": 1603.23
+        "prior_8bar_high": 1668.03,
+        "prior_8bar_low": 1624.81
       },
       "setup": null,
       "data_quality": "ok",
@@ -57,20 +57,20 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "mixed",
+        "15m": "bullish",
+        "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 1.86071429,
-        "relative_volume": 1.054,
-        "taker_buy_ratio": 0.201,
-        "last_closed_15m_close": 546.23,
-        "latest_spot_price": 545.19
+        "atr14_15m": 2.70428571,
+        "relative_volume": 0.919,
+        "taker_buy_ratio": 0.547,
+        "last_closed_15m_close": 553.27,
+        "latest_spot_price": 552.95
       },
       "levels": {
-        "prior_8bar_high": 548.17,
-        "prior_8bar_low": 540.48
+        "prior_8bar_high": 556.26,
+        "prior_8bar_low": 544.22
       },
       "setup": null,
       "data_quality": "ok",
