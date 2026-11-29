@@ -32,6 +32,7 @@ jobs:
             echo "No strategy report changes"
           else
             git commit -m "Update Binance strategy research report"
+            git pull --rebase origin main
             git push
           fi
       - name: Upload strategy research report
