@@ -4,6 +4,7 @@ on:
     paths:
       - 'binance_deepseek/snapshot.json'
       - 'binance_deepseek/trade_signal_engine.py'
+      - 'binance_deepseek/analyze_snapshot.py'
   workflow_dispatch:
   schedule:
     - cron: '*/15 * * * *'
