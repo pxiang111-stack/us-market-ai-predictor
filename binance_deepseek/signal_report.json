@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-30T05:54:36.747202Z",
-  "snapshot_time_utc": "2026-11-30T05:54:36.692421Z",
+  "generated_at_utc": "2026-11-30T07:09:08.774872Z",
+  "snapshot_time_utc": "2026-11-30T07:09:08.728218Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -9,20 +9,20 @@
       "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "bullish",
+        "15m": "bearish",
+        "1h": "mixed",
         "4h": "mixed"
       },
       "indicators": {
-        "atr14_15m": 206.98214286,
-        "relative_volume": 0.924,
-        "taker_buy_ratio": 0.406,
-        "last_closed_15m_close": 60155.1,
-        "latest_spot_price": 60120.91
+        "atr14_15m": 156.31285714,
+        "relative_volume": 0.438,
+        "taker_buy_ratio": 0.619,
+        "last_closed_15m_close": 60078.31,
+        "latest_spot_price": 60027.68
       },
       "levels": {
-        "prior_8bar_high": 60652.01,
-        "prior_8bar_low": 60215.32
+        "prior_8bar_high": 60638.54,
+        "prior_8bar_low": 59947.59
       },
       "setup": null,
       "data_quality": "ok",
@@ -38,15 +38,15 @@
         "4h": "mixed"
       },
       "indicators": {
-        "atr14_15m": 7.94357143,
-        "relative_volume": 0.846,
-        "taker_buy_ratio": 0.454,
-        "last_closed_15m_close": 1676.4,
-        "latest_spot_price": 1674.78
+        "atr14_15m": 6.315,
+        "relative_volume": 0.261,
+        "taker_buy_ratio": 0.504,
+        "last_closed_15m_close": 1673.45,
+        "latest_spot_price": 1671.94
       },
       "levels": {
         "prior_8bar_high": 1691.27,
-        "prior_8bar_low": 1666.72
+        "prior_8bar_low": 1664.42
       },
       "setup": null,
       "data_quality": "ok",
@@ -57,25 +57,25 @@
       "decision": "等待突破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
+        "15m": "bullish",
         "1h": "bullish",
         "4h": "bullish"
       },
       "indicators": {
-        "atr14_15m": 1.85928571,
-        "relative_volume": 1.502,
-        "taker_buy_ratio": 0.454,
-        "last_closed_15m_close": 556.27,
-        "latest_spot_price": 555.94
+        "atr14_15m": 1.61642857,
+        "relative_volume": 0.987,
+        "taker_buy_ratio": 0.555,
+        "last_closed_15m_close": 556.85,
+        "latest_spot_price": 555.78
       },
       "levels": {
-        "prior_8bar_high": 561.25,
-        "prior_8bar_low": 555.19
+        "prior_8bar_high": 559.08,
+        "prior_8bar_low": 553.75
       },
       "setup": {
         "side": "long",
-        "entry_trigger": 561.25,
-        "cancel_below": 555.19,
+        "entry_trigger": 559.08,
+        "cancel_below": 553.75,
         "note": "等待15m收盘有效突破前8根高点，当前不追价"
       },
       "data_quality": "ok",
