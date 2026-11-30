@@ -1,39 +1,34 @@
 {
-  "generated_at_utc": "2026-11-30T20:25:09.082781Z",
-  "snapshot_time_utc": "2026-11-30T20:25:09.036441Z",
+  "generated_at_utc": "2026-11-30T21:16:15.463130Z",
+  "snapshot_time_utc": "2026-11-30T21:16:15.404728Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
     {
       "symbol": "BTCUSDT",
-      "decision": "做空触发",
+      "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bearish",
+        "15m": "mixed",
         "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 230.08857143,
-        "relative_volume": 1.39,
-        "taker_buy_ratio": 0.331,
-        "last_closed_15m_close": 58030.01,
-        "latest_spot_price": 58082.41
+        "atr14_15m": 253.40142857,
+        "relative_volume": 1.578,
+        "taker_buy_ratio": 0.615,
+        "last_closed_15m_close": 58772.53,
+        "latest_spot_price": 58723.85
       },
       "levels": {
-        "prior_8bar_high": 58921.66,
-        "prior_8bar_low": 58050.0
+        "prior_8bar_high": 58396.01,
+        "prior_8bar_low": 57873.0
       },
       "setup": {
         "side": "short",
-        "entry_trigger": 58030.01,
-        "stop": 58645.59,
-        "target_1_5R": 57106.64,
-        "target_2R": 56798.85,
-        "risk_per_unit": 615.58,
-        "signal_bar_open_time_ms": 1796068800000,
-        "signal_bar_close_time_ms": 1796069699999,
-        "confirmation": "15m收盘跌破前8根低点，量能和主动卖出确认"
+        "entry_trigger": 57873.0,
+        "cancel_above": 58396.01,
+        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
@@ -43,25 +38,25 @@
       "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bearish",
+        "15m": "mixed",
         "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 7.18714286,
-        "relative_volume": 0.709,
-        "taker_buy_ratio": 0.4,
-        "last_closed_15m_close": 1622.36,
-        "latest_spot_price": 1622.57
+        "atr14_15m": 7.23857143,
+        "relative_volume": 0.676,
+        "taker_buy_ratio": 0.542,
+        "last_closed_15m_close": 1640.52,
+        "latest_spot_price": 1638.99
       },
       "levels": {
-        "prior_8bar_high": 1645.08,
-        "prior_8bar_low": 1622.2
+        "prior_8bar_high": 1634.26,
+        "prior_8bar_low": 1618.21
       },
       "setup": {
         "side": "short",
-        "entry_trigger": 1622.2,
-        "cancel_above": 1645.08,
+        "entry_trigger": 1618.21,
+        "cancel_above": 1634.26,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
@@ -72,25 +67,25 @@
       "decision": "等待跌破",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "bearish",
+        "15m": "mixed",
         "1h": "bearish",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 1.79642857,
-        "relative_volume": 1.408,
-        "taker_buy_ratio": 0.355,
-        "last_closed_15m_close": 545.65,
-        "latest_spot_price": 546.06
+        "atr14_15m": 1.90357143,
+        "relative_volume": 1.327,
+        "taker_buy_ratio": 0.745,
+        "last_closed_15m_close": 549.99,
+        "latest_spot_price": 549.41
       },
       "levels": {
-        "prior_8bar_high": 552.8,
-        "prior_8bar_low": 545.5
+        "prior_8bar_high": 548.38,
+        "prior_8bar_low": 544.5
       },
       "setup": {
         "side": "short",
-        "entry_trigger": 545.5,
-        "cancel_above": 552.8,
+        "entry_trigger": 544.5,
+        "cancel_above": 548.38,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
@@ -99,8 +94,8 @@
   ],
   "forward_test": {
     "signals_total": 5,
-    "pending_entry": 1,
-    "open": 1,
+    "pending_entry": 0,
+    "open": 2,
     "closed": 3,
     "wins": 1,
     "win_rate_pct": 33.33,
