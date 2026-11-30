@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-30T16:20:46.296855Z",
-  "snapshot_time_utc": "2026-11-30T16:20:46.227005Z",
+  "generated_at_utc": "2026-11-30T17:28:58.365407Z",
+  "snapshot_time_utc": "2026-11-30T17:28:58.293821Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
@@ -14,20 +14,20 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 380.26285714,
-        "relative_volume": 0.741,
-        "taker_buy_ratio": 0.488,
-        "last_closed_15m_close": 59165.12,
-        "latest_spot_price": 59196.0
+        "atr14_15m": 377.82214286,
+        "relative_volume": 0.414,
+        "taker_buy_ratio": 0.643,
+        "last_closed_15m_close": 59105.2,
+        "latest_spot_price": 58988.01
       },
       "levels": {
-        "prior_8bar_high": 59585.3,
+        "prior_8bar_high": 59256.43,
         "prior_8bar_low": 58463.1
       },
       "setup": {
         "side": "short",
         "entry_trigger": 58463.1,
-        "cancel_above": 59585.3,
+        "cancel_above": 59256.43,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
@@ -43,20 +43,20 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 12.27857143,
-        "relative_volume": 2.204,
-        "taker_buy_ratio": 0.488,
-        "last_closed_15m_close": 1641.66,
-        "latest_spot_price": 1642.55
+        "atr14_15m": 12.40785714,
+        "relative_volume": 0.759,
+        "taker_buy_ratio": 0.448,
+        "last_closed_15m_close": 1641.08,
+        "latest_spot_price": 1641.04
       },
       "levels": {
-        "prior_8bar_high": 1658.14,
+        "prior_8bar_high": 1644.6,
         "prior_8bar_low": 1620.5
       },
       "setup": {
         "side": "short",
         "entry_trigger": 1620.5,
-        "cancel_above": 1658.14,
+        "cancel_above": 1644.6,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",
@@ -72,20 +72,20 @@
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 2.74928571,
-        "relative_volume": 0.513,
-        "taker_buy_ratio": 0.533,
-        "last_closed_15m_close": 552.49,
-        "latest_spot_price": 553.15
+        "atr14_15m": 2.84285714,
+        "relative_volume": 0.238,
+        "taker_buy_ratio": 0.442,
+        "last_closed_15m_close": 553.14,
+        "latest_spot_price": 552.81
       },
       "levels": {
-        "prior_8bar_high": 556.12,
+        "prior_8bar_high": 553.39,
         "prior_8bar_low": 547.85
       },
       "setup": {
         "side": "short",
         "entry_trigger": 547.85,
-        "cancel_above": 556.12,
+        "cancel_above": 553.39,
         "note": "等待15m收盘有效跌破前8根低点，当前不追价"
       },
       "data_quality": "ok",

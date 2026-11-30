@@ -58,9 +58,9 @@
       "entry_time_ms": 1796047200000,
       "risk_per_unit": 30.330000000000155,
       "target_1_5R": 1594.0749999999998,
-      "bars_held": 9,
-      "last_processed_open_time_ms": 1796054400000
+      "bars_held": 13,
+      "last_processed_open_time_ms": 1796058000000
     }
   ],
-  "updated_at_utc": "2026-11-30T16:20:46.296550Z"
+  "updated_at_utc": "2026-11-30T17:28:58.365176Z"
 }
