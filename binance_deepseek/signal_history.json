@@ -80,9 +80,19 @@
       "entry_time_ms": 1796062500000,
       "risk_per_unit": 891.5,
       "target_1_5R": 57230.46,
-      "bars_held": 1,
-      "last_processed_open_time_ms": 1796062500000
+      "bars_held": 8,
+      "last_processed_open_time_ms": 1796068800000
+    },
+    {
+      "signal_id": "BTCUSDT|short|1796068800000",
+      "symbol": "BTCUSDT",
+      "side": "short",
+      "signal_time_utc": "2026-11-30T20:00:00Z",
+      "signal_bar_close_time_ms": 1796069699999,
+      "entry_after_open_time_ms": 1796069700000,
+      "stop": 58645.59,
+      "status": "pending_entry"
     }
   ],
-  "updated_at_utc": "2026-11-30T19:34:25.071457Z"
+  "updated_at_utc": "2026-11-30T20:25:09.082631Z"
 }
