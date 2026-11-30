@@ -44,7 +44,17 @@
       "gross_R": 0.2192,
       "fee_R": 0.1873,
       "net_R": 0.0319
+    },
+    {
+      "signal_id": "ETHUSDT|short|1796046300000",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "signal_time_utc": "2026-11-30T13:45:00Z",
+      "signal_bar_close_time_ms": 1796047199999,
+      "entry_after_open_time_ms": 1796047200000,
+      "stop": 1669.9,
+      "status": "pending_entry"
     }
   ],
-  "updated_at_utc": "2026-11-30T12:32:05.192365Z"
+  "updated_at_utc": "2026-11-30T14:01:55.487627Z"
 }
