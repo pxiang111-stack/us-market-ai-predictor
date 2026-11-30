@@ -1,93 +1,78 @@
 {
-  "generated_at_utc": "2026-11-30T21:16:15.463130Z",
-  "snapshot_time_utc": "2026-11-30T21:16:15.404728Z",
+  "generated_at_utc": "2026-11-30T22:31:28.386791Z",
+  "snapshot_time_utc": "2026-11-30T22:31:28.327730Z",
   "source": "Binance Spot official public market-data mirror (data-api.binance.vision)",
   "purpose": "短线机会筛选；不是自动下单或胜率预测",
   "decisions": [
     {
       "symbol": "BTCUSDT",
-      "decision": "等待跌破",
+      "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "bearish",
+        "15m": "bullish",
+        "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 253.40142857,
-        "relative_volume": 1.578,
-        "taker_buy_ratio": 0.615,
-        "last_closed_15m_close": 58772.53,
-        "latest_spot_price": 58723.85
+        "atr14_15m": 259.02642857,
+        "relative_volume": 1.143,
+        "taker_buy_ratio": 0.499,
+        "last_closed_15m_close": 58930.94,
+        "latest_spot_price": 58808.0
       },
       "levels": {
-        "prior_8bar_high": 58396.01,
+        "prior_8bar_high": 59210.64,
         "prior_8bar_low": 57873.0
       },
-      "setup": {
-        "side": "short",
-        "entry_trigger": 57873.0,
-        "cancel_above": 58396.01,
-        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
-      },
+      "setup": null,
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     },
     {
       "symbol": "ETHUSDT",
-      "decision": "等待跌破",
+      "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "bearish",
+        "15m": "bullish",
+        "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 7.23857143,
-        "relative_volume": 0.676,
-        "taker_buy_ratio": 0.542,
-        "last_closed_15m_close": 1640.52,
-        "latest_spot_price": 1638.99
+        "atr14_15m": 7.72357143,
+        "relative_volume": 2.462,
+        "taker_buy_ratio": 0.577,
+        "last_closed_15m_close": 1653.08,
+        "latest_spot_price": 1650.56
       },
       "levels": {
-        "prior_8bar_high": 1634.26,
-        "prior_8bar_low": 1618.21
+        "prior_8bar_high": 1656.13,
+        "prior_8bar_low": 1620.24
       },
-      "setup": {
-        "side": "short",
-        "entry_trigger": 1618.21,
-        "cancel_above": 1634.26,
-        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
-      },
+      "setup": null,
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     },
     {
       "symbol": "BNBUSDT",
-      "decision": "等待跌破",
+      "decision": "观望",
       "reason": "多周期趋势、15m结构突破、相对成交量及主动买卖成交占比联合判断",
       "multi_timeframe": {
-        "15m": "mixed",
-        "1h": "bearish",
+        "15m": "bullish",
+        "1h": "mixed",
         "4h": "bearish"
       },
       "indicators": {
-        "atr14_15m": 1.90357143,
-        "relative_volume": 1.327,
-        "taker_buy_ratio": 0.745,
-        "last_closed_15m_close": 549.99,
-        "latest_spot_price": 549.41
+        "atr14_15m": 1.91428571,
+        "relative_volume": 3.942,
+        "taker_buy_ratio": 0.675,
+        "last_closed_15m_close": 552.45,
+        "latest_spot_price": 551.97
       },
       "levels": {
-        "prior_8bar_high": 548.38,
+        "prior_8bar_high": 553.45,
         "prior_8bar_low": 544.5
       },
-      "setup": {
-        "side": "short",
-        "entry_trigger": 544.5,
-        "cancel_above": 548.38,
-        "note": "等待15m收盘有效跌破前8根低点，当前不追价"
-      },
+      "setup": null,
       "data_quality": "ok",
       "score_note": "规则条件状态，不是胜率或收益概率"
     }
@@ -95,12 +80,12 @@
   "forward_test": {
     "signals_total": 5,
     "pending_entry": 0,
-    "open": 2,
-    "closed": 3,
+    "open": 0,
+    "closed": 5,
     "wins": 1,
-    "win_rate_pct": 33.33,
-    "net_R_total": -0.46,
-    "profit_factor": 0.065,
+    "win_rate_pct": 20.0,
+    "net_R_total": -2.412,
+    "profit_factor": 0.013,
     "fee_assumption": "入场与出场分别按成交名义金额0.1%计费；未计滑点、价差与资金费率",
     "status_note": "前向实盘模拟记录，不是历史回测；样本不足时不计算胜率"
   }
