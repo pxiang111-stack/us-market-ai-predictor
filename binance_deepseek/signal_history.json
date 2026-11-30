@@ -53,14 +53,30 @@
       "signal_bar_close_time_ms": 1796047199999,
       "entry_after_open_time_ms": 1796047200000,
       "stop": 1669.9,
-      "status": "open",
+      "status": "closed",
       "entry_price": 1639.57,
       "entry_time_ms": 1796047200000,
       "risk_per_unit": 30.330000000000155,
       "target_1_5R": 1594.0749999999998,
-      "bars_held": 13,
-      "last_processed_open_time_ms": 1796058000000
+      "bars_held": 16,
+      "last_processed_open_time_ms": 1796060700000,
+      "exit_price": 1644.91,
+      "exit_reason": "time",
+      "exit_time_ms": 1796061599999,
+      "gross_R": -0.1761,
+      "fee_R": 0.1083,
+      "net_R": -0.2844
+    },
+    {
+      "signal_id": "BTCUSDT|short|1796061600000",
+      "symbol": "BTCUSDT",
+      "side": "short",
+      "signal_time_utc": "2026-11-30T18:00:00Z",
+      "signal_bar_close_time_ms": 1796062499999,
+      "entry_after_open_time_ms": 1796062500000,
+      "stop": 59459.21,
+      "status": "pending_entry"
     }
   ],
-  "updated_at_utc": "2026-11-30T17:28:58.365176Z"
+  "updated_at_utc": "2026-11-30T18:24:37.740402Z"
 }
