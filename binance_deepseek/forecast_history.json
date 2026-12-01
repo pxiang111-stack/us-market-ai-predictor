@@ -7020,6 +7020,114 @@
       "target_price": 544.5,
       "invalidation_price": 561.25,
       "rationale": "4小时趋势偏空，若前高受阻可能回落测试24小时低点544.5，上方561.25为失效位。"
+    },
+    {
+      "forecast_id": "a485fb5aa266a9bba7dd",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 45,
+      "reference_price": 59478.28,
+      "target_price": 59679.97,
+      "invalidation_price": 59297.5,
+      "rationale": "最近16根15m自57873低点反弹后于59500附近横盘，末段小幅回落，量能萎缩，短线区间震荡概率较高。"
+    },
+    {
+      "forecast_id": "7779749f0b51468d590c",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 4,
+      "direction": "sideways",
+      "confidence": 40,
+      "reference_price": 59478.28,
+      "target_price": 59807.99,
+      "invalidation_price": 58792.37,
+      "rationale": "4小时级别仍在前期下跌后的修复区间，上方59807.99为近期高点压力，下方58792.37为近期低点支撑，方向不明。"
+    },
+    {
+      "forecast_id": "96cd7581e87126ce640b",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 24,
+      "direction": "down",
+      "confidence": 40,
+      "reference_price": 59478.28,
+      "target_price": 57873.0,
+      "invalidation_price": 60652.01,
+      "rationale": "24小时变化-1.009%，中期结构偏弱，若反弹乏力可能回测24小时低点57873.0；上破60652.01则观点失效。"
+    },
+    {
+      "forecast_id": "d990b245b2c2e01f1fcd",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 45,
+      "reference_price": 1658.81,
+      "target_price": 1671.55,
+      "invalidation_price": 1649.97,
+      "rationale": "15m自1618.21低点反弹后于1655-1670区间整理，末段回落，量能偏低，短线震荡。"
+    },
+    {
+      "forecast_id": "9d1f3f398c87d0faf8a1",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 4,
+      "direction": "sideways",
+      "confidence": 40,
+      "reference_price": 1658.81,
+      "target_price": 1674.38,
+      "invalidation_price": 1618.21,
+      "rationale": "4小时级别反弹后遇1674.38附近压力，下方1618.21为24小时低点支撑，区间内方向不明。"
+    },
+    {
+      "forecast_id": "f9ac7c6ace440928e4c9",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 24,
+      "direction": "down",
+      "confidence": 38,
+      "reference_price": 1658.81,
+      "target_price": 1618.21,
+      "invalidation_price": 1691.27,
+      "rationale": "24小时变化-0.072%基本持平但整体结构偏弱，反弹量能不足，可能回测24小时低点1618.21；上破1691.27则失效。"
+    },
+    {
+      "forecast_id": "d8a1cf667dfdd5f687a1",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 1,
+      "direction": "sideways",
+      "confidence": 45,
+      "reference_price": 553.53,
+      "target_price": 556.15,
+      "invalidation_price": 551.76,
+      "rationale": "15m自544.5低点反弹后于552-556窄幅整理，末段小幅回落，量能偏低，短线震荡。"
+    },
+    {
+      "forecast_id": "6c6779918db83e19f37b",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 4,
+      "direction": "sideways",
+      "confidence": 40,
+      "reference_price": 553.53,
+      "target_price": 561.25,
+      "invalidation_price": 544.5,
+      "rationale": "4小时级别在544.5-561.25区间内反复，上方561.25为24小时高点压力，下方544.5为低点支撑，方向不明。"
+    },
+    {
+      "forecast_id": "32bfd234020c59801dfb",
+      "forecast_time_utc": "2026-12-01T00:37:42.632160Z",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 24,
+      "direction": "down",
+      "confidence": 38,
+      "reference_price": 553.53,
+      "target_price": 544.5,
+      "invalidation_price": 561.25,
+      "rationale": "24小时变化-0.29%，中期结构偏弱且反弹量能不足，可能回测24小时低点544.5；上破561.25则失效。"
     }
   ],
   "evaluations": [
@@ -14627,6 +14735,96 @@
       "actual_direction": "up",
       "correct": true,
       "confidence_score": 50
+    },
+    {
+      "forecast_id": "6307cc68af1ac4efe824",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 24,
+      "forecast_time_utc": "2026-11-29T23:56:32.081488Z",
+      "evaluation_time_utc": "2026-12-01T00:37:42.632160Z",
+      "elapsed_hours": 24.686,
+      "reference_price": 60019.88,
+      "actual_price": 59478.28,
+      "actual_return_pct": -0.90237,
+      "predicted_direction": "sideways",
+      "actual_direction": "down",
+      "correct": false,
+      "confidence_score": 35
+    },
+    {
+      "forecast_id": "4277b7f7fbf4cb8947c8",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 24,
+      "forecast_time_utc": "2026-11-29T23:56:32.081488Z",
+      "evaluation_time_utc": "2026-12-01T00:37:42.632160Z",
+      "elapsed_hours": 24.686,
+      "reference_price": 1656.59,
+      "actual_price": 1658.81,
+      "actual_return_pct": 0.13401,
+      "predicted_direction": "sideways",
+      "actual_direction": "sideways",
+      "correct": true,
+      "confidence_score": 35
+    },
+    {
+      "forecast_id": "2cb5751631c25a82330d",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 24,
+      "forecast_time_utc": "2026-11-29T23:56:32.081488Z",
+      "evaluation_time_utc": "2026-12-01T00:37:42.632160Z",
+      "elapsed_hours": 24.686,
+      "reference_price": 555.25,
+      "actual_price": 553.53,
+      "actual_return_pct": -0.30977,
+      "predicted_direction": "sideways",
+      "actual_direction": "down",
+      "correct": false,
+      "confidence_score": 35
+    },
+    {
+      "forecast_id": "a6f233503f4e1c13424d",
+      "symbol": "BTCUSDT",
+      "horizon_hours": 4,
+      "forecast_time_utc": "2026-11-30T20:25:09.036441Z",
+      "evaluation_time_utc": "2026-12-01T00:37:42.632160Z",
+      "elapsed_hours": 4.209,
+      "reference_price": 58082.41,
+      "actual_price": 59478.28,
+      "actual_return_pct": 2.40326,
+      "predicted_direction": "down",
+      "actual_direction": "up",
+      "correct": false,
+      "confidence_score": 55
+    },
+    {
+      "forecast_id": "c647c003be82ddf798da",
+      "symbol": "ETHUSDT",
+      "horizon_hours": 4,
+      "forecast_time_utc": "2026-11-30T20:25:09.036441Z",
+      "evaluation_time_utc": "2026-12-01T00:37:42.632160Z",
+      "elapsed_hours": 4.209,
+      "reference_price": 1622.57,
+      "actual_price": 1658.81,
+      "actual_return_pct": 2.23349,
+      "predicted_direction": "down",
+      "actual_direction": "up",
+      "correct": false,
+      "confidence_score": 54
+    },
+    {
+      "forecast_id": "2c627a5426b0f265951c",
+      "symbol": "BNBUSDT",
+      "horizon_hours": 4,
+      "forecast_time_utc": "2026-11-30T20:25:09.036441Z",
+      "evaluation_time_utc": "2026-12-01T00:37:42.632160Z",
+      "elapsed_hours": 4.209,
+      "reference_price": 546.06,
+      "actual_price": 553.53,
+      "actual_return_pct": 1.36798,
+      "predicted_direction": "down",
+      "actual_direction": "up",
+      "correct": false,
+      "confidence_score": 52
     }
   ],
   "stats": [
@@ -14641,18 +14839,18 @@
     {
       "symbol": "BTCUSDT",
       "horizon_hours": 4,
-      "samples": 61,
+      "samples": 62,
       "correct": 13,
-      "accuracy_pct": 21.31,
-      "avg_abs_return_pct": 0.80128
+      "accuracy_pct": 20.97,
+      "avg_abs_return_pct": 0.82711
     },
     {
       "symbol": "BTCUSDT",
       "horizon_hours": 24,
-      "samples": 44,
+      "samples": 45,
       "correct": 2,
-      "accuracy_pct": 4.55,
-      "avg_abs_return_pct": 1.37285
+      "accuracy_pct": 4.44,
+      "avg_abs_return_pct": 1.3624
     },
     {
       "symbol": "ETHUSDT",
@@ -14665,18 +14863,18 @@
     {
       "symbol": "ETHUSDT",
       "horizon_hours": 4,
-      "samples": 61,
+      "samples": 62,
       "correct": 17,
-      "accuracy_pct": 27.87,
-      "avg_abs_return_pct": 0.85956
+      "accuracy_pct": 27.42,
+      "avg_abs_return_pct": 0.88172
     },
     {
       "symbol": "ETHUSDT",
       "horizon_hours": 24,
-      "samples": 44,
-      "correct": 2,
-      "accuracy_pct": 4.55,
-      "avg_abs_return_pct": 1.19816
+      "samples": 45,
+      "correct": 3,
+      "accuracy_pct": 6.67,
+      "avg_abs_return_pct": 1.17451
     },
     {
       "symbol": "BNBUSDT",
@@ -14689,19 +14887,19 @@
     {
       "symbol": "BNBUSDT",
       "horizon_hours": 4,
-      "samples": 61,
+      "samples": 62,
       "correct": 17,
-      "accuracy_pct": 27.87,
-      "avg_abs_return_pct": 0.61766
+      "accuracy_pct": 27.42,
+      "avg_abs_return_pct": 0.62976
     },
     {
       "symbol": "BNBUSDT",
       "horizon_hours": 24,
-      "samples": 44,
+      "samples": 45,
       "correct": 6,
-      "accuracy_pct": 13.64,
-      "avg_abs_return_pct": 0.75644
+      "accuracy_pct": 13.33,
+      "avg_abs_return_pct": 0.74652
     }
   ],
-  "updated_at_utc": "2026-11-30T23:38:22.207243Z"
+  "updated_at_utc": "2026-12-01T00:37:50.820248Z"
 }
