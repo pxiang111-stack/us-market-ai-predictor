@@ -4,6 +4,7 @@ on:
     paths:
       - 'binance_deepseek/orderflow_lab.py'
       - '.github/workflows/binance_orderflow_lab.yml'
+      - 'binance_deepseek/orderflow_lab.trigger'
   workflow_dispatch:
   schedule:
     - cron: '45 2 * * 1'
