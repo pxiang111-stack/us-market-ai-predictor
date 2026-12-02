@@ -59,7 +59,7 @@ def fetch_oi(sym,start,end):
 
 def fetch_taker(sym,start,end):
     rows=paged(FUT,"/futures/data/takerlongshortRatio",{"symbol":sym,"period":INTERVAL},start,end,"timestamp",500)
-    # ratio endpoint is account ratio, not actual executed taker volume; kept only as context.
+    # Binance takerlongshortRatio returns taker buy/sell volumes (not account positioning).
     return {int(x["timestamp"]):{"buy_ratio":float(x["buyVol"])/(float(x["buyVol"])+float(x["sellVol"])) if float(x["buyVol"])+float(x["sellVol"]) else .5,
       "buy_vol":float(x["buyVol"]),"sell_vol":float(x["sellVol"])} for x in rows}
 
