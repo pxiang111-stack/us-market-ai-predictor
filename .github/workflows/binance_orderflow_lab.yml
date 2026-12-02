@@ -1,0 +1,46 @@
+name: Binance Order Flow Research
+on:
+  push:
+    paths:
+      - 'binance_deepseek/orderflow_lab.py'
+      - '.github/workflows/binance_orderflow_lab.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '45 2 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: binance-orderflow-lab
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run spot and futures order-flow research
+        run: python -u binance_deepseek/orderflow_lab.py
+      - name: Persist order-flow research report
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add binance_deepseek/orderflow_lab_report.json
+          if git diff --cached --quiet; then
+            echo "No order-flow report changes"
+          else
+            git commit -m "Update Binance order-flow strategy research"
+            git pull --rebase origin main
+            git push
+          fi
+      - name: Upload order-flow research report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: binance-orderflow-research-report
+          path: binance_deepseek/orderflow_lab_report.json
+          if-no-files-found: warn
+          retention-days: 30
