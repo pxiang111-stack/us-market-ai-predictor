@@ -3,7 +3,7 @@
 Uses Spot klines (including taker-buy volume) plus USD-M futures OI and taker flow.
 Never emits executable orders and never changes the live signal engine.
 """
-import json, math, time, urllib.parse, urllib.request
+import json, math, time, urllib.parse, urllib.request, zipfile, io, csv
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -54,8 +54,36 @@ def fetch_spot(sym,start,end):
     return out
 
 def fetch_oi(sym,start,end):
-    rows=paged(FUT,"/futures/data/openInterestHist",{"symbol":sym,"period":INTERVAL},start,end,"timestamp",500)
-    return {int(x["timestamp"]):float(x["sumOpenInterest"]) for x in rows}
+    # The Futures REST API may be geo-blocked (HTTP 451) on hosted runners.
+    # Fall back to Binance's public UM futures metrics archive on data.binance.vision.
+    try:
+        rows=paged(FUT,"/futures/data/openInterestHist",{"symbol":sym,"period":INTERVAL},start,end,"timestamp",500)
+        return {int(x["timestamp"]):float(x["sumOpenInterest"]) for x in rows}
+    except Exception as api_error:
+        out={}
+        day=start//86400000*86400000
+        while day<end:
+            d=datetime.fromtimestamp(day/1000,timezone.utc).strftime("%Y-%m-%d")
+            name=f"{sym}-metrics-{d}.zip"
+            url=f"https://data.binance.vision/data/futures/um/daily/metrics/{sym}/{name}"
+            try:
+                req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+                with urllib.request.urlopen(req,timeout=25) as response:
+                    payload=response.read()
+                with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+                    csv_name=next(n for n in archive.namelist() if n.endswith(".csv"))
+                    reader=csv.DictReader(io.TextIOWrapper(archive.open(csv_name),encoding="utf-8"))
+                    for row in reader:
+                        ts=int(datetime.fromisoformat(row["create_time"].replace("Z","+00:00")).timestamp()*1000)
+                        if start<=ts<end:
+                            out[ts]=float(row["sum_open_interest"])
+            except Exception as archive_error:
+                raise RuntimeError(f"Futures OI API blocked ({api_error}); public metrics archive failed for {d}: {archive_error}")
+            day+=86400000
+            time.sleep(.08)
+        if len(out)<1000:
+            raise RuntimeError(f"Insufficient OI archive coverage for {sym}: {len(out)} points")
+        return out
 
 def fetch_taker(sym,start,end):
     rows=paged(FUT,"/futures/data/takerlongshortRatio",{"symbol":sym,"period":INTERVAL},start,end,"timestamp",500)
