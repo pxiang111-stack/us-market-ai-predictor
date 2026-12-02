@@ -86,10 +86,34 @@ def fetch_oi(sym,start,end):
         return out
 
 def fetch_taker(sym,start,end):
-    rows=paged(FUT,"/futures/data/takerlongshortRatio",{"symbol":sym,"period":INTERVAL},start,end,"timestamp",500)
-    # Binance takerlongshortRatio returns taker buy/sell volumes (not account positioning).
-    return {int(x["timestamp"]):{"buy_ratio":float(x["buyVol"])/(float(x["buyVol"])+float(x["sellVol"])) if float(x["buyVol"])+float(x["sellVol"]) else .5,
-      "buy_vol":float(x["buyVol"]),"sell_vol":float(x["sellVol"])} for x in rows}
+    try:
+        rows=paged(FUT,"/futures/data/takerlongshortRatio",{"symbol":sym,"period":INTERVAL},start,end,"timestamp",500)
+        return {int(x["timestamp"]):{"buy_ratio":float(x["buyVol"])/(float(x["buyVol"])+float(x["sellVol"])) if float(x["buyVol"])+float(x["sellVol"]) else .5,
+          "buy_vol":float(x["buyVol"]),"sell_vol":float(x["sellVol"])} for x in rows}
+    except Exception as api_error:
+        # Binance public UM metrics archive includes the taker buy/sell volume ratio.
+        out={}; day=start//86400000*86400000
+        while day<end:
+            d=datetime.fromtimestamp(day/1000,timezone.utc).strftime("%Y-%m-%d")
+            name=f"{sym}-metrics-{d}.zip"
+            url=f"https://data.binance.vision/data/futures/um/daily/metrics/{sym}/{name}"
+            try:
+                req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+                with urllib.request.urlopen(req,timeout=25) as response: payload=response.read()
+                with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+                    csv_name=next(n for n in archive.namelist() if n.endswith(".csv"))
+                    reader=csv.DictReader(io.TextIOWrapper(archive.open(csv_name),encoding="utf-8"))
+                    for row in reader:
+                        ts=int(datetime.fromisoformat(row["create_time"].replace("Z","+00:00")).timestamp()*1000)
+                        if start<=ts<end:
+                            ratio=float(row["sum_taker_long_short_vol_ratio"])
+                            out[ts]={"buy_ratio":ratio/(1+ratio) if ratio>=0 else .5}
+            except Exception as archive_error:
+                raise RuntimeError(f"Futures taker API blocked ({api_error}); public metrics archive failed for {d}: {archive_error}")
+            day+=86400000
+            time.sleep(.08)
+        if len(out)<1000: raise RuntimeError(f"Insufficient futures taker archive coverage for {sym}: {len(out)} points")
+        return out
 
 def enrich(bars,oi,taker):
     cvd=0.0; out=[]
