@@ -3,7 +3,7 @@
 Keep requests bounded: Yahoo is a secondary/history source, not the live US quote master.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import yfinance as yf
 
 OPTION_WATCHLIST = {"SPY", "QQQ", "NVDA", "AMD", "TSLA", "SOXL", "SMH"}
