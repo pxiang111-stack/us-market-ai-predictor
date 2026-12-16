@@ -66,7 +66,7 @@ def main():
         "generated_at_utc": started,
         "output": str(out),
         "sections": {k: v["status"] for k, v in sections.items()},
-        "errors": snapshot["data_quality"]["unavailable_sections"],
+        "errors": snapshot["data_quality"]["unavailable_sections"],\n        "quant_status": snapshot["quantitative_analysis"]["status"],\n        "signal_count": (snapshot["quantitative_analysis"].get("data") or {}).get("signal_count"),\n        "deepseek_status": snapshot["deepseek_review"].get("status"),
     }, ensure_ascii=False, indent=2))
     # Core crypto + equity feeds are expected; optional macro/options may be unavailable.
     if sections["us_tencent_quotes"]["status"] != "ok" and sections["us_yahoo_history_options"]["status"] != "ok":
