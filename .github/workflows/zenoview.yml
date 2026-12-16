@@ -32,7 +32,10 @@ jobs:
       - name: Compile
         working-directory: zenoview
         run: python -m compileall -q .
-      - name: Unit tests\n        working-directory: zenoview\n        run: python -m unittest discover -s tests -v\n      - name: Collect unified market data
+      - name: Unit tests
+        working-directory: zenoview
+        run: python -m unittest discover -s tests -v
+      - name: Collect unified market data
         working-directory: zenoview
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
