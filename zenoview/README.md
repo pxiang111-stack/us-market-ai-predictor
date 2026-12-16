@@ -5,7 +5,7 @@ Independent unified market intelligence and quantitative research system.
 ## Scope
 - US equities: Tencent live quote feed plus Yahoo Finance historical candles.
 - Crypto: Binance Spot candles/quotes for BTCUSDT, ETHUSDT, SOLUSDT.
-- Derivatives context: Binance USD-M Futures where reachable; Bybit public V5 linear endpoints as an independent no-key fallback for mark/index price, funding, open interest and recent trades.
+- Derivatives context: Binance USD-M Futures where reachable; Bybit public V5 linear endpoints and OKX public V5 SWAP endpoints as independent no-key fallbacks for funding, open interest and recent trades.
 - Options: Yahoo Finance option chains as an optional, explicitly-labeled source.
 - Macro: public US Treasury yield curve CSV; optional VIX/DXY proxies through Yahoo.
 - Analysis: daily + 4h trend agreement, 15m confirmed breakout/breakdown, volume expansion and anti-chase RSI filter; DeepSeek reviews the deterministic report.
@@ -27,6 +27,6 @@ Set `DEEPSEEK_API_KEY` only to enable AI review. Collection and deterministic sn
 - Yahoo intraday availability, pre/post-market coverage and delays vary.
 - Options open interest is not real-time institutional positioning.
 - Derivatives OI/funding and recent trades are exchange-specific, not whole-market flows or proof of institutional intent.
-- Binance Futures may be region-blocked; Bybit is a separate exchange source and can also be unavailable by region/network.
+- Binance Futures, Bybit and OKX may each be region/network blocked; derivative metrics remain exchange-specific and are never substituted with fabricated values.
 - Macro feeds have their own publication schedules and timestamps.
 - Signal confidence is a heuristic score, not a calibrated win rate; historical forward testing is required before real-money use.
