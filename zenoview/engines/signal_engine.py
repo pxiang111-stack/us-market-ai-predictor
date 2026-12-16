@@ -160,10 +160,31 @@ def run_signal_engine(snapshot):
     results = []
     sections = snapshot.get("sections", {})
     us = sections.get("us_yahoo_history_options", {}).get("data") or {}
+    tencent_data = sections.get("us_tencent_quotes", {}).get("data") or {}
+    live_quotes = {q.get("symbol"): q for q in tencent_data.get("quotes", [])}
     for ticker, item in (us.get("symbols") or {}).items():
         hist = item.get("history") or {}
         tfs = {k: _normalize(hist.get(k), False) for k in ("15m","1h","1d")}
-        results.append(analyze_series(ticker, "Yahoo historical candles", tfs))
+        result = analyze_series(ticker, "Yahoo closed candles + Tencent live quote", tfs)
+        live = live_quotes.get(ticker)
+        if live:
+            result["live_reference_price"] = live.get("last_price")
+            result["live_quote_time"] = live.get("quote_time")
+            result["live_quote_retrieved_at_utc"] = live.get("retrieved_at_utc")
+            result["live_quote_source"] = "Tencent qt.gtimg.cn"
+            last_close = result.get("timeframes", {}).get("15m", {}).get("last_close")
+            live_price = live.get("last_price")
+            if last_close and live_price and abs(live_price-last_close)/last_close > 0.005:
+                if result["action"] != "WAIT":
+                    result["action"] = "WAIT"
+                    result["entry_range"] = result["stop"] = result["target"] = None
+                result["reason"] += "；腾讯实时价与最近已收盘15分钟K线偏差超过0.5%，等待数据对齐。"
+        else:
+            if result["action"] != "WAIT":
+                result["action"] = "WAIT"
+                result["entry_range"] = result["stop"] = result["target"] = None
+            result["reason"] += "；缺少腾讯实时报价，暂不发出美股交易候选信号。"
+        results.append(result)
     crypto = sections.get("crypto_spot", {}).get("data") or {}
     for symbol, item in crypto.items():
         raw = item.get("klines") or {}
