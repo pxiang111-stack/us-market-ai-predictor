@@ -10,6 +10,7 @@ from config import DATA_DIR, US_TICKERS, CRYPTO_SYMBOLS
 from data_sources.tencent_us import fetch_quotes
 from data_sources.yahoo_us import fetch_history_and_options
 from data_sources.binance_crypto import fetch_spot, fetch_futures
+from data_sources.bybit_derivatives import fetch_derivatives
 from data_sources.macro_public import fetch_macro
 from engines.signal_engine import run_signal_engine
 from ai.deepseek_review import review_signals
@@ -37,6 +38,7 @@ def main():
         ),
         "crypto_spot": safe_call("Binance Spot", lambda: fetch_spot(CRYPTO_SYMBOLS)),
         "crypto_futures": safe_call("Binance USD-M Futures", lambda: fetch_futures(CRYPTO_SYMBOLS)),
+        "crypto_derivatives_bybit": safe_call("Bybit public derivatives", lambda: fetch_derivatives(CRYPTO_SYMBOLS)),
         "macro": safe_call("Public macro sources", fetch_macro),
     }
     snapshot = {
