@@ -28,7 +28,7 @@ app = FastAPI(title="ZenoView", version="0.1.0")
 app.add_middleware(
     SessionMiddleware, secret_key=SESSION_SECRET or "development-only-change-me",
     session_cookie="zenoview_session", max_age=8 * 60 * 60,
-    same_site="lax", https_only=os.getenv("ZENOVIEW_COOKIE_SECURE", "true").lower() == "true",
+    same_site="lax", https_only=os.getenv("ZENOVIEW_COOKIE_SECURE", "false").lower() == "true",
 )
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 refresh_lock = asyncio.Lock()
