@@ -22,7 +22,7 @@ def _one_symbol(ticker):
                         {"time": str(idx), "open": float(row["Open"]),
                          "high": float(row["High"]), "low": float(row["Low"]),
                          "close": float(row["Close"]), "volume": float(row["Volume"])}
-                        for idx, row in frame.iterrows()
+                        for idx, row in frame.tail(300).iterrows()
                     ]
             except Exception as exc:
                 item["errors"].append(f"{interval}: {type(exc).__name__}: {exc}")
@@ -34,8 +34,8 @@ def _one_symbol(ticker):
                     cols = ["strike", "openInterest", "volume", "impliedVolatility"]
                     item["options"] = {
                         "expiry": expiries[0],
-                        "calls": chain.calls[cols].fillna(0).to_dict("records"),
-                        "puts": chain.puts[cols].fillna(0).to_dict("records"),
+                        "calls": chain.calls[cols].fillna(0).head(120).to_dict("records"),
+                        "puts": chain.puts[cols].fillna(0).head(120).to_dict("records"),
                         "source_note": "Yahoo option chain; OI is not real-time institutional positioning."
                     }
             except Exception as exc:
