@@ -36,7 +36,10 @@ def review_signals(snapshot, signal_report):
             response_format={"type":"json_object"},
             extra_body={"thinking":{"type":"disabled"}}
         )
-        parsed = json.loads((response.choices[0].message.content or "").strip())
+        raw_content = (response.choices[0].message.content or "").strip()
+        if not raw_content:
+            return {"status":"unavailable","error":"DeepSeek returned empty JSON content; check finish_reason and token limits."}
+        parsed = json.loads(raw_content)
         allowed = {x["symbol"]:x for x in signal_report.get("signals",[])}
         reviews = parsed.get("reviews",[])
         clean = []
@@ -54,4 +57,11 @@ def review_signals(snapshot, signal_report):
                 "reviewed_at_utc":datetime.now(timezone.utc).isoformat(),
                 "review":{**parsed,"reviews":clean}}
     except Exception as exc:
+        status_code = getattr(exc, "status_code", None)
+        if status_code == 402:
+            return {
+                "status": "insufficient_balance",
+                "error": "DeepSeek API returned HTTP 402 Insufficient Balance. Existing API key was accepted, but the API account has no available balance.",
+                "action": "No new key is needed; recharge/enable API balance in the same DeepSeek account before AI review can resume."
+            }
         return {"status":"unavailable","error":f"{type(exc).__name__}: {exc}"}
