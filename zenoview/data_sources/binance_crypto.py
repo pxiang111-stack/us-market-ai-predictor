@@ -1,6 +1,6 @@
 """Binance public Spot and USD-M Futures market data; no trading credentials."""
 import requests
-from datetime import datetime, timezone
+from datetime import datetime, timezone\nimport time
 
 SPOT = "https://data-api.binance.vision"
 FUTURES = "https://fapi.binance.com"
