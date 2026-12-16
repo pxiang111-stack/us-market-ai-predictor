@@ -8,7 +8,7 @@ DATA_DIR.mkdir(exist_ok=True)
 REPORT_DIR.mkdir(exist_ok=True)
 
 US_TICKERS = [
-    "SPY", "QQQ", "IWM", "SMH", "SOXX",
+    "SPY", "QQQ", "IWM", "SMH", "SOXX", "SOXL",
     "NVDA", "AMD", "AVGO", "MU", "TSM", "ARM", "ASML",
     "MSFT", "AAPL", "AMZN", "META", "GOOGL", "ORCL", "CRM",
     "PLTR", "SMCI", "APP", "MSTR", "COIN", "HOOD",
