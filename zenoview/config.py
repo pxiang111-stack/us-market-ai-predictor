@@ -1,11 +1,12 @@
 """Central configuration for the independent ZenoView system."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "data"
+DATA_DIR = Path(os.getenv("ZENOVIEW_DATA_DIR", str(ROOT / "data"))).expanduser()
 REPORT_DIR = ROOT / "reports"
-DATA_DIR.mkdir(exist_ok=True)
-REPORT_DIR.mkdir(exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 US_TICKERS = [
     "SPY", "QQQ", "IWM", "SMH", "SOXX", "SOXL",

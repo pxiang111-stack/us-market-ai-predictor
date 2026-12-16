@@ -1,0 +1,61 @@
+name: ZenoView Web App CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/zenoview-web-app
+    paths:
+      - 'zenoview/web/**'
+      - 'zenoview/backtest.py'
+      - 'zenoview/config.py'
+      - 'zenoview/requirements.txt'
+      - 'zenoview/tests/**'
+      - '.github/workflows/zenoview-web-ci.yml'
+  pull_request:
+    paths:
+      - 'zenoview/web/**'
+      - 'zenoview/backtest.py'
+      - 'zenoview/config.py'
+      - 'zenoview/requirements.txt'
+      - 'zenoview/tests/**'
+      - '.github/workflows/zenoview-web-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  web-app-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: zenoview/requirements.txt
+      - name: Install
+        run: pip install -r zenoview/requirements.txt
+      - name: Compile
+        run: python -m compileall -q zenoview
+      - name: Unit tests
+        env:
+          PYTHONPATH: .:zenoview
+        run: python -m unittest discover -s zenoview/tests -v
+      - name: Web app import smoke test
+        env:
+          PYTHONPATH: .
+          ZENOVIEW_APP_PASSWORD: ci-test-password
+          ZENOVIEW_SESSION_SECRET: ci-test-session-secret
+          ZENOVIEW_COOKIE_SECURE: "false"
+          ZENOVIEW_AUTO_REFRESH_MINUTES: "0"
+        run: |
+          python -c "from zenoview.web.app import app; assert app.title == 'ZenoView'; print('ZenoView web app import OK')"
+          test -f zenoview/web/static/index.html
+          test -f zenoview/web/static/manifest.webmanifest
+      - name: Frontend JavaScript syntax
+        run: |
+          python -c "from pathlib import Path; s=Path('zenoview/web/static/index.html').read_text(); Path('/tmp/zenoview-app.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0])"
+          node --check /tmp/zenoview-app.js

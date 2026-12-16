@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: zenoview-private
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r zenoview/requirements.txt
+    startCommand: uvicorn zenoview.web.app:app --host 0.0.0.0 --port $PORT
+    autoDeploy: false
+    disk:
+      name: zenoview-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ZENOVIEW_DATA_DIR
+        value: /var/data
+      - key: ZENOVIEW_APP_PASSWORD
+        sync: false
+      - key: ZENOVIEW_SESSION_SECRET
+        generateValue: true
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: ZENOVIEW_AUTO_REFRESH_MINUTES
+        value: "30"
+      - key: ZENOVIEW_COOKIE_SECURE
+        value: "true"

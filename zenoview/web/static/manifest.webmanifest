@@ -1,0 +1,10 @@
+{
+  "name": "ZenoView Market Intelligence",
+  "short_name": "ZenoView",
+  "description": "Private-first market analysis and quantitative research workspace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#0b1220",
+  "orientation": "portrait"
+}
