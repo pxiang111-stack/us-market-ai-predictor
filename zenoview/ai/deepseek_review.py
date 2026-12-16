@@ -22,7 +22,7 @@ def review_signals(snapshot, signal_report):
             "reviews":[{"symbol":"标的","verdict":"APPROVE|REJECT|WAIT",
                         "counter_evidence":"反向证据或缺失证据","reason":"审查理由"}]
         },
-        "market_snapshot": snapshot,
+        "market_data_status": {k: v.get("status") for k, v in snapshot.get("sections", {}).items()},
         "quant_signals": signal_report
     }
     try:
