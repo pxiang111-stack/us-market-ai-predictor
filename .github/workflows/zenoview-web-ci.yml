@@ -55,3 +55,7 @@ jobs:
           python -c "from zenoview.web.app import app; assert app.title == 'ZenoView'; print('ZenoView web app import OK')"
           test -f zenoview/web/static/index.html
           test -f zenoview/web/static/manifest.webmanifest
+      - name: Frontend JavaScript syntax
+        run: |
+          python -c "from pathlib import Path; s=Path('zenoview/web/static/index.html').read_text(); Path('/tmp/zenoview-app.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0])"
+          node --check /tmp/zenoview-app.js
