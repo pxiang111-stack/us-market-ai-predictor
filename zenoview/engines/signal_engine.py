@@ -229,6 +229,7 @@ def run_signal_engine(snapshot):
             result["reason"] += "；缺少腾讯实时报价，暂不发出美股交易候选信号。"
         results.append(result)
     crypto = sections.get("crypto_spot", {}).get("data") or {}
+    bybit = sections.get("crypto_derivatives_bybit", {}).get("data") or {}
     for symbol, item in crypto.items():
         raw = item.get("klines") or {}
         tfs = {}
@@ -243,6 +244,7 @@ def run_signal_engine(snapshot):
         result["quote_volume_24h"] = item.get("quote_volume_24h")
         result["live_quote_retrieved_at_utc"] = item.get("retrieved_at_utc")
         result["live_quote_source"] = "Binance Spot public API"
+        result["derivatives_context"] = bybit.get(symbol)
         live_price = item.get("last_price")
         last_close = result.get("timeframes", {}).get("15m", {}).get("last_close")
         if live_price and last_close and abs(live_price-last_close)/last_close > 0.01:
