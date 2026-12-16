@@ -1,7 +1,7 @@
 """Binance public Spot and USD-M Futures market data; no trading credentials."""
+import time
 import requests
 from datetime import datetime, timezone
-import time
 
 SPOT = "https://data-api.binance.vision"
 FUTURES = "https://fapi.binance.com"
@@ -19,15 +19,18 @@ def fetch_spot(symbols):
     for symbol in symbols:
         ticker = get(SPOT, "/api/v3/ticker/24hr", {"symbol": symbol})
         bars = {}
+        now_ms = int(time.time() * 1000)
         for interval in ("15m", "1h", "4h", "1d"):
             raw = get(SPOT, "/api/v3/klines",
                       {"symbol": symbol, "interval": interval, "limit": 100})
+            # Exclude the currently forming candle; only closed bars enter analysis.
+            closed = [x for x in raw if int(x[6]) <= now_ms]
             bars[interval] = [
                 {"open_time_ms": int(x[0]), "open": float(x[1]), "high": float(x[2]),
                  "low": float(x[3]), "close": float(x[4]), "volume": float(x[5]),
                  "close_time_ms": int(x[6]), "quote_volume": float(x[7]),
                  "trades": int(x[8]), "taker_buy_base": float(x[9])}
-                for x in raw
+                for x in closed
             ]
         output[symbol] = {
             "last_price": float(ticker["lastPrice"]),
