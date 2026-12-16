@@ -10,7 +10,9 @@ from config import DATA_DIR, US_TICKERS, CRYPTO_SYMBOLS
 from data_sources.tencent_us import fetch_quotes
 from data_sources.yahoo_us import fetch_history_and_options
 from data_sources.binance_crypto import fetch_spot, fetch_futures
-from data_sources.macro_public import fetch_macro\nfrom engines.signal_engine import run_signal_engine\nfrom ai.deepseek_review import review_signals
+from data_sources.macro_public import fetch_macro
+from engines.signal_engine import run_signal_engine
+from ai.deepseek_review import review_signals
 
 
 def utc_now():
@@ -52,7 +54,13 @@ def main():
             "stale_data_policy": "No stale quote is relabeled as live; source timestamps are retained.",
         },
     }
-    signal_report = safe_call("ZenoView Quant Engine", lambda: run_signal_engine(snapshot))\n    snapshot["quantitative_analysis"] = signal_report\n    if signal_report["status"] == "ok":\n        snapshot["deepseek_review"] = review_signals(snapshot, signal_report["data"])\n    else:\n        snapshot["deepseek_review"] = {"status": "skipped", "reason": "quant engine unavailable"}\n    out = DATA_DIR / "market_snapshot.json"
+    signal_report = safe_call("ZenoView Quant Engine", lambda: run_signal_engine(snapshot))
+    snapshot["quantitative_analysis"] = signal_report
+    if signal_report["status"] == "ok":
+        snapshot["deepseek_review"] = review_signals(snapshot, signal_report["data"])
+    else:
+        snapshot["deepseek_review"] = {"status": "skipped", "reason": "quant engine unavailable"}
+    out = DATA_DIR / "market_snapshot.json"
     out.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({
         "generated_at_utc": started,
