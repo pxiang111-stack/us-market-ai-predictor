@@ -29,7 +29,7 @@ def fetch_quotes(tickers):
     text = response.content.decode("gbk", errors="replace")
     rows = {}
     for line in text.splitlines():
-        match = re.search(r'v_(us\\w+)="(.*?)";?', line)
+        match = re.search(r'v_(us\w+)="(.*?)";?', line)
         if not match:
             continue
         code, raw = match.group(1), match.group(2)
