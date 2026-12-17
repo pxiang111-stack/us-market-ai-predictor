@@ -2,11 +2,6 @@ name: Binance Snapshot DeepSeek Analysis
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'gemini_committee/trigger.txt'
-      - 'gemini_committee/binance_snapshot_input.json'
-      - 'gemini_committee/binance_snapshot_committee.py'
 
 permissions:
   contents: write
