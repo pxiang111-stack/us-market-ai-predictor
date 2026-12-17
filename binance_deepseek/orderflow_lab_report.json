@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T22:59:32.196102Z",
+  "generated_at_utc": "2026-12-17T23:02:21.822442Z",
   "period_days": 30,
   "data_as_of_utc": "2026-12-17T00:00:00+00:00",
   "window_start_utc": "2026-11-17T00:00:00+00:00",
@@ -29,6 +29,7 @@
             "slippage_R": 0.0,
             "net_R": -110.945,
             "profit_factor": 0.406,
+            "max_drawdown_R": 110.945,
             "by_side": {
               "long": {
                 "trades": 127,
@@ -38,7 +39,8 @@
                 "fee_R": 56.276,
                 "slippage_R": 0.0,
                 "net_R": -83.063,
-                "profit_factor": 0.331
+                "profit_factor": 0.331,
+                "max_drawdown_R": 83.177
               },
               "short": {
                 "trades": 80,
@@ -48,7 +50,8 @@
                 "fee_R": 34.168,
                 "slippage_R": 0.0,
                 "net_R": -27.883,
-                "profit_factor": 0.556
+                "profit_factor": 0.556,
+                "max_drawdown_R": 30.673
               }
             }
           },
@@ -61,6 +64,7 @@
             "slippage_R": 0.0,
             "net_R": -32.265,
             "profit_factor": 0.522,
+            "max_drawdown_R": 32.265,
             "by_side": {
               "long": {
                 "trades": 52,
@@ -70,7 +74,8 @@
                 "fee_R": 18.235,
                 "slippage_R": 0.0,
                 "net_R": -13.909,
-                "profit_factor": 0.63
+                "profit_factor": 0.63,
+                "max_drawdown_R": 17.194
               },
               "short": {
                 "trades": 36,
@@ -80,7 +85,8 @@
                 "fee_R": 14.259,
                 "slippage_R": 0.0,
                 "net_R": -18.356,
-                "profit_factor": 0.387
+                "profit_factor": 0.387,
+                "max_drawdown_R": 18.356
               }
             }
           },
@@ -96,6 +102,7 @@
             "slippage_R": 0.0,
             "net_R": -23.391,
             "profit_factor": 0.365,
+            "max_drawdown_R": 23.391,
             "by_side": {
               "long": {
                 "trades": 26,
@@ -105,7 +112,8 @@
                 "fee_R": 12.949,
                 "slippage_R": 0.0,
                 "net_R": -21.449,
-                "profit_factor": 0.235
+                "profit_factor": 0.235,
+                "max_drawdown_R": 21.449
               },
               "short": {
                 "trades": 14,
@@ -115,7 +123,8 @@
                 "fee_R": 6.773,
                 "slippage_R": 0.0,
                 "net_R": -1.942,
-                "profit_factor": 0.78
+                "profit_factor": 0.78,
+                "max_drawdown_R": 5.371
               }
             }
           },
@@ -128,6 +137,7 @@
             "slippage_R": 0.0,
             "net_R": -7.318,
             "profit_factor": 0.364,
+            "max_drawdown_R": 7.318,
             "by_side": {
               "long": {
                 "trades": 8,
@@ -137,7 +147,8 @@
                 "fee_R": 2.601,
                 "slippage_R": 0.0,
                 "net_R": -2.117,
-                "profit_factor": 0.62
+                "profit_factor": 0.62,
+                "max_drawdown_R": 2.944
               },
               "short": {
                 "trades": 5,
@@ -147,7 +158,8 @@
                 "fee_R": 2.701,
                 "slippage_R": 0.0,
                 "net_R": -5.201,
-                "profit_factor": 0.124
+                "profit_factor": 0.124,
+                "max_drawdown_R": 5.201
               }
             }
           },
@@ -163,6 +175,7 @@
             "slippage_R": 0.0,
             "net_R": -57.658,
             "profit_factor": 0.413,
+            "max_drawdown_R": 57.693,
             "by_side": {
               "long": {
                 "trades": 53,
@@ -172,7 +185,8 @@
                 "fee_R": 23.907,
                 "slippage_R": 0.0,
                 "net_R": -30.693,
-                "profit_factor": 0.346
+                "profit_factor": 0.346,
+                "max_drawdown_R": 31.032
               },
               "short": {
                 "trades": 64,
@@ -182,7 +196,8 @@
                 "fee_R": 26.418,
                 "slippage_R": 0.0,
                 "net_R": -26.965,
-                "profit_factor": 0.475
+                "profit_factor": 0.475,
+                "max_drawdown_R": 28.565
               }
             }
           },
@@ -195,6 +210,7 @@
             "slippage_R": 0.0,
             "net_R": -7.997,
             "profit_factor": 0.698,
+            "max_drawdown_R": 11.036,
             "by_side": {
               "long": {
                 "trades": 24,
@@ -204,7 +220,8 @@
                 "fee_R": 8.467,
                 "slippage_R": 0.0,
                 "net_R": -7.467,
-                "profit_factor": 0.61
+                "profit_factor": 0.61,
+                "max_drawdown_R": 11.669
               },
               "short": {
                 "trades": 12,
@@ -214,7 +231,8 @@
                 "fee_R": 4.274,
                 "slippage_R": 0.0,
                 "net_R": -0.529,
-                "profit_factor": 0.928
+                "profit_factor": 0.928,
+                "max_drawdown_R": 4.451
               }
             }
           },
@@ -247,6 +265,7 @@
             "slippage_R": 0.0,
             "net_R": -87.176,
             "profit_factor": 0.436,
+            "max_drawdown_R": 87.64,
             "by_side": {
               "long": {
                 "trades": 107,
@@ -256,7 +275,8 @@
                 "fee_R": 38.502,
                 "slippage_R": 0.0,
                 "net_R": -56.939,
-                "profit_factor": 0.395
+                "profit_factor": 0.395,
+                "max_drawdown_R": 57.402
               },
               "short": {
                 "trades": 78,
@@ -266,7 +286,8 @@
                 "fee_R": 28.459,
                 "slippage_R": 0.0,
                 "net_R": -30.237,
-                "profit_factor": 0.5
+                "profit_factor": 0.5,
+                "max_drawdown_R": 32.977
               }
             }
           },
@@ -279,6 +300,7 @@
             "slippage_R": 0.0,
             "net_R": -25.765,
             "profit_factor": 0.616,
+            "max_drawdown_R": 25.765,
             "by_side": {
               "long": {
                 "trades": 51,
@@ -288,7 +310,8 @@
                 "fee_R": 18.828,
                 "slippage_R": 0.0,
                 "net_R": -7.806,
-                "profit_factor": 0.77
+                "profit_factor": 0.77,
+                "max_drawdown_R": 9.069
               },
               "short": {
                 "trades": 37,
@@ -298,7 +321,8 @@
                 "fee_R": 17.061,
                 "slippage_R": 0.0,
                 "net_R": -17.959,
-                "profit_factor": 0.458
+                "profit_factor": 0.458,
+                "max_drawdown_R": 19.992
               }
             }
           },
@@ -314,6 +338,7 @@
             "slippage_R": 0.0,
             "net_R": -13.748,
             "profit_factor": 0.417,
+            "max_drawdown_R": 13.748,
             "by_side": {
               "long": {
                 "trades": 16,
@@ -323,7 +348,8 @@
                 "fee_R": 6.295,
                 "slippage_R": 0.0,
                 "net_R": -7.295,
-                "profit_factor": 0.48
+                "profit_factor": 0.48,
+                "max_drawdown_R": 7.295
               },
               "short": {
                 "trades": 10,
@@ -333,7 +359,8 @@
                 "fee_R": 3.953,
                 "slippage_R": 0.0,
                 "net_R": -6.453,
-                "profit_factor": 0.325
+                "profit_factor": 0.325,
+                "max_drawdown_R": 6.924
               }
             }
           },
@@ -346,6 +373,7 @@
             "slippage_R": 0.0,
             "net_R": -0.883,
             "profit_factor": 0.894,
+            "max_drawdown_R": 6.239,
             "by_side": {
               "long": {
                 "trades": 8,
@@ -355,7 +383,8 @@
                 "fee_R": 3.336,
                 "slippage_R": 0.0,
                 "net_R": 2.783,
-                "profit_factor": 1.909
+                "profit_factor": 1.909,
+                "max_drawdown_R": 1.551
               },
               "short": {
                 "trades": 5,
@@ -365,7 +394,8 @@
                 "fee_R": 3.666,
                 "slippage_R": 0.0,
                 "net_R": -3.666,
-                "profit_factor": 0.31
+                "profit_factor": 0.31,
+                "max_drawdown_R": 4.687
               }
             }
           },
@@ -381,6 +411,7 @@
             "slippage_R": 0.0,
             "net_R": -35.599,
             "profit_factor": 0.58,
+            "max_drawdown_R": 40.205,
             "by_side": {
               "long": {
                 "trades": 59,
@@ -390,7 +421,8 @@
                 "fee_R": 22.355,
                 "slippage_R": 0.0,
                 "net_R": -25.894,
-                "profit_factor": 0.478
+                "profit_factor": 0.478,
+                "max_drawdown_R": 28.182
               },
               "short": {
                 "trades": 53,
@@ -400,7 +432,8 @@
                 "fee_R": 19.837,
                 "slippage_R": 0.0,
                 "net_R": -9.705,
-                "profit_factor": 0.724
+                "profit_factor": 0.724,
+                "max_drawdown_R": 13.061
               }
             }
           },
@@ -413,6 +446,7 @@
             "slippage_R": 0.0,
             "net_R": -6.866,
             "profit_factor": 0.758,
+            "max_drawdown_R": 17.812,
             "by_side": {
               "long": {
                 "trades": 17,
@@ -422,7 +456,8 @@
                 "fee_R": 6.473,
                 "slippage_R": 0.0,
                 "net_R": 1.259,
-                "profit_factor": 1.142
+                "profit_factor": 1.142,
+                "max_drawdown_R": 3.16
               },
               "short": {
                 "trades": 25,
@@ -432,7 +467,8 @@
                 "fee_R": 10.403,
                 "slippage_R": 0.0,
                 "net_R": -8.125,
-                "profit_factor": 0.584
+                "profit_factor": 0.584,
+                "max_drawdown_R": 15.926
               }
             }
           },
@@ -465,6 +501,7 @@
             "slippage_R": 0.0,
             "net_R": -98.472,
             "profit_factor": 0.432,
+            "max_drawdown_R": 99.541,
             "by_side": {
               "long": {
                 "trades": 111,
@@ -474,7 +511,8 @@
                 "fee_R": 49.434,
                 "slippage_R": 0.0,
                 "net_R": -64.342,
-                "profit_factor": 0.358
+                "profit_factor": 0.358,
+                "max_drawdown_R": 64.342
               },
               "short": {
                 "trades": 98,
@@ -484,7 +522,8 @@
                 "fee_R": 47.648,
                 "slippage_R": 0.0,
                 "net_R": -34.129,
-                "profit_factor": 0.532
+                "profit_factor": 0.532,
+                "max_drawdown_R": 37.713
               }
             }
           },
@@ -497,6 +536,7 @@
             "slippage_R": 0.0,
             "net_R": -34.938,
             "profit_factor": 0.466,
+            "max_drawdown_R": 35.872,
             "by_side": {
               "long": {
                 "trades": 44,
@@ -506,7 +546,8 @@
                 "fee_R": 18.137,
                 "slippage_R": 0.0,
                 "net_R": -19.097,
-                "profit_factor": 0.464
+                "profit_factor": 0.464,
+                "max_drawdown_R": 21.225
               },
               "short": {
                 "trades": 36,
@@ -516,7 +557,8 @@
                 "fee_R": 18.255,
                 "slippage_R": 0.0,
                 "net_R": -15.841,
-                "profit_factor": 0.469
+                "profit_factor": 0.469,
+                "max_drawdown_R": 15.841
               }
             }
           },
@@ -532,6 +574,7 @@
             "slippage_R": 0.0,
             "net_R": -1.999,
             "profit_factor": 0.898,
+            "max_drawdown_R": 11.845,
             "by_side": {
               "long": {
                 "trades": 17,
@@ -541,7 +584,8 @@
                 "fee_R": 10.04,
                 "slippage_R": 0.0,
                 "net_R": -3.822,
-                "profit_factor": 0.693
+                "profit_factor": 0.693,
+                "max_drawdown_R": 8.118
               },
               "short": {
                 "trades": 14,
@@ -551,7 +595,8 @@
                 "fee_R": 9.176,
                 "slippage_R": 0.0,
                 "net_R": 1.824,
-                "profit_factor": 1.257
+                "profit_factor": 1.257,
+                "max_drawdown_R": 4.841
               }
             }
           },
@@ -564,6 +609,7 @@
             "slippage_R": 0.0,
             "net_R": -2.4,
             "profit_factor": 0.628,
+            "max_drawdown_R": 4.912,
             "by_side": {
               "long": {
                 "trades": 6,
@@ -573,7 +619,8 @@
                 "fee_R": 2.428,
                 "slippage_R": 0.0,
                 "net_R": 0.234,
-                "profit_factor": 1.078
+                "profit_factor": 1.078,
+                "max_drawdown_R": 2.157
               },
               "short": {
                 "trades": 3,
@@ -583,7 +630,8 @@
                 "fee_R": 2.134,
                 "slippage_R": 0.0,
                 "net_R": -2.634,
-                "profit_factor": 0.239
+                "profit_factor": 0.239,
+                "max_drawdown_R": 3.462
               }
             }
           },
@@ -599,6 +647,7 @@
             "slippage_R": 0.0,
             "net_R": -34.918,
             "profit_factor": 0.568,
+            "max_drawdown_R": 36.695,
             "by_side": {
               "long": {
                 "trades": 34,
@@ -608,7 +657,8 @@
                 "fee_R": 17.17,
                 "slippage_R": 0.0,
                 "net_R": -17.221,
-                "profit_factor": 0.451
+                "profit_factor": 0.451,
+                "max_drawdown_R": 21.208
               },
               "short": {
                 "trades": 67,
@@ -618,7 +668,8 @@
                 "fee_R": 26.939,
                 "slippage_R": 0.0,
                 "net_R": -17.697,
-                "profit_factor": 0.642
+                "profit_factor": 0.642,
+                "max_drawdown_R": 19.146
               }
             }
           },
@@ -631,6 +682,7 @@
             "slippage_R": 0.0,
             "net_R": -3.685,
             "profit_factor": 0.855,
+            "max_drawdown_R": 8.626,
             "by_side": {
               "long": {
                 "trades": 21,
@@ -640,7 +692,8 @@
                 "fee_R": 8.491,
                 "slippage_R": 0.0,
                 "net_R": 0.796,
-                "profit_factor": 1.07
+                "profit_factor": 1.07,
+                "max_drawdown_R": 5.302
               },
               "short": {
                 "trades": 19,
@@ -650,7 +703,8 @@
                 "fee_R": 7.981,
                 "slippage_R": 0.0,
                 "net_R": -4.481,
-                "profit_factor": 0.681
+                "profit_factor": 0.681,
+                "max_drawdown_R": 6.533
               }
             }
           },
@@ -669,6 +723,7 @@
       "slippage_R": 0.0,
       "net_R": -92.968,
       "profit_factor": 0.535,
+      "max_drawdown_R": 92.968,
       "by_side": {
         "long": {
           "trades": 147,
@@ -678,7 +733,8 @@
           "fee_R": 55.2,
           "slippage_R": 0.0,
           "net_R": -40.812,
-          "profit_factor": 0.619
+          "profit_factor": 0.619,
+          "max_drawdown_R": 43.262
         },
         "short": {
           "trades": 109,
@@ -688,7 +744,8 @@
           "fee_R": 49.575,
           "slippage_R": 0.0,
           "net_R": -52.156,
-          "profit_factor": 0.439
+          "profit_factor": 0.439,
+          "max_drawdown_R": 52.156
         }
       }
     },
@@ -701,6 +758,7 @@
       "slippage_R": 0.0,
       "net_R": -10.601,
       "profit_factor": 0.597,
+      "max_drawdown_R": 13.028,
       "by_side": {
         "long": {
           "trades": 22,
@@ -710,7 +768,8 @@
           "fee_R": 8.365,
           "slippage_R": 0.0,
           "net_R": 0.899,
-          "profit_factor": 1.077
+          "profit_factor": 1.077,
+          "max_drawdown_R": 2.96
         },
         "short": {
           "trades": 13,
@@ -720,7 +779,8 @@
           "fee_R": 8.5,
           "slippage_R": 0.0,
           "net_R": -11.5,
-          "profit_factor": 0.218
+          "profit_factor": 0.218,
+          "max_drawdown_R": 12.521
         }
       }
     },
@@ -733,6 +793,7 @@
       "slippage_R": 0.0,
       "net_R": -18.548,
       "profit_factor": 0.769,
+      "max_drawdown_R": 29.697,
       "by_side": {
         "long": {
           "trades": 62,
@@ -742,7 +803,8 @@
           "fee_R": 23.431,
           "slippage_R": 0.0,
           "net_R": -5.412,
-          "profit_factor": 0.863
+          "profit_factor": 0.863,
+          "max_drawdown_R": 12.694
         },
         "short": {
           "trades": 56,
@@ -752,7 +814,8 @@
           "fee_R": 22.658,
           "slippage_R": 0.0,
           "net_R": -13.136,
-          "profit_factor": 0.679
+          "profit_factor": 0.679,
+          "max_drawdown_R": 25.025
         }
       }
     }
@@ -768,6 +831,7 @@
         "slippage_R": 0.0,
         "net_R": -92.968,
         "profit_factor": 0.535,
+        "max_drawdown_R": 92.968,
         "by_side": {
           "long": {
             "trades": 147,
@@ -777,7 +841,8 @@
             "fee_R": 55.2,
             "slippage_R": 0.0,
             "net_R": -40.812,
-            "profit_factor": 0.619
+            "profit_factor": 0.619,
+            "max_drawdown_R": 43.262
           },
           "short": {
             "trades": 109,
@@ -787,7 +852,8 @@
             "fee_R": 49.575,
             "slippage_R": 0.0,
             "net_R": -52.156,
-            "profit_factor": 0.439
+            "profit_factor": 0.439,
+            "max_drawdown_R": 52.156
           }
         }
       },
@@ -800,6 +866,7 @@
         "slippage_R": 20.955,
         "net_R": -113.923,
         "profit_factor": 0.464,
+        "max_drawdown_R": 113.923,
         "by_side": {
           "long": {
             "trades": 147,
@@ -809,7 +876,8 @@
             "fee_R": 55.2,
             "slippage_R": 11.04,
             "net_R": -51.852,
-            "profit_factor": 0.542
+            "profit_factor": 0.542,
+            "max_drawdown_R": 54.192
           },
           "short": {
             "trades": 109,
@@ -819,7 +887,8 @@
             "fee_R": 49.575,
             "slippage_R": 9.915,
             "net_R": -62.071,
-            "profit_factor": 0.375
+            "profit_factor": 0.375,
+            "max_drawdown_R": 62.071
           }
         }
       },
@@ -832,6 +901,7 @@
         "slippage_R": 52.387,
         "net_R": -145.356,
         "profit_factor": 0.373,
+        "max_drawdown_R": 145.356,
         "by_side": {
           "long": {
             "trades": 147,
@@ -841,7 +911,8 @@
             "fee_R": 55.2,
             "slippage_R": 27.6,
             "net_R": -68.412,
-            "profit_factor": 0.442
+            "profit_factor": 0.442,
+            "max_drawdown_R": 70.587
           },
           "short": {
             "trades": 109,
@@ -851,7 +922,8 @@
             "fee_R": 49.575,
             "slippage_R": 24.787,
             "net_R": -76.944,
-            "profit_factor": 0.294
+            "profit_factor": 0.294,
+            "max_drawdown_R": 76.944
           }
         }
       }
@@ -866,6 +938,7 @@
         "slippage_R": 0.0,
         "net_R": -10.601,
         "profit_factor": 0.597,
+        "max_drawdown_R": 13.028,
         "by_side": {
           "long": {
             "trades": 22,
@@ -875,7 +948,8 @@
             "fee_R": 8.365,
             "slippage_R": 0.0,
             "net_R": 0.899,
-            "profit_factor": 1.077
+            "profit_factor": 1.077,
+            "max_drawdown_R": 2.96
           },
           "short": {
             "trades": 13,
@@ -885,7 +959,8 @@
             "fee_R": 8.5,
             "slippage_R": 0.0,
             "net_R": -11.5,
-            "profit_factor": 0.218
+            "profit_factor": 0.218,
+            "max_drawdown_R": 12.521
           }
         }
       },
@@ -898,6 +973,7 @@
         "slippage_R": 3.373,
         "net_R": -13.974,
         "profit_factor": 0.505,
+        "max_drawdown_R": 16.037,
         "by_side": {
           "long": {
             "trades": 22,
@@ -907,7 +983,8 @@
             "fee_R": 8.365,
             "slippage_R": 1.673,
             "net_R": -0.774,
-            "profit_factor": 0.937
+            "profit_factor": 0.937,
+            "max_drawdown_R": 3.472
           },
           "short": {
             "trades": 13,
@@ -917,7 +994,8 @@
             "fee_R": 8.5,
             "slippage_R": 1.7,
             "net_R": -13.2,
-            "profit_factor": 0.167
+            "profit_factor": 0.167,
+            "max_drawdown_R": 14.126
           }
         }
       },
@@ -930,6 +1008,7 @@
         "slippage_R": 8.433,
         "net_R": -19.034,
         "profit_factor": 0.387,
+        "max_drawdown_R": 20.737,
         "by_side": {
           "long": {
             "trades": 22,
@@ -939,7 +1018,8 @@
             "fee_R": 8.365,
             "slippage_R": 4.183,
             "net_R": -3.283,
-            "profit_factor": 0.757
+            "profit_factor": 0.757,
+            "max_drawdown_R": 4.987
           },
           "short": {
             "trades": 13,
@@ -949,7 +1029,8 @@
             "fee_R": 8.5,
             "slippage_R": 4.25,
             "net_R": -15.75,
-            "profit_factor": 0.103
+            "profit_factor": 0.103,
+            "max_drawdown_R": 16.532
           }
         }
       }
@@ -964,6 +1045,7 @@
         "slippage_R": 0.0,
         "net_R": -18.548,
         "profit_factor": 0.769,
+        "max_drawdown_R": 29.697,
         "by_side": {
           "long": {
             "trades": 62,
@@ -973,7 +1055,8 @@
             "fee_R": 23.431,
             "slippage_R": 0.0,
             "net_R": -5.412,
-            "profit_factor": 0.863
+            "profit_factor": 0.863,
+            "max_drawdown_R": 12.694
           },
           "short": {
             "trades": 56,
@@ -983,7 +1066,8 @@
             "fee_R": 22.658,
             "slippage_R": 0.0,
             "net_R": -13.136,
-            "profit_factor": 0.679
+            "profit_factor": 0.679,
+            "max_drawdown_R": 25.025
           }
         }
       },
@@ -996,6 +1080,7 @@
         "slippage_R": 9.218,
         "net_R": -27.766,
         "profit_factor": 0.674,
+        "max_drawdown_R": 36.639,
         "by_side": {
           "long": {
             "trades": 62,
@@ -1005,7 +1090,8 @@
             "fee_R": 23.431,
             "slippage_R": 4.686,
             "net_R": -10.098,
-            "profit_factor": 0.757
+            "profit_factor": 0.757,
+            "max_drawdown_R": 15.837
           },
           "short": {
             "trades": 56,
@@ -1015,7 +1101,8 @@
             "fee_R": 22.658,
             "slippage_R": 4.532,
             "net_R": -17.667,
-            "profit_factor": 0.595
+            "profit_factor": 0.595,
+            "max_drawdown_R": 27.834
           }
         }
       },
@@ -1028,6 +1115,7 @@
         "slippage_R": 23.045,
         "net_R": -41.593,
         "profit_factor": 0.55,
+        "max_drawdown_R": 47.248,
         "by_side": {
           "long": {
             "trades": 62,
@@ -1037,7 +1125,8 @@
             "fee_R": 23.431,
             "slippage_R": 11.716,
             "net_R": -17.128,
-            "profit_factor": 0.618
+            "profit_factor": 0.618,
+            "max_drawdown_R": 20.551
           },
           "short": {
             "trades": 56,
@@ -1047,7 +1136,8 @@
             "fee_R": 22.658,
             "slippage_R": 11.329,
             "net_R": -24.465,
-            "profit_factor": 0.485
+            "profit_factor": 0.485,
+            "max_drawdown_R": 32.152
           }
         }
       }
@@ -1068,6 +1158,35 @@
     "execution": "信号收盘后下一根15m开盘；止损1.2ATR；目标1.5R；最多持有16根；同K止损优先",
     "cost": "入场/出场各0.1%费用；另测每边0/2/5bps滑点；未计资金费率和冲击成本",
     "split": "时间顺序前70%训练、后30%样本外；不足30笔不作有效性结论"
+  },
+  "oos_sample_adequacy": {
+    "A_support_resistance": {
+      "pooled_trades": 256,
+      "per_symbol_trades": {
+        "BTCUSDT": 88,
+        "ETHUSDT": 88,
+        "BNBUSDT": 80
+      },
+      "symbols_with_30_or_more_trades": 3
+    },
+    "B_sr_plus_orderflow": {
+      "pooled_trades": 35,
+      "per_symbol_trades": {
+        "BTCUSDT": 13,
+        "ETHUSDT": 13,
+        "BNBUSDT": 9
+      },
+      "symbols_with_30_or_more_trades": 0
+    },
+    "C_orderflow_only": {
+      "pooled_trades": 118,
+      "per_symbol_trades": {
+        "BTCUSDT": 36,
+        "ETHUSDT": 42,
+        "BNBUSDT": 40
+      },
+      "symbols_with_30_or_more_trades": 3
+    }
   },
   "interpretation": "仅样本外至少30笔、净R为正、PF>1且跨币种/成本压力测试稳健，才考虑纸面前向测试；否则保持研究状态"
 }
