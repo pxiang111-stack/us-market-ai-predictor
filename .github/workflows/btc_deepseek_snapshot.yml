@@ -1,11 +1,7 @@
 name: BTC DeepSeek Independent Snapshot
 
 on:
-  push:
-    paths:
-      - 'gemini_committee/btc_snapshot_input.json'
-      - 'gemini_committee/btc_snapshot_committee.py'
-      - '.github/workflows/btc_deepseek_snapshot.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
