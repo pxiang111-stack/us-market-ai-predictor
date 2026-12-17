@@ -2,11 +2,6 @@ name: DeepSeek Multi-Timeframe Committee (Daily + 4H + 15m)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '*/15 13-21 * * 1-5'
-  push:
-    paths:
-      - 'gemini_committee/trigger.txt'
 
 concurrency:
   group: deepseek-multi-timeframe-committee
