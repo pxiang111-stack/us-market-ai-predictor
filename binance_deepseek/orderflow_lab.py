@@ -194,24 +194,30 @@ def sim(bars,signals,start,end,slip_bps=0):
         gross=(exitp-entry)/risk if side=="long" else (entry-exitp)/risk
         fee=FEE*(entry+exitp)/risk
         slip=(slip_bps/10000)*(entry+exitp)/risk
-        trades.append({"side":side,"gross_R":gross,"fee_R":fee,"slippage_R":slip,"net_R":gross-fee-slip,"exit":reason})
+        trades.append({"side":side,"gross_R":gross,"fee_R":fee,"slippage_R":slip,"net_R":gross-fee-slip,"exit":reason,
+          "entry_time":bars[i+1]["t"],"exit_time":bars[ex]["t"]+STEP})
         free=ex+1
     return trades
 
 def stats(rows, include_side=True):
-    if not rows:
+    ordered=sorted(rows,key=lambda x:x.get("exit_time",0))
+    if not ordered:
         result={"trades":0,"wins":0,"win_rate_pct":None,"gross_R":0,"fee_R":0,
-          "slippage_R":0,"net_R":0,"profit_factor":None}
+          "slippage_R":0,"net_R":0,"profit_factor":None,"max_drawdown_R":0}
     else:
-        net=[x["net_R"] for x in rows]; pos=sum(x for x in net if x>0); neg=-sum(x for x in net if x<0)
-        result={"trades":len(rows),"wins":sum(x>0 for x in net),
+        net=[x["net_R"] for x in ordered]; pos=sum(x for x in net if x>0); neg=-sum(x for x in net if x<0)
+        equity=peak=max_dd=0.0
+        for value in net:
+            equity+=value; peak=max(peak,equity); max_dd=max(max_dd,peak-equity)
+        result={"trades":len(ordered),"wins":sum(x>0 for x in net),
           "win_rate_pct":round(100*sum(x>0 for x in net)/len(net),2),
-          "gross_R":round(sum(x["gross_R"] for x in rows),3),
-          "fee_R":round(sum(x["fee_R"] for x in rows),3),
-          "slippage_R":round(sum(x["slippage_R"] for x in rows),3),
-          "net_R":round(sum(net),3),"profit_factor":round(pos/neg,3) if neg else None}
+          "gross_R":round(sum(x["gross_R"] for x in ordered),3),
+          "fee_R":round(sum(x["fee_R"] for x in ordered),3),
+          "slippage_R":round(sum(x["slippage_R"] for x in ordered),3),
+          "net_R":round(sum(net),3),"profit_factor":round(pos/neg,3) if neg else None,
+          "max_drawdown_R":round(max_dd,3)}
     if include_side:
-        result["by_side"]={z:stats([x for x in rows if x["side"]==z],False) for z in ("long","short")}
+        result["by_side"]={z:stats([x for x in ordered if x["side"]==z],False) for z in ("long","short")}
     return result
 
 def make_signals(b):
@@ -306,6 +312,11 @@ def main():
         report["symbols"][sym]=item
         print(sym,{k:v["out_of_sample"]["trades"] for k,v in item["strategies"].items()},flush=True)
     report["pooled_oos"]={k:stats(v) for k,v in pooled.items()}
+    report["oos_sample_adequacy"]={k:{
+      "pooled_trades":sum(report["symbols"][sym]["strategies"][k]["out_of_sample"]["trades"] for sym in SYMBOLS),
+      "per_symbol_trades":{sym:report["symbols"][sym]["strategies"][k]["out_of_sample"]["trades"] for sym in SYMBOLS},
+      "symbols_with_30_or_more_trades":sum(report["symbols"][sym]["strategies"][k]["out_of_sample"]["trades"]>=30 for sym in SYMBOLS)
+    } for k in pooled}
     report["cost_stress"]={k:{f"{bp}bps_each_side":stats(v) for bp,v in d.items()} for k,d in stress.items()}
     report["interpretation"]="仅样本外至少30笔、净R为正、PF>1且跨币种/成本压力测试稳健，才考虑纸面前向测试；否则保持研究状态"
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
