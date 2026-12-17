@@ -1,11 +1,7 @@
 name: Binance Strategy Research Lab
 on:
-  push:
-    paths:
-      - 'binance_deepseek/strategy_lab.py'
   workflow_dispatch:
-  schedule:
-    - cron: '15 1 * * 1'
+
 permissions:
   contents: write
 concurrency:
