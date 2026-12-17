@@ -81,7 +81,7 @@ def fetch_futures_klines(sym,start,end):
                 with urllib.request.urlopen(req,timeout=25) as response: payload=response.read()
                 with zipfile.ZipFile(io.BytesIO(payload)) as archive:
                     csv_name=next(n for n in archive.namelist() if n.endswith(".csv"))
-                    reader=csv.reader(io.TextIOWrapper(archive.open(csv_name),encoding="utf-8"))
+                    reader=csv.reader(io.TextIOWrapper(archive.open(csv_name),encoding="utf-8-sig"))
                     for row in reader:
                         if not row or not row[0].strip().isdigit(): continue
                         t=int(row[0])
@@ -111,8 +111,12 @@ def read_metrics_day(sym,day):
             dt=datetime.fromisoformat(raw.replace("Z","+00:00"))
             if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
             ts=utc_ms(dt.astimezone(timezone.utc))
+            if ts % FIVE != 0:
+                raise RuntimeError(f"off-grid metrics timestamp {raw} in {name}")
             rows.append({"t":ts,"oi":float(row["sum_open_interest"]),
               "taker_ratio":float(row["sum_taker_long_short_vol_ratio"])})
+        if len(rows) < 280:
+            raise RuntimeError(f"metrics archive unexpectedly short for {sym} {d}: {len(rows)} rows")
         return rows
 
 def fetch_oi_archive(sym,start,end):
