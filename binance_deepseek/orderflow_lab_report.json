@@ -1,0 +1,1073 @@
+{
+  "generated_at_utc": "2026-12-17T22:59:32.196102Z",
+  "period_days": 30,
+  "data_as_of_utc": "2026-12-17T00:00:00+00:00",
+  "window_start_utc": "2026-11-17T00:00:00+00:00",
+  "symbols": {
+    "BTCUSDT": {
+      "coverage": {
+        "spot_bars": 2880,
+        "futures_15m_bars": 2880,
+        "oi_points": 8640,
+        "oi_missing_bars": 1,
+        "futures_flow_missing_bars": 0,
+        "futures_kline_source": "binance_vision_daily_archive",
+        "oi_source": "vision_um_metrics_5m_end_label (community-observed; not Binance-confirmed)",
+        "start_utc": "2026-11-17T00:00:00+00:00",
+        "last_bar_open_utc": "2026-12-16T23:45:00+00:00",
+        "last_bar_close_utc": "2026-12-17T00:00:00+00:00",
+        "common_spot_futures_bars": 2880
+      },
+      "strategies": {
+        "A_support_resistance": {
+          "train": {
+            "trades": 207,
+            "wins": 75,
+            "win_rate_pct": 36.23,
+            "gross_R": -20.502,
+            "fee_R": 90.443,
+            "slippage_R": 0.0,
+            "net_R": -110.945,
+            "profit_factor": 0.406,
+            "by_side": {
+              "long": {
+                "trades": 127,
+                "wins": 42,
+                "win_rate_pct": 33.07,
+                "gross_R": -26.787,
+                "fee_R": 56.276,
+                "slippage_R": 0.0,
+                "net_R": -83.063,
+                "profit_factor": 0.331
+              },
+              "short": {
+                "trades": 80,
+                "wins": 33,
+                "win_rate_pct": 41.25,
+                "gross_R": 6.285,
+                "fee_R": 34.168,
+                "slippage_R": 0.0,
+                "net_R": -27.883,
+                "profit_factor": 0.556
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 88,
+            "wins": 36,
+            "win_rate_pct": 40.91,
+            "gross_R": 0.228,
+            "fee_R": 32.493,
+            "slippage_R": 0.0,
+            "net_R": -32.265,
+            "profit_factor": 0.522,
+            "by_side": {
+              "long": {
+                "trades": 52,
+                "wins": 22,
+                "win_rate_pct": 42.31,
+                "gross_R": 4.326,
+                "fee_R": 18.235,
+                "slippage_R": 0.0,
+                "net_R": -13.909,
+                "profit_factor": 0.63
+              },
+              "short": {
+                "trades": 36,
+                "wins": 14,
+                "win_rate_pct": 38.89,
+                "gross_R": -4.098,
+                "fee_R": 14.259,
+                "slippage_R": 0.0,
+                "net_R": -18.356,
+                "profit_factor": 0.387
+              }
+            }
+          },
+          "signals": 857
+        },
+        "B_sr_plus_orderflow": {
+          "train": {
+            "trades": 40,
+            "wins": 15,
+            "win_rate_pct": 37.5,
+            "gross_R": -3.668,
+            "fee_R": 19.723,
+            "slippage_R": 0.0,
+            "net_R": -23.391,
+            "profit_factor": 0.365,
+            "by_side": {
+              "long": {
+                "trades": 26,
+                "wins": 7,
+                "win_rate_pct": 26.92,
+                "gross_R": -8.5,
+                "fee_R": 12.949,
+                "slippage_R": 0.0,
+                "net_R": -21.449,
+                "profit_factor": 0.235
+              },
+              "short": {
+                "trades": 14,
+                "wins": 8,
+                "win_rate_pct": 57.14,
+                "gross_R": 4.832,
+                "fee_R": 6.773,
+                "slippage_R": 0.0,
+                "net_R": -1.942,
+                "profit_factor": 0.78
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 13,
+            "wins": 4,
+            "win_rate_pct": 30.77,
+            "gross_R": -2.017,
+            "fee_R": 5.301,
+            "slippage_R": 0.0,
+            "net_R": -7.318,
+            "profit_factor": 0.364,
+            "by_side": {
+              "long": {
+                "trades": 8,
+                "wins": 3,
+                "win_rate_pct": 37.5,
+                "gross_R": 0.483,
+                "fee_R": 2.601,
+                "slippage_R": 0.0,
+                "net_R": -2.117,
+                "profit_factor": 0.62
+              },
+              "short": {
+                "trades": 5,
+                "wins": 1,
+                "win_rate_pct": 20.0,
+                "gross_R": -2.5,
+                "fee_R": 2.701,
+                "slippage_R": 0.0,
+                "net_R": -5.201,
+                "profit_factor": 0.124
+              }
+            }
+          },
+          "signals": 56
+        },
+        "C_orderflow_only": {
+          "train": {
+            "trades": 117,
+            "wins": 43,
+            "win_rate_pct": 36.75,
+            "gross_R": -7.333,
+            "fee_R": 50.325,
+            "slippage_R": 0.0,
+            "net_R": -57.658,
+            "profit_factor": 0.413,
+            "by_side": {
+              "long": {
+                "trades": 53,
+                "wins": 17,
+                "win_rate_pct": 32.08,
+                "gross_R": -6.786,
+                "fee_R": 23.907,
+                "slippage_R": 0.0,
+                "net_R": -30.693,
+                "profit_factor": 0.346
+              },
+              "short": {
+                "trades": 64,
+                "wins": 26,
+                "win_rate_pct": 40.62,
+                "gross_R": -0.547,
+                "fee_R": 26.418,
+                "slippage_R": 0.0,
+                "net_R": -26.965,
+                "profit_factor": 0.475
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 36,
+            "wins": 16,
+            "win_rate_pct": 44.44,
+            "gross_R": 4.745,
+            "fee_R": 12.742,
+            "slippage_R": 0.0,
+            "net_R": -7.997,
+            "profit_factor": 0.698,
+            "by_side": {
+              "long": {
+                "trades": 24,
+                "wins": 10,
+                "win_rate_pct": 41.67,
+                "gross_R": 1.0,
+                "fee_R": 8.467,
+                "slippage_R": 0.0,
+                "net_R": -7.467,
+                "profit_factor": 0.61
+              },
+              "short": {
+                "trades": 12,
+                "wins": 6,
+                "win_rate_pct": 50.0,
+                "gross_R": 3.745,
+                "fee_R": 4.274,
+                "slippage_R": 0.0,
+                "net_R": -0.529,
+                "profit_factor": 0.928
+              }
+            }
+          },
+          "signals": 235
+        }
+      }
+    },
+    "ETHUSDT": {
+      "coverage": {
+        "spot_bars": 2880,
+        "futures_15m_bars": 2880,
+        "oi_points": 8640,
+        "oi_missing_bars": 1,
+        "futures_flow_missing_bars": 0,
+        "futures_kline_source": "binance_vision_daily_archive",
+        "oi_source": "vision_um_metrics_5m_end_label (community-observed; not Binance-confirmed)",
+        "start_utc": "2026-11-17T00:00:00+00:00",
+        "last_bar_open_utc": "2026-12-16T23:45:00+00:00",
+        "last_bar_close_utc": "2026-12-17T00:00:00+00:00",
+        "common_spot_futures_bars": 2880
+      },
+      "strategies": {
+        "A_support_resistance": {
+          "train": {
+            "trades": 185,
+            "wins": 66,
+            "win_rate_pct": 35.68,
+            "gross_R": -20.215,
+            "fee_R": 66.961,
+            "slippage_R": 0.0,
+            "net_R": -87.176,
+            "profit_factor": 0.436,
+            "by_side": {
+              "long": {
+                "trades": 107,
+                "wins": 36,
+                "win_rate_pct": 33.64,
+                "gross_R": -18.437,
+                "fee_R": 38.502,
+                "slippage_R": 0.0,
+                "net_R": -56.939,
+                "profit_factor": 0.395
+              },
+              "short": {
+                "trades": 78,
+                "wins": 30,
+                "win_rate_pct": 38.46,
+                "gross_R": -1.778,
+                "fee_R": 28.459,
+                "slippage_R": 0.0,
+                "net_R": -30.237,
+                "profit_factor": 0.5
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 88,
+            "wins": 39,
+            "win_rate_pct": 44.32,
+            "gross_R": 10.124,
+            "fee_R": 35.89,
+            "slippage_R": 0.0,
+            "net_R": -25.765,
+            "profit_factor": 0.616,
+            "by_side": {
+              "long": {
+                "trades": 51,
+                "wins": 25,
+                "win_rate_pct": 49.02,
+                "gross_R": 11.022,
+                "fee_R": 18.828,
+                "slippage_R": 0.0,
+                "net_R": -7.806,
+                "profit_factor": 0.77
+              },
+              "short": {
+                "trades": 37,
+                "wins": 14,
+                "win_rate_pct": 37.84,
+                "gross_R": -0.898,
+                "fee_R": 17.061,
+                "slippage_R": 0.0,
+                "net_R": -17.959,
+                "profit_factor": 0.458
+              }
+            }
+          },
+          "signals": 757
+        },
+        "B_sr_plus_orderflow": {
+          "train": {
+            "trades": 26,
+            "wins": 9,
+            "win_rate_pct": 34.62,
+            "gross_R": -3.5,
+            "fee_R": 10.248,
+            "slippage_R": 0.0,
+            "net_R": -13.748,
+            "profit_factor": 0.417,
+            "by_side": {
+              "long": {
+                "trades": 16,
+                "wins": 6,
+                "win_rate_pct": 37.5,
+                "gross_R": -1.0,
+                "fee_R": 6.295,
+                "slippage_R": 0.0,
+                "net_R": -7.295,
+                "profit_factor": 0.48
+              },
+              "short": {
+                "trades": 10,
+                "wins": 3,
+                "win_rate_pct": 30.0,
+                "gross_R": -2.5,
+                "fee_R": 3.953,
+                "slippage_R": 0.0,
+                "net_R": -6.453,
+                "profit_factor": 0.325
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 13,
+            "wins": 8,
+            "win_rate_pct": 61.54,
+            "gross_R": 6.119,
+            "fee_R": 7.002,
+            "slippage_R": 0.0,
+            "net_R": -0.883,
+            "profit_factor": 0.894,
+            "by_side": {
+              "long": {
+                "trades": 8,
+                "wins": 6,
+                "win_rate_pct": 75.0,
+                "gross_R": 6.119,
+                "fee_R": 3.336,
+                "slippage_R": 0.0,
+                "net_R": 2.783,
+                "profit_factor": 1.909
+              },
+              "short": {
+                "trades": 5,
+                "wins": 2,
+                "win_rate_pct": 40.0,
+                "gross_R": 0.0,
+                "fee_R": 3.666,
+                "slippage_R": 0.0,
+                "net_R": -3.666,
+                "profit_factor": 0.31
+              }
+            }
+          },
+          "signals": 42
+        },
+        "C_orderflow_only": {
+          "train": {
+            "trades": 112,
+            "wins": 45,
+            "win_rate_pct": 40.18,
+            "gross_R": 6.593,
+            "fee_R": 42.193,
+            "slippage_R": 0.0,
+            "net_R": -35.599,
+            "profit_factor": 0.58,
+            "by_side": {
+              "long": {
+                "trades": 59,
+                "wins": 21,
+                "win_rate_pct": 35.59,
+                "gross_R": -3.539,
+                "fee_R": 22.355,
+                "slippage_R": 0.0,
+                "net_R": -25.894,
+                "profit_factor": 0.478
+              },
+              "short": {
+                "trades": 53,
+                "wins": 24,
+                "win_rate_pct": 45.28,
+                "gross_R": 10.132,
+                "fee_R": 19.837,
+                "slippage_R": 0.0,
+                "net_R": -9.705,
+                "profit_factor": 0.724
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 42,
+            "wins": 20,
+            "win_rate_pct": 47.62,
+            "gross_R": 10.01,
+            "fee_R": 16.876,
+            "slippage_R": 0.0,
+            "net_R": -6.866,
+            "profit_factor": 0.758,
+            "by_side": {
+              "long": {
+                "trades": 17,
+                "wins": 10,
+                "win_rate_pct": 58.82,
+                "gross_R": 7.733,
+                "fee_R": 6.473,
+                "slippage_R": 0.0,
+                "net_R": 1.259,
+                "profit_factor": 1.142
+              },
+              "short": {
+                "trades": 25,
+                "wins": 10,
+                "win_rate_pct": 40.0,
+                "gross_R": 2.278,
+                "fee_R": 10.403,
+                "slippage_R": 0.0,
+                "net_R": -8.125,
+                "profit_factor": 0.584
+              }
+            }
+          },
+          "signals": 227
+        }
+      }
+    },
+    "BNBUSDT": {
+      "coverage": {
+        "spot_bars": 2880,
+        "futures_15m_bars": 2880,
+        "oi_points": 8640,
+        "oi_missing_bars": 1,
+        "futures_flow_missing_bars": 0,
+        "futures_kline_source": "binance_vision_daily_archive",
+        "oi_source": "vision_um_metrics_5m_end_label (community-observed; not Binance-confirmed)",
+        "start_utc": "2026-11-17T00:00:00+00:00",
+        "last_bar_open_utc": "2026-12-16T23:45:00+00:00",
+        "last_bar_close_utc": "2026-12-17T00:00:00+00:00",
+        "common_spot_futures_bars": 2880
+      },
+      "strategies": {
+        "A_support_resistance": {
+          "train": {
+            "trades": 209,
+            "wins": 80,
+            "win_rate_pct": 38.28,
+            "gross_R": -1.389,
+            "fee_R": 97.083,
+            "slippage_R": 0.0,
+            "net_R": -98.472,
+            "profit_factor": 0.432,
+            "by_side": {
+              "long": {
+                "trades": 111,
+                "wins": 37,
+                "win_rate_pct": 33.33,
+                "gross_R": -14.908,
+                "fee_R": 49.434,
+                "slippage_R": 0.0,
+                "net_R": -64.342,
+                "profit_factor": 0.358
+              },
+              "short": {
+                "trades": 98,
+                "wins": 43,
+                "win_rate_pct": 43.88,
+                "gross_R": 13.519,
+                "fee_R": 47.648,
+                "slippage_R": 0.0,
+                "net_R": -34.129,
+                "profit_factor": 0.532
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 80,
+            "wins": 30,
+            "win_rate_pct": 37.5,
+            "gross_R": 1.454,
+            "fee_R": 36.392,
+            "slippage_R": 0.0,
+            "net_R": -34.938,
+            "profit_factor": 0.466,
+            "by_side": {
+              "long": {
+                "trades": 44,
+                "wins": 16,
+                "win_rate_pct": 36.36,
+                "gross_R": -0.96,
+                "fee_R": 18.137,
+                "slippage_R": 0.0,
+                "net_R": -19.097,
+                "profit_factor": 0.464
+              },
+              "short": {
+                "trades": 36,
+                "wins": 14,
+                "win_rate_pct": 38.89,
+                "gross_R": 2.414,
+                "fee_R": 18.255,
+                "slippage_R": 0.0,
+                "net_R": -15.841,
+                "profit_factor": 0.469
+              }
+            }
+          },
+          "signals": 896
+        },
+        "B_sr_plus_orderflow": {
+          "train": {
+            "trades": 31,
+            "wins": 19,
+            "win_rate_pct": 61.29,
+            "gross_R": 17.218,
+            "fee_R": 19.217,
+            "slippage_R": 0.0,
+            "net_R": -1.999,
+            "profit_factor": 0.898,
+            "by_side": {
+              "long": {
+                "trades": 17,
+                "wins": 9,
+                "win_rate_pct": 52.94,
+                "gross_R": 6.218,
+                "fee_R": 10.04,
+                "slippage_R": 0.0,
+                "net_R": -3.822,
+                "profit_factor": 0.693
+              },
+              "short": {
+                "trades": 14,
+                "wins": 10,
+                "win_rate_pct": 71.43,
+                "gross_R": 11.0,
+                "fee_R": 9.176,
+                "slippage_R": 0.0,
+                "net_R": 1.824,
+                "profit_factor": 1.257
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 9,
+            "wins": 4,
+            "win_rate_pct": 44.44,
+            "gross_R": 2.162,
+            "fee_R": 4.562,
+            "slippage_R": 0.0,
+            "net_R": -2.4,
+            "profit_factor": 0.628,
+            "by_side": {
+              "long": {
+                "trades": 6,
+                "wins": 3,
+                "win_rate_pct": 50.0,
+                "gross_R": 2.662,
+                "fee_R": 2.428,
+                "slippage_R": 0.0,
+                "net_R": 0.234,
+                "profit_factor": 1.078
+              },
+              "short": {
+                "trades": 3,
+                "wins": 1,
+                "win_rate_pct": 33.33,
+                "gross_R": -0.5,
+                "fee_R": 2.134,
+                "slippage_R": 0.0,
+                "net_R": -2.634,
+                "profit_factor": 0.239
+              }
+            }
+          },
+          "signals": 52
+        },
+        "C_orderflow_only": {
+          "train": {
+            "trades": 101,
+            "wins": 44,
+            "win_rate_pct": 43.56,
+            "gross_R": 9.191,
+            "fee_R": 44.109,
+            "slippage_R": 0.0,
+            "net_R": -34.918,
+            "profit_factor": 0.568,
+            "by_side": {
+              "long": {
+                "trades": 34,
+                "wins": 14,
+                "win_rate_pct": 41.18,
+                "gross_R": -0.051,
+                "fee_R": 17.17,
+                "slippage_R": 0.0,
+                "net_R": -17.221,
+                "profit_factor": 0.451
+              },
+              "short": {
+                "trades": 67,
+                "wins": 30,
+                "win_rate_pct": 44.78,
+                "gross_R": 9.242,
+                "fee_R": 26.939,
+                "slippage_R": 0.0,
+                "net_R": -17.697,
+                "profit_factor": 0.642
+              }
+            }
+          },
+          "out_of_sample": {
+            "trades": 40,
+            "wins": 21,
+            "win_rate_pct": 52.5,
+            "gross_R": 12.787,
+            "fee_R": 16.471,
+            "slippage_R": 0.0,
+            "net_R": -3.685,
+            "profit_factor": 0.855,
+            "by_side": {
+              "long": {
+                "trades": 21,
+                "wins": 12,
+                "win_rate_pct": 57.14,
+                "gross_R": 9.287,
+                "fee_R": 8.491,
+                "slippage_R": 0.0,
+                "net_R": 0.796,
+                "profit_factor": 1.07
+              },
+              "short": {
+                "trades": 19,
+                "wins": 9,
+                "win_rate_pct": 47.37,
+                "gross_R": 3.5,
+                "fee_R": 7.981,
+                "slippage_R": 0.0,
+                "net_R": -4.481,
+                "profit_factor": 0.681
+              }
+            }
+          },
+          "signals": 214
+        }
+      }
+    }
+  },
+  "pooled_oos": {
+    "A_support_resistance": {
+      "trades": 256,
+      "wins": 105,
+      "win_rate_pct": 41.02,
+      "gross_R": 11.806,
+      "fee_R": 104.775,
+      "slippage_R": 0.0,
+      "net_R": -92.968,
+      "profit_factor": 0.535,
+      "by_side": {
+        "long": {
+          "trades": 147,
+          "wins": 63,
+          "win_rate_pct": 42.86,
+          "gross_R": 14.388,
+          "fee_R": 55.2,
+          "slippage_R": 0.0,
+          "net_R": -40.812,
+          "profit_factor": 0.619
+        },
+        "short": {
+          "trades": 109,
+          "wins": 42,
+          "win_rate_pct": 38.53,
+          "gross_R": -2.581,
+          "fee_R": 49.575,
+          "slippage_R": 0.0,
+          "net_R": -52.156,
+          "profit_factor": 0.439
+        }
+      }
+    },
+    "B_sr_plus_orderflow": {
+      "trades": 35,
+      "wins": 16,
+      "win_rate_pct": 45.71,
+      "gross_R": 6.265,
+      "fee_R": 16.866,
+      "slippage_R": 0.0,
+      "net_R": -10.601,
+      "profit_factor": 0.597,
+      "by_side": {
+        "long": {
+          "trades": 22,
+          "wins": 12,
+          "win_rate_pct": 54.55,
+          "gross_R": 9.265,
+          "fee_R": 8.365,
+          "slippage_R": 0.0,
+          "net_R": 0.899,
+          "profit_factor": 1.077
+        },
+        "short": {
+          "trades": 13,
+          "wins": 4,
+          "win_rate_pct": 30.77,
+          "gross_R": -3.0,
+          "fee_R": 8.5,
+          "slippage_R": 0.0,
+          "net_R": -11.5,
+          "profit_factor": 0.218
+        }
+      }
+    },
+    "C_orderflow_only": {
+      "trades": 118,
+      "wins": 57,
+      "win_rate_pct": 48.31,
+      "gross_R": 27.541,
+      "fee_R": 46.089,
+      "slippage_R": 0.0,
+      "net_R": -18.548,
+      "profit_factor": 0.769,
+      "by_side": {
+        "long": {
+          "trades": 62,
+          "wins": 32,
+          "win_rate_pct": 51.61,
+          "gross_R": 18.019,
+          "fee_R": 23.431,
+          "slippage_R": 0.0,
+          "net_R": -5.412,
+          "profit_factor": 0.863
+        },
+        "short": {
+          "trades": 56,
+          "wins": 25,
+          "win_rate_pct": 44.64,
+          "gross_R": 9.522,
+          "fee_R": 22.658,
+          "slippage_R": 0.0,
+          "net_R": -13.136,
+          "profit_factor": 0.679
+        }
+      }
+    }
+  },
+  "cost_stress": {
+    "A_support_resistance": {
+      "0bps_each_side": {
+        "trades": 256,
+        "wins": 105,
+        "win_rate_pct": 41.02,
+        "gross_R": 11.806,
+        "fee_R": 104.775,
+        "slippage_R": 0.0,
+        "net_R": -92.968,
+        "profit_factor": 0.535,
+        "by_side": {
+          "long": {
+            "trades": 147,
+            "wins": 63,
+            "win_rate_pct": 42.86,
+            "gross_R": 14.388,
+            "fee_R": 55.2,
+            "slippage_R": 0.0,
+            "net_R": -40.812,
+            "profit_factor": 0.619
+          },
+          "short": {
+            "trades": 109,
+            "wins": 42,
+            "win_rate_pct": 38.53,
+            "gross_R": -2.581,
+            "fee_R": 49.575,
+            "slippage_R": 0.0,
+            "net_R": -52.156,
+            "profit_factor": 0.439
+          }
+        }
+      },
+      "2bps_each_side": {
+        "trades": 256,
+        "wins": 101,
+        "win_rate_pct": 39.45,
+        "gross_R": 11.806,
+        "fee_R": 104.775,
+        "slippage_R": 20.955,
+        "net_R": -113.923,
+        "profit_factor": 0.464,
+        "by_side": {
+          "long": {
+            "trades": 147,
+            "wins": 62,
+            "win_rate_pct": 42.18,
+            "gross_R": 14.388,
+            "fee_R": 55.2,
+            "slippage_R": 11.04,
+            "net_R": -51.852,
+            "profit_factor": 0.542
+          },
+          "short": {
+            "trades": 109,
+            "wins": 39,
+            "win_rate_pct": 35.78,
+            "gross_R": -2.581,
+            "fee_R": 49.575,
+            "slippage_R": 9.915,
+            "net_R": -62.071,
+            "profit_factor": 0.375
+          }
+        }
+      },
+      "5bps_each_side": {
+        "trades": 256,
+        "wins": 100,
+        "win_rate_pct": 39.06,
+        "gross_R": 11.806,
+        "fee_R": 104.775,
+        "slippage_R": 52.387,
+        "net_R": -145.356,
+        "profit_factor": 0.373,
+        "by_side": {
+          "long": {
+            "trades": 147,
+            "wins": 61,
+            "win_rate_pct": 41.5,
+            "gross_R": 14.388,
+            "fee_R": 55.2,
+            "slippage_R": 27.6,
+            "net_R": -68.412,
+            "profit_factor": 0.442
+          },
+          "short": {
+            "trades": 109,
+            "wins": 39,
+            "win_rate_pct": 35.78,
+            "gross_R": -2.581,
+            "fee_R": 49.575,
+            "slippage_R": 24.787,
+            "net_R": -76.944,
+            "profit_factor": 0.294
+          }
+        }
+      }
+    },
+    "B_sr_plus_orderflow": {
+      "0bps_each_side": {
+        "trades": 35,
+        "wins": 16,
+        "win_rate_pct": 45.71,
+        "gross_R": 6.265,
+        "fee_R": 16.866,
+        "slippage_R": 0.0,
+        "net_R": -10.601,
+        "profit_factor": 0.597,
+        "by_side": {
+          "long": {
+            "trades": 22,
+            "wins": 12,
+            "win_rate_pct": 54.55,
+            "gross_R": 9.265,
+            "fee_R": 8.365,
+            "slippage_R": 0.0,
+            "net_R": 0.899,
+            "profit_factor": 1.077
+          },
+          "short": {
+            "trades": 13,
+            "wins": 4,
+            "win_rate_pct": 30.77,
+            "gross_R": -3.0,
+            "fee_R": 8.5,
+            "slippage_R": 0.0,
+            "net_R": -11.5,
+            "profit_factor": 0.218
+          }
+        }
+      },
+      "2bps_each_side": {
+        "trades": 35,
+        "wins": 16,
+        "win_rate_pct": 45.71,
+        "gross_R": 6.265,
+        "fee_R": 16.866,
+        "slippage_R": 3.373,
+        "net_R": -13.974,
+        "profit_factor": 0.505,
+        "by_side": {
+          "long": {
+            "trades": 22,
+            "wins": 12,
+            "win_rate_pct": 54.55,
+            "gross_R": 9.265,
+            "fee_R": 8.365,
+            "slippage_R": 1.673,
+            "net_R": -0.774,
+            "profit_factor": 0.937
+          },
+          "short": {
+            "trades": 13,
+            "wins": 4,
+            "win_rate_pct": 30.77,
+            "gross_R": -3.0,
+            "fee_R": 8.5,
+            "slippage_R": 1.7,
+            "net_R": -13.2,
+            "profit_factor": 0.167
+          }
+        }
+      },
+      "5bps_each_side": {
+        "trades": 35,
+        "wins": 16,
+        "win_rate_pct": 45.71,
+        "gross_R": 6.265,
+        "fee_R": 16.866,
+        "slippage_R": 8.433,
+        "net_R": -19.034,
+        "profit_factor": 0.387,
+        "by_side": {
+          "long": {
+            "trades": 22,
+            "wins": 12,
+            "win_rate_pct": 54.55,
+            "gross_R": 9.265,
+            "fee_R": 8.365,
+            "slippage_R": 4.183,
+            "net_R": -3.283,
+            "profit_factor": 0.757
+          },
+          "short": {
+            "trades": 13,
+            "wins": 4,
+            "win_rate_pct": 30.77,
+            "gross_R": -3.0,
+            "fee_R": 8.5,
+            "slippage_R": 4.25,
+            "net_R": -15.75,
+            "profit_factor": 0.103
+          }
+        }
+      }
+    },
+    "C_orderflow_only": {
+      "0bps_each_side": {
+        "trades": 118,
+        "wins": 57,
+        "win_rate_pct": 48.31,
+        "gross_R": 27.541,
+        "fee_R": 46.089,
+        "slippage_R": 0.0,
+        "net_R": -18.548,
+        "profit_factor": 0.769,
+        "by_side": {
+          "long": {
+            "trades": 62,
+            "wins": 32,
+            "win_rate_pct": 51.61,
+            "gross_R": 18.019,
+            "fee_R": 23.431,
+            "slippage_R": 0.0,
+            "net_R": -5.412,
+            "profit_factor": 0.863
+          },
+          "short": {
+            "trades": 56,
+            "wins": 25,
+            "win_rate_pct": 44.64,
+            "gross_R": 9.522,
+            "fee_R": 22.658,
+            "slippage_R": 0.0,
+            "net_R": -13.136,
+            "profit_factor": 0.679
+          }
+        }
+      },
+      "2bps_each_side": {
+        "trades": 118,
+        "wins": 57,
+        "win_rate_pct": 48.31,
+        "gross_R": 27.541,
+        "fee_R": 46.089,
+        "slippage_R": 9.218,
+        "net_R": -27.766,
+        "profit_factor": 0.674,
+        "by_side": {
+          "long": {
+            "trades": 62,
+            "wins": 32,
+            "win_rate_pct": 51.61,
+            "gross_R": 18.019,
+            "fee_R": 23.431,
+            "slippage_R": 4.686,
+            "net_R": -10.098,
+            "profit_factor": 0.757
+          },
+          "short": {
+            "trades": 56,
+            "wins": 25,
+            "win_rate_pct": 44.64,
+            "gross_R": 9.522,
+            "fee_R": 22.658,
+            "slippage_R": 4.532,
+            "net_R": -17.667,
+            "profit_factor": 0.595
+          }
+        }
+      },
+      "5bps_each_side": {
+        "trades": 118,
+        "wins": 56,
+        "win_rate_pct": 47.46,
+        "gross_R": 27.541,
+        "fee_R": 46.089,
+        "slippage_R": 23.045,
+        "net_R": -41.593,
+        "profit_factor": 0.55,
+        "by_side": {
+          "long": {
+            "trades": 62,
+            "wins": 31,
+            "win_rate_pct": 50.0,
+            "gross_R": 18.019,
+            "fee_R": 23.431,
+            "slippage_R": 11.716,
+            "net_R": -17.128,
+            "profit_factor": 0.618
+          },
+          "short": {
+            "trades": 56,
+            "wins": 25,
+            "win_rate_pct": 44.64,
+            "gross_R": 9.522,
+            "fee_R": 22.658,
+            "slippage_R": 11.329,
+            "net_R": -24.465,
+            "profit_factor": 0.485
+          }
+        }
+      }
+    }
+  },
+  "data_semantics": {
+    "spot_cvd": "现货15m K线taker_buy_base推算主动买入减主动卖出，不是全市场CVD",
+    "futures_flow": "USD-M futures 15m K线volume/taker_buy_base计算真实区间主动买卖量",
+    "futures_oi": "USD-M OI区间结束快照；不区分多头/空头身份",
+    "metrics_archive_timestamp": "2026-11-16后社区观察为end-label；不是Binance官方确认。更早日期拒绝用该假设",
+    "institutional_intent": "不声称识别机构，只描述可观察的仓位和成交行为"
+  },
+  "methods": {
+    "A": "前20根K线高低点拒绝",
+    "B": "A叠加现货+合约主动买卖量、OI与价格确认",
+    "C": "不使用S/R；现货和合约订单流同向、OI扩张、价格确认",
+    "alignment": "15m bar为[open,open+15m)；OI取区间结束时间戳；合约成交流由同一根15m合约K线聚合",
+    "execution": "信号收盘后下一根15m开盘；止损1.2ATR；目标1.5R；最多持有16根；同K止损优先",
+    "cost": "入场/出场各0.1%费用；另测每边0/2/5bps滑点；未计资金费率和冲击成本",
+    "split": "时间顺序前70%训练、后30%样本外；不足30笔不作有效性结论"
+  },
+  "interpretation": "仅样本外至少30笔、净R为正、PF>1且跨币种/成本压力测试稳健，才考虑纸面前向测试；否则保持研究状态"
+}
