@@ -2,9 +2,6 @@ name: Binance Public Data -> DeepSeek Short-Term Check
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'binance_deepseek/trigger.txt'
 
 permissions:
   contents: read
