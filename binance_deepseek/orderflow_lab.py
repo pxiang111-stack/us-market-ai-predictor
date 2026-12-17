@@ -2,7 +2,7 @@
 """Research-only A/B/C comparison with explicit UTC interval alignment.
 No orders are sent and the live signal engine is never modified.
 """
-import csv, io, json, math, time, urllib.parse, urllib.request, zipfile
+import csv, hashlib, io, json, math, time, urllib.parse, urllib.request, zipfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -102,9 +102,16 @@ def read_metrics_day(sym,day):
     url=f"{VISION}/data/futures/um/daily/metrics/{sym}/{name}"
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
     with urllib.request.urlopen(req,timeout=25) as response: payload=response.read()
+    # Verify the published archive against Binance's adjacent SHA-256 checksum.
+    checksum_req=urllib.request.Request(url+".CHECKSUM",headers={"User-Agent":"Mozilla/5.0"})
+    with urllib.request.urlopen(checksum_req,timeout=25) as response: checksum_text=response.read().decode("utf-8").strip()
+    expected=checksum_text.split()[0].lower()
+    actual=hashlib.sha256(payload).hexdigest()
+    if actual != expected:
+        raise RuntimeError(f"metrics archive checksum mismatch for {name}: expected {expected}, got {actual}")
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:
         csv_name=next(n for n in archive.namelist() if n.endswith(".csv"))
-        reader=csv.DictReader(io.TextIOWrapper(archive.open(csv_name),encoding="utf-8"))
+        reader=csv.DictReader(io.TextIOWrapper(archive.open(csv_name),encoding="utf-8-sig"))
         rows=[]
         for row in reader:
             raw=row["create_time"].strip()
@@ -113,10 +120,15 @@ def read_metrics_day(sym,day):
             ts=utc_ms(dt.astimezone(timezone.utc))
             if ts % FIVE != 0:
                 raise RuntimeError(f"off-grid metrics timestamp {raw} in {name}")
+            if ts < day or ts > day+86400000:
+                raise RuntimeError(f"metrics timestamp outside daily file boundary: {raw} in {name}")
             rows.append({"t":ts,"oi":float(row["sum_open_interest"]),
               "taker_ratio":float(row["sum_taker_long_short_vol_ratio"])})
         if len(rows) < 280:
             raise RuntimeError(f"metrics archive unexpectedly short for {sym} {d}: {len(rows)} rows")
+        stamps=[r["t"] for r in rows]
+        if len(stamps)!=len(set(stamps)):
+            raise RuntimeError(f"duplicate timestamps inside metrics archive {name}")
         return rows
 
 def fetch_oi_archive(sym,start,end):
@@ -232,10 +244,16 @@ def make_signals(b):
     return {"A_support_resistance":A,"B_sr_plus_orderflow":B,"C_orderflow_only":C}
 
 def main():
-    end=int(datetime.now(timezone.utc).timestamp()*1000)//STEP*STEP
+    # Daily metrics archives are only complete after the UTC day closes.
+    # Anchor research to the last completed UTC midnight to avoid requesting
+    # a not-yet-published current-day archive when REST OI is region-blocked.
+    now=datetime.now(timezone.utc)
+    end=(utc_ms(now)//86400000)*86400000
     start=end-DAYS*86400000
     report={"generated_at_utc":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
-      "period_days":DAYS,"symbols":{},"pooled_oos":{},"cost_stress":{},
+      "period_days":DAYS,"data_as_of_utc":datetime.fromtimestamp(end/1000,timezone.utc).isoformat(),
+      "window_start_utc":datetime.fromtimestamp(start/1000,timezone.utc).isoformat(),
+      "symbols":{},"pooled_oos":{},"cost_stress":{},
       "data_semantics":{"spot_cvd":"现货15m K线taker_buy_base推算主动买入减主动卖出，不是全市场CVD",
        "futures_flow":"USD-M futures 15m K线volume/taker_buy_base计算真实区间主动买卖量",
        "futures_oi":"USD-M OI区间结束快照；不区分多头/空头身份",
