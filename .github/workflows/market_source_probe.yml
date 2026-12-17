@@ -2,11 +2,6 @@ name: Market Source Probe (isolated diagnostic)
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'gemini_committee/probe_trigger.txt'
-      - 'gemini_committee/test_market_sources.py'
-      - '.github/workflows/market_source_probe.yml'
 
 concurrency:
   group: market-source-probe-main
