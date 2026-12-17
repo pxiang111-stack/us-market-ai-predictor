@@ -1,6 +1,9 @@
 name: Binance Order Flow Research
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'binance_deepseek/orderflow_lab.trigger'
 permissions:
   contents: write
 concurrency:
