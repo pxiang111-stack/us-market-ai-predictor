@@ -198,14 +198,21 @@ def sim(bars,signals,start,end,slip_bps=0):
         free=ex+1
     return trades
 
-def stats(rows):
-    if not rows:return {"trades":0,"win_rate_pct":None,"gross_R":0,"fee_R":0,"net_R":0,"profit_factor":None}
-    net=[x["net_R"] for x in rows]; pos=sum(x for x in net if x>0); neg=-sum(x for x in net if x<0)
-    return {"trades":len(rows),"wins":sum(x>0 for x in net),"win_rate_pct":round(100*sum(x>0 for x in net)/len(net),2),
-      "gross_R":round(sum(x["gross_R"] for x in rows),3),"fee_R":round(sum(x["fee_R"] for x in rows),3),
-      "slippage_R":round(sum(x["slippage_R"] for x in rows),3),"net_R":round(sum(net),3),
-      "profit_factor":round(pos/neg,3) if neg else None,
-      "by_side":{z:stats([x for x in rows if x["side"]==z]) for z in ("long","short")}}
+def stats(rows, include_side=True):
+    if not rows:
+        result={"trades":0,"wins":0,"win_rate_pct":None,"gross_R":0,"fee_R":0,
+          "slippage_R":0,"net_R":0,"profit_factor":None}
+    else:
+        net=[x["net_R"] for x in rows]; pos=sum(x for x in net if x>0); neg=-sum(x for x in net if x<0)
+        result={"trades":len(rows),"wins":sum(x>0 for x in net),
+          "win_rate_pct":round(100*sum(x>0 for x in net)/len(net),2),
+          "gross_R":round(sum(x["gross_R"] for x in rows),3),
+          "fee_R":round(sum(x["fee_R"] for x in rows),3),
+          "slippage_R":round(sum(x["slippage_R"] for x in rows),3),
+          "net_R":round(sum(net),3),"profit_factor":round(pos/neg,3) if neg else None}
+    if include_side:
+        result["by_side"]={z:stats([x for x in rows if x["side"]==z],False) for z in ("long","short")}
+    return result
 
 def make_signals(b):
     A={}; B={}; C={}
