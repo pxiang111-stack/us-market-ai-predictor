@@ -2,12 +2,6 @@ name: ZenoView Unified Market Intelligence
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '*/30 13-21 * * 1-5'
-  push:
-    paths:
-      - 'zenoview/**'
-      - '.github/workflows/zenoview.yml'
 
 permissions:
   contents: read
